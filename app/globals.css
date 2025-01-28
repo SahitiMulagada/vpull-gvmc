@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-rgb: 255, 255, 255;
+  --header-height: 100px;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+}
+
+/* Animation for the banner */
+@keyframes moveRight {
+  0% {
+    transform: translateX(-120px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 120px));
+  }
+}
+
+.animate-move-right {
+  animation: moveRight 8s linear infinite;
+}
+
+@keyframes roadLine {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 20px 0;
+  }
+}
+
+.animate-road-line {
+  animation: roadLine 1s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Theme-specific styles */
+[data-theme='default'] {
+  --primary-color: #1a5fb4;
+  --secondary-color: #62a0ea;
+  --accent-color: #99c1f1;
+  --header-text: #ffffff;
+}
+
+[data-theme='nature'] {
+  --primary-color: #2ec27e;
+  --secondary-color: #57e389;
+  --accent-color: #8ff0a4;
+  --header-text: #ffffff;
+}
+
+[data-theme='ocean'] {
+  --primary-color: #1c71d8;
+  --secondary-color: #3584e4;
+  --accent-color: #62a0ea;
+  --header-text: #ffffff;
+}
+
+[data-theme='tdp'] {
+  --primary-color: #ffcc00;
+  --secondary-color: #800000;
+  --accent-color: #ffdb4d;
+  --header-text: #272793;
+}
+
+[data-theme='bjp'] {
+  --primary-color: #ff9933;
+  --secondary-color: #138808;
+  --accent-color: #ff8c1a;
+  --header-text: #ffffff;
+}
+
+[data-theme='janasena'] {
+  --primary-color: #FF0000;
+  --secondary-color: #ffffff;
+  --accent-color: #ff3333;
+  --header-text: #ffffff;
+}
+
+/* Font size utility classes */
+.text-size-small {
+  font-size: 0.875rem;
+}
+
+.text-size-normal {
+  font-size: 1rem;
+}
+
+.text-size-large {
+  font-size: 1.125rem;
+}

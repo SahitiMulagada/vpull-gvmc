@@ -1,0 +1,159 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
+import { 
+  Search, 
+  Building2, 
+  FileText, 
+  Users, 
+  LayoutDashboard, 
+  FileSpreadsheet, 
+  GanttChartSquare, 
+  Newspaper, 
+  Phone,
+  Menu,
+  X
+} from 'lucide-react'
+import { cn } from '../lib/utils'
+
+const menuItems = [
+  {
+    icon: Building2,
+    label: 'Services',
+    href: '/services',
+    color: 'bg-blue-500'
+  },
+  {
+    icon: FileText,
+    label: 'Forms',
+    href: '/forms',
+    color: 'bg-green-500'
+  },
+  {
+    icon: Users,
+    label: 'Citizens',
+    href: '/citizens',
+    color: 'bg-purple-500'
+  },
+  {
+    icon: LayoutDashboard,
+    label: 'Dashboards',
+    href: '/dashboards',
+    color: 'bg-orange-500'
+  },
+  {
+    icon: FileSpreadsheet,
+    label: 'Reports',
+    href: '/reports',
+    color: 'bg-red-500'
+  },
+  {
+    icon: GanttChartSquare,
+    label: 'Projects',
+    href: '/projects',
+    color: 'bg-teal-500'
+  },
+  {
+    icon: Newspaper,
+    label: 'News',
+    href: '/news',
+    color: 'bg-indigo-500'
+  },
+  {
+    icon: Phone,
+    label: 'Contact',
+    href: '/contact',
+    color: 'bg-pink-500'
+  }
+]
+
+const quickLinks = [
+  {
+    title: 'Join V-PULL',
+    href: '/how-to-join',
+    icon: Users
+  },
+  {
+    title: 'Key Initiatives',
+    href: '/projects/current-initiatives',
+    icon: FileSpreadsheet
+  },
+  {
+    title: 'Provide Feedback',
+    href: '/get-involved/feedback',
+    icon: FileText
+  },
+  {
+    title: 'Help',
+    href: '/contact/help',
+    icon: Phone
+  }
+]
+
+export function HomeFace() {
+  const [isOpen, setIsOpen] = useState(false)
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+
+  return (
+    <section 
+      className={cn(
+        "relative",
+        "h-[calc((100vh-var(--header-height))*0.67)]",
+        "min-h-[400px]",
+        "flex items-center",
+        "transform-none",
+        "-mt-[1px]"
+      )}
+    >
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 z-0 h-full w-full"
+        style={{
+          backgroundImage: 'url(/assets/carousel/home/pull_GVMC.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          willChange: 'transform'
+        }}
+      />
+      
+      {/* Gradient Overlay */}
+      <div 
+        className="absolute inset-0 z-0 h-full w-full"
+        style={{
+          background: 'linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.4) 100%)',
+          willChange: 'transform'
+        }}
+      />
+
+      {/* Content */}
+      <div className="container mx-auto px-4 relative z-10 transform-none">
+        <div className="max-w-4xl">
+          <h1 className="text-3xl md:text-54xl lg:text-5xl font-bold text-white mb-6">
+            Collaborative Urban Innovation in Visakhapatnam
+          </h1>
+          <p className="text-xl text-gray-200 mb-8 max-w-2xl">
+            Vizag Prajamukhi Urban Living Lab (V-PULL) brings together diverse stakeholders to co-create sustainable solutions for urban challenges.
+          </p>
+
+          {/* Quick Links */}
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
+            {quickLinks.map((link) => (
+              <Link
+                key={link.title}
+                href={link.href}
+                className="flex flex-col items-center p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors group"
+              >
+                <link.icon className="w-8 h-8 text-white mb-2 group-hover:text-blue-400 transition-colors" />
+                <span className="text-sm text-white text-center">{link.title}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

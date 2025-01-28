@@ -1,0 +1,181 @@
+'use client'
+
+import { Calendar, Check, Trophy, Users, Star, Target, Flag, PartyPopper, Award, Sparkles, Heart, Lightbulb } from 'lucide-react'
+import { PageHeader } from '../../../components/common'
+import '../../../styles/initiatives.css'
+
+export default function SwachhVarotsavaluPage() {
+  const objectives = [
+    "Celebrate cleanliness achievements across ULBs",
+    "Promote healthy competition among cities",
+    "Recognize outstanding performers",
+    "Encourage public participation in cleanliness"
+  ]
+
+  const activities = [
+    {
+      icon: <Flag className="w-6 h-6 text-green-600" />,
+      title: "Special Drives",
+      points: [
+        "Mass cleaning",
+        "Beautification",
+        "Waste collection",
+        "Area transformation"
+      ]
+    },
+    {
+      icon: <PartyPopper className="w-6 h-6 text-blue-600" />,
+      title: "Community Events",
+      points: [
+        "Public rallies",
+        "Awareness programs",
+        "Cultural activities",
+        "Recognition ceremonies"
+      ]
+    },
+    {
+      icon: <Trophy className="w-6 h-6 text-orange-600" />,
+      title: "Competition Categories",
+      points: [
+        "Best performing ULB",
+        "Most innovative practices",
+        "Public participation",
+        "Sustainable solutions"
+      ]
+    }
+  ]
+
+  const outcomes = [
+    {
+      icon: <Sparkles className="w-6 h-6 text-yellow-600" />,
+      text: "Enhanced cleanliness awareness"
+    },
+    {
+      icon: <Users className="w-6 h-6 text-blue-600" />,
+      text: "Improved community participation"
+    },
+    {
+      icon: <Award className="w-6 h-6 text-purple-600" />,
+      text: "Recognition of best practices"
+    },
+    {
+      icon: <Target className="w-6 h-6 text-green-600" />,
+      text: "Motivation for better performance"
+    },
+    {
+      icon: <Heart className="w-6 h-6 text-pink-600" />,
+      text: "Strengthened civic pride"
+    },
+    {
+      icon: <Lightbulb className="w-6 h-6 text-orange-600" />,
+      text: "Sustainable cleanliness practices"
+    }
+  ]
+
+  return (
+    <div className="min-h-screen bg-white custom-scrollbar">
+      <PageHeader
+        title="Swachh Varotsavalu"
+        icon={Calendar}
+        breadcrumbItems={[
+          { label: 'Home', href: '/' },
+          { label: 'Initiatives', href: '/initiatives' },
+          { label: 'Swachh Varotsavalu' }
+        ]}
+      />
+      
+      <main className="container mx-auto px-4 py-8">
+        {/* Introduction */}
+        <div className="mt-8 prose max-w-none section-fade-in">
+          <p className="text-lg text-gray-700 leading-relaxed">
+            Swachh Varotsavalu is a celebration of cleanliness that recognizes and rewards the 
+            achievements of Urban Local Bodies in maintaining cleanliness and implementing effective 
+            waste management practices. This initiative aims to create a spirit of healthy competition 
+            and motivation among cities while promoting community participation in cleanliness activities.
+          </p>
+          <div className="decorative-line my-8"></div>
+        </div>
+
+        {/* Objectives */}
+        <section className="mt-12 section-fade-in">
+          <div className="glass-card p-8 rounded-xl backdrop-blur-sm">
+            <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center">
+              <span className="bg-gradient-to-r from-blue-600 to-green-600 h-8 w-1 rounded-full mr-4"></span>
+              Key Objectives
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {objectives.map((objective, index) => (
+                <div key={index} 
+                  className="hover-card p-6 bg-gradient-to-br from-white to-blue-50 shadow-lg rounded-xl border-2 border-blue-100 hover:border-blue-300 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-blue-500 to-green-500 rounded-full flex items-center justify-center">
+                      <Check className="w-5 h-5 text-white" />
+                    </div>
+                    <p className="text-gray-700 font-medium">{objective}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Activities */}
+        <section className="mt-12 section-fade-in">
+          <div className="glass-card p-8 rounded-xl backdrop-blur-sm">
+            <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center">
+              <span className="bg-gradient-to-r from-blue-600 to-green-600 h-8 w-1 rounded-full mr-4"></span>
+              Key Activities
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {activities.map((activity, index) => (
+                <div key={index} 
+                  className="hover-card p-6 bg-white shadow-lg rounded-xl border-2 border-blue-100/60 hover:border-blue-400 transition-all duration-300"
+                >
+                  <h3 className="text-xl font-semibold text-blue-600 mb-4 flex items-center gap-3">
+                    <span className="bg-gradient-to-br from-blue-50 to-green-50 p-2 rounded-lg">
+                      {activity.icon}
+                    </span>
+                    {activity.title}
+                  </h3>
+                  <ul className="space-y-3">
+                    {activity.points.map((point, pointIndex) => (
+                      <li key={pointIndex} className="flex items-start gap-3 animate-list-item">
+                        <Check className="w-5 h-5 text-green-500 mt-1 flex-shrink-0 animate-icon" />
+                        <span className="text-gray-700">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Outcomes */}
+        <section className="mt-12 mb-8 section-fade-in">
+          <div className="glass-card p-8 rounded-xl backdrop-blur-sm">
+            <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center">
+              <span className="bg-gradient-to-r from-blue-600 to-green-600 h-8 w-1 rounded-full mr-4"></span>
+              Expected Outcomes
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {outcomes.map((outcome, index) => (
+                <div key={index} 
+                  className="hover-card p-6 bg-gradient-to-br from-white to-blue-50 shadow-lg rounded-xl border-2 border-blue-100 hover:border-blue-300 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex-shrink-0 bg-gradient-to-br from-blue-50 to-green-50 p-2 rounded-lg">
+                      {outcome.icon}
+                    </div>
+                    <p className="text-gray-700 font-medium mt-1">{outcome.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  )
+}

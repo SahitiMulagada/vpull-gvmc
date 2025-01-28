@@ -1,0 +1,126 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.content {
+  margin-top: 2rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section h2 {
+  color: #1a365d;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.sectionContent {
+  color: #4a5568;
+}
+
+.functionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.functionCard {
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease;
+}
+
+.functionCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.functionCard h3 {
+  color: #2b6cb0;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.functionCard ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.functionCard ul li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.functionCard ul li::before {
+  content: "→";
+  color: #4299e1;
+  position: absolute;
+  left: 0;
+}
+
+.highlightBox {
+  background: #ebf8ff;
+  border-left: 4px solid #4299e1;
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.highlightBox p {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.highlightBox ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.highlightBox ul li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.highlightBox ul li::before {
+  content: "•";
+  color: #4299e1;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .section {
+    padding: 1.5rem;
+  }
+
+  .section h2 {
+    font-size: 1.5rem;
+  }
+
+  .functionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .functionCard {
+    padding: 1.25rem;
+  }
+} 

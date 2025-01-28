@@ -1,0 +1,28 @@
+{
+  "showcaseImages": [
+    {
+      "src": "/assets/gallery/1.jpg",
+      "alt": "Clean Andhra Pradesh Initiative",
+      "title": "Clean AP Initiative",
+      "description": "Building a cleaner and more sustainable Andhra Pradesh"
+    },
+    {
+      "src": "/assets/gallery/2.jpg",
+      "alt": "Waste Management",
+      "title": "Smart Waste Management",
+      "description": "Implementing innovative solutions for waste collection and processing"
+    },
+    {
+      "src": "/assets/gallery/3.jpg",
+      "alt": "Community Participation",
+      "title": "Community Engagement",
+      "description": "Empowering communities for a cleaner tomorrow"
+    },
+    {
+      "src": "/assets/gallery/4.jpg",
+      "alt": "Urban Development",
+      "title": "Urban Transformation",
+      "description": "Creating modern and sustainable urban spaces"
+    }
+  ]
+}

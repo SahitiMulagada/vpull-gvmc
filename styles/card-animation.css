@@ -1,0 +1,79 @@
+.initiative-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.initiative-card::before,
+.initiative-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #4CAF50 0%, #2196F3 50%, #4CAF50 100%);
+  padding: 2px;
+  border-radius: 0.5rem;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.initiative-card::before {
+  animation: none;
+}
+
+.initiative-card:hover::before {
+  opacity: 1;
+  animation: border-dance 2s linear infinite;
+}
+
+.key-component-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.key-component-card::before,
+.key-component-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #4CAF50 0%, #2196F3 50%, #4CAF50 100%);
+  padding: 2px;
+  border-radius: 0.5rem;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.key-component-card::before {
+  animation: none;
+}
+
+.key-component-card:hover::before {
+  opacity: 1;
+  animation: border-dance 2s linear infinite;
+}
+
+@keyframes border-dance {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  25% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  50% {
+    clip-path: polygon(100% 0, 100% 100%, 100% 100%, 100% 0);
+  }
+  75% {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 0 100%, 0 100%, 0 0);
+  }
+}

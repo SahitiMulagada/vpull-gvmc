@@ -1,0 +1,21 @@
+{
+  "Greater Visakhapatnam": {
+    "name": "Greater Visakhapatnam Municipal Corporation",
+    "district": "Visakhapatnam",
+    "sections": [
+      { "id": "home", "title": "Home", "enabled": true, "icon": "Home", "order": 1 },
+      { "id": "profile", "title": "ULB Profile", "enabled": true, "icon": "Building", "order": 2 },
+      { "id": "services", "title": "Services", "enabled": true, "icon": "Settings", "order": 3 },
+      { "id": "payments", "title": "Payments", "enabled": true, "icon": "Wallet", "order": 4 },
+      { "id": "grievances", "title": "Grievances", "enabled": true, "icon": "MessageSquare", "order": 5 },
+      { "id": "dashboard", "title": "Dashboard", "enabled": true, "icon": "LayoutDashboard", "order": 6 },
+      { "id": "events", "title": "Events", "enabled": true, "icon": "Calendar", "order": 7 },
+      { "id": "gallery", "title": "Gallery", "enabled": true, "icon": "Image", "order": 8 },
+      { "id": "gis", "title": "GIS Map", "enabled": true, "icon": "Map", "order": 9 },
+      { "id": "initiatives", "title": "Initiatives", "enabled": true, "icon": "Lightbulb", "order": 10 },
+      { "id": "projects", "title": "Projects", "enabled": true, "icon": "FolderKanban", "order": 11 },
+      { "id": "contact", "title": "Contact Us", "enabled": true, "icon": "Phone", "order": 12 },
+      { "id": "tourism", "title": "Tourism", "enabled": true, "icon": "Palmtree", "order": 13 }
+    ]
+  }
+} 

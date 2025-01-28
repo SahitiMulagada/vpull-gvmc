@@ -1,0 +1,124 @@
+{
+  "tenders": [
+    {
+      "id": "1",
+      "title": "Selection of Agency for Conducting IEC Activities in ULBs of Andhra Pradesh",
+      "referenceNumber": "01/SAC/2024-25",
+      "publishDate": "01-12-2023",
+      "closingDate": "15-12-2023",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-01-2024.pdf",
+      "description": "Selection of agency for planning and execution of Information, Education and Communication (IEC) activities in Urban Local Bodies of Andhra Pradesh under Swachh Bharat Mission."
+    },
+    {
+      "id": "2",
+      "title": "Supply and Installation of Waste Processing Units in Selected ULBs",
+      "referenceNumber": "02/SAC/2024-25",
+      "publishDate": "05-12-2023",
+      "closingDate": "20-12-2023",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-02-2024.pdf",
+      "description": "Procurement and installation of waste processing units in selected Urban Local Bodies for efficient solid waste management."
+    },
+    {
+      "id": "3",
+      "title": "Development of Mobile Application for Waste Management Monitoring",
+      "referenceNumber": "03/SAC/2024-25",
+      "publishDate": "10-12-2023",
+      "closingDate": "25-12-2023",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-03-2024.pdf",
+      "description": "Development of a comprehensive mobile application for monitoring and managing waste collection and processing activities in ULBs."
+    },
+    {
+      "id": "4",
+      "title": "Construction of Public Toilets in Selected ULBs",
+      "referenceNumber": "04/SAC/2024-25",
+      "publishDate": "15-12-2023",
+      "closingDate": "30-12-2023",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-04-2024.pdf",
+      "description": "Construction of modern public toilet facilities in selected Urban Local Bodies with focus on accessibility and sustainability."
+    },
+    {
+      "id": "5",
+      "title": "Supply of Waste Collection Vehicles to ULBs",
+      "referenceNumber": "05/SAC/2024-25",
+      "publishDate": "20-12-2023",
+      "closingDate": "05-01-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-05-2024.pdf",
+      "description": "Procurement of specialized vehicles for efficient waste collection and transportation in Urban Local Bodies."
+    },
+    {
+      "id": "6",
+      "title": "Implementation of Smart Waste Management System",
+      "referenceNumber": "06/SAC/2024-25",
+      "publishDate": "25-12-2023",
+      "closingDate": "10-01-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-06-2024.pdf",
+      "description": "Implementation of IoT-based smart waste management system in selected urban local bodies."
+    },
+    {
+      "id": "7",
+      "title": "Establishment of Material Recovery Facilities",
+      "referenceNumber": "07/SAC/2024-25",
+      "publishDate": "01-01-2024",
+      "closingDate": "15-01-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-07-2024.pdf",
+      "description": "Setting up material recovery facilities for efficient waste segregation and recycling in ULBs."
+    },
+    {
+      "id": "8",
+      "title": "Procurement of Bio-Mining Equipment",
+      "referenceNumber": "08/SAC/2024-25",
+      "publishDate": "05-01-2024",
+      "closingDate": "20-01-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-08-2024.pdf",
+      "description": "Supply and installation of bio-mining equipment for legacy waste management in dumpsites."
+    },
+    {
+      "id": "9",
+      "title": "Development of Waste-to-Energy Plants",
+      "referenceNumber": "09/SAC/2024-25",
+      "publishDate": "10-01-2024",
+      "closingDate": "25-01-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-09-2024.pdf",
+      "description": "Establishment of waste-to-energy plants in selected urban local bodies for sustainable waste management."
+    },
+    {
+      "id": "10",
+      "title": "Consultancy Services for SWM Projects",
+      "referenceNumber": "10/SAC/2024-25",
+      "publishDate": "15-01-2024",
+      "closingDate": "30-01-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-10-2024.pdf",
+      "description": "Engagement of consultancy services for solid waste management projects in urban local bodies."
+    },
+    {
+      "id": "11",
+      "title": "Supply of Waste Segregation Bins",
+      "referenceNumber": "11/SAC/2024-25",
+      "publishDate": "20-01-2024",
+      "closingDate": "05-02-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-11-2024.pdf",
+      "description": "Procurement of color-coded waste segregation bins for distribution in urban local bodies."
+    },
+    {
+      "id": "12",
+      "title": "Construction of Sanitary Landfill Sites",
+      "referenceNumber": "12/SAC/2024-25",
+      "publishDate": "25-01-2024",
+      "closingDate": "10-02-2024",
+      "department": "Swachh Andhra Corporation",
+      "documentLink": "/documents/tenders/tender-12-2024.pdf",
+      "description": "Development of engineered sanitary landfill sites in selected urban local bodies."
+    }
+  ]
+}

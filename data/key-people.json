@@ -1,0 +1,81 @@
+{
+  "administrativeOfficers": [
+    {
+      "name": "Sri. Kanna Babu",
+      "position": "Secretary",
+      "image": "/images/key-people/secretary.jpg"
+    },
+    {
+      "name": "Sri. Hari Narayanan.M, IAS",
+      "position": "Director of Municipal Administration",
+      "image": "/images/key-people/dma.jpg"
+    }
+  ],
+  "officeAddress": {
+    "name": "Director of Municipal Administration",
+    "address": [
+      "PRIME HILL CREST",
+      "4th Floor, Near DGP Office",
+      "Beside Ultratech ReadyMix Plant",
+      "Vaddeswaram Village, Mangalagiri",
+      "Andhra Pradesh",
+      "Pincode: 522502"
+    ]
+  },
+  "corporateOffice": [
+    {
+      "designation": "Additional Director",
+      "name": "Sri. M. MALLIKARJUNA RAO",
+      "phone": "9963981111",
+      "email": "addldirector.cdma@gmail.com"
+    },
+    {
+      "designation": "Regional Director of Municipal Administration (RDM)",
+      "name": "Sri. K. RAMA RAO",
+      "phone": "9963981112",
+      "email": "rdma.cdma@gmail.com"
+    },
+    {
+      "designation": "Joint Director (Admn)",
+      "name": "Sri. M. RAMA RAO",
+      "phone": "9963981113",
+      "email": "jdadmn.cdma@gmail.com"
+    },
+    {
+      "designation": "Joint Director (Finance)",
+      "name": "Sri. K. SRINIVASA RAO",
+      "phone": "9963981114",
+      "email": "jdfin.cdma@gmail.com"
+    },
+    {
+      "designation": "Deputy Director (IT)",
+      "name": "Sri. K. VENKATESWARA RAO",
+      "phone": "9963981115",
+      "email": "ddit.cdma@gmail.com"
+    },
+    {
+      "designation": "Deputy Director (Admn)",
+      "name": "Sri. K. SRINIVASA RAO",
+      "phone": "9963981116",
+      "email": "ddadmn.cdma@gmail.com"
+    },
+    {
+      "designation": "Deputy Director (Finance)",
+      "name": "Sri. P. SRINIVASA RAO",
+      "phone": "9963981117",
+      "email": "ddfin.cdma@gmail.com"
+    },
+    {
+      "designation": "Deputy Director (Engineering)",
+      "name": "Sri. G. VENKATESWARA RAO",
+      "phone": "9963981118",
+      "email": "ddeng.cdma@gmail.com"
+    },
+    {
+      "designation": "Deputy Director (Town Planning)",
+      "name": "Sri. K. RAMA RAO",
+      "phone": "9963981119",
+      "email": "ddtp.cdma@gmail.com"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+.top-cards-effect {
+  @apply bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-6 border border-gray-200 transition-all duration-300 relative overflow-hidden;
+}
+
+/* Decorative Background Elements */
+.top-cards-effect::before {
+  content: '';
+  @apply absolute top-0 right-0 w-24 h-24 bg-blue-400/10;
+  transform: rotate(12deg) translate(2rem, -2rem);
+  transition: transform 0.3s ease;
+}
+
+.top-cards-effect::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-32 h-32 bg-green-400/10;
+  transform: rotate(-12deg) translate(-2rem, 2rem);
+  transition: transform 0.3s ease;
+}
+
+.top-cards-effect:hover {
+  @apply shadow-xl border-blue-200;
+}
+
+.top-cards-effect:hover::before {
+  transform: rotate(45deg) translate(2rem, -2rem);
+}
+
+.top-cards-effect:hover::after {
+  transform: rotate(-45deg) translate(-2rem, 2rem);
+}
+
+.top-cards-effect .icon-wrapper {
+  @apply relative z-10 p-4 rounded-full transition-transform duration-300 inline-flex items-center justify-center;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.1));
+}
+
+.top-cards-effect:hover .icon-wrapper {
+  transform: scale(1.1);
+}
+
+.top-cards-effect h3 {
+  @apply text-xl font-semibold text-gray-800 mb-2 transition-colors duration-300 relative z-10;
+}
+
+.top-cards-effect:hover h3 {
+  @apply text-blue-600;
+}
+
+.top-cards-effect p {
+  @apply text-gray-600 transition-colors duration-300 relative z-10;
+}
+
+.top-cards-effect:hover p {
+  @apply text-gray-700;
+}
+
+.top-cards-effect ul {
+  @apply relative z-10;
+}
+
+/* Animation for cards appearing */
+.top-cards-effect {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.top-cards-effect:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.top-cards-effect:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
