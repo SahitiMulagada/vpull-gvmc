@@ -13,8 +13,8 @@ export const menuItems = [
     title: 'Projects',
     submenu: [
       { title: 'Our Focus Areas', href: '/projects/focus-areas' },
-      { title: 'Our Key Initiatives', href: '/projects/current-initiatives' },
-      { title: 'Climate Action', href: '/projects/climate-action' },
+      // { title: 'Our Key Initiatives', href: '/projects/current-initiatives' },
+      // { title: 'Climate Action', href: '/projects/climate-action' },
       { title: 'Success Stories', href: '/projects/success-stories' },
     ],
   },
@@ -22,7 +22,8 @@ export const menuItems = [
     title: 'Resources',
     submenu: [
       { title: 'Reports & Publications', href: '/resources/reports' },
-      { title: 'Data & Tools', href: '/resources/data-tools' },
+      // { title: 'Data & Tools', href: '/resources/data-tools' },
+      { title: 'Events', href: '/resources/events' },
       { title: 'Map', href: '/resources/map' },
     ],
   },
@@ -31,14 +32,14 @@ export const menuItems = [
     submenu: [
       { title: 'Why Join VPULL', href: '/get-involved/why-join' },
       // { title: 'Roles of Stakeholders', href: '/get-involved/stakeholder-roles' },
-      { title: 'Submit Your Ideas', href: '/get-involved/submit-ideas' },
-      { title: 'Volunteer Opportunities', href: '/get-involved/volunteer' },
+      // { title: 'Submit Your Ideas', href: '/get-involved/submit-ideas' },
+      { title: 'Existing Partners', href: '/get-involved/partners' },
     ],
   },
   {
     title: 'Contact Us',
     submenu: [
-      { title: 'Contact Information', href: '/contact-us' },
+      { title: 'Contact Information', href: '/contact' },
       { title: 'FAQ', href: '/contact/faq' },
     ],
   },

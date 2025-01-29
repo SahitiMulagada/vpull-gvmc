@@ -87,7 +87,7 @@ export default function FAQPage() {
                   <div className="bg-white rounded-lg shadow-sm p-6">
                     <h3 className="text-lg font-medium text-gray-900 mb-2">I'm having technical issues. Who do I contact?</h3>
                     <p className="text-gray-600">
-                      For technical support, please email support@vpull.org or use the contact form on our Contact Information page. Our team typically responds within 24 hours.
+                      For technical support, please email vizag.prajamukhi.ull@gmail.com or use the contact form on our Contact Information page. Our team typically responds within 2 business days.
                     </p>
                   </div>
                 </div>
@@ -101,13 +101,13 @@ export default function FAQPage() {
                 </p>
                 <div className="flex space-x-4">
                   <a
-                    href="/contact-us"
+                    href="/contact"
                     className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
                   >
                     Contact Us
                   </a>
                   <a
-                    href="mailto:support@vpull.org"
+                    href="mailto:vizag.prajamukhi.ull@gmail.com"
                     className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
                   >
                     Email Support

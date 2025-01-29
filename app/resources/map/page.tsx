@@ -1,13 +1,13 @@
 'use client'
 
 import { Map } from 'lucide-react'
-import PageHeader from '../../../components/common/page-header'
+import { PageHeader } from '@/components/common/PageHeader'
 import InteractiveMap from '../../../components/map/interactive-map'
 
 export default function MapPage() {
   return (
     <div className="">
-      <main className="flex-grow">
+      <main className="flex-grow pt-20">
         <PageHeader
           title="Interactive Map"
           icon={Map}
