@@ -30,7 +30,7 @@ export const menuItems = [
     title: 'Get Involved',
     submenu: [
       { title: 'Why Join VPULL', href: '/get-involved/why-join' },
-      { title: 'Roles of Stakeholders', href: '/get-involved/stakeholder-roles' },
+      // { title: 'Roles of Stakeholders', href: '/get-involved/stakeholder-roles' },
       { title: 'Submit Your Ideas', href: '/get-involved/submit-ideas' },
       { title: 'Volunteer Opportunities', href: '/get-involved/volunteer' },
     ],

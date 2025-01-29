@@ -1,12 +1,12 @@
 'use client'
 
 import { HelpCircle } from 'lucide-react'
-import PageHeader from '../../../components/common/page-header'
+import { PageHeader } from '@/components/common/PageHeader'
 
 export default function FAQPage() {
   return (
     <div className="">
-      <main className="flex-grow">
+      <main className="flex-grow pt-20">
         <PageHeader
           title="Frequently Asked Questions"
           icon={HelpCircle}

@@ -362,7 +362,7 @@ function VPULLProcessFlow() {
                 {/* Stakeholder Nodes */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-bounce-slow">
                   <div className="bg-green-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    GVMC
+                    Government 
                   </div>
                 </div>
                 <div className="absolute top-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-100">
@@ -382,7 +382,7 @@ function VPULLProcessFlow() {
                 </div>
                 <div className="absolute bottom-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-400">
                   <div className="bg-orange-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    Community
+                  Civil Society
                   </div>
                 </div>
                 <div className="absolute top-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-500">

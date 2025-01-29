@@ -32,47 +32,57 @@ export function PageHeader({
       colors.pageHeader,
       className
     )}>
-      {/* Rotating Background Pattern */}
-      <motion.div 
-        className="absolute z-0"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-        style={{
-          opacity: 1,
-          backgroundImage: 'url(/assets/backdrops/circle_pattern.png)',
-          backgroundSize: 'auto',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          width: '300px',
-          height: '300px',
-          left: '200px',
-          top: '30%',
-          transform: 'translateY(-50%)'
-        }}
-      />
-
-      {/* Background Shapes */}
-      <div className="absolute inset-0">
+      {/* Animated Wave Background */}
+      <div className="absolute inset-0 overflow-hidden">
         {/* Base gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#8B4513] via-[#A66E38] to-[#D2691E] opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-600 to-blue-400 opacity-90" />
         
-        {/* Rounded squares in different sizes and angles */}
+        {/* Animated Waves */}
+        <motion.div
+          className="absolute inset-0"
+          initial={{ y: 0 }}
+          animate={{ y: [-20, 0, -20] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <svg className="absolute bottom-0 left-0 w-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path
+              d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+              className="fill-blue-400/20"
+            />
+            <path
+              d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
+              className="fill-blue-500/20"
+            />
+            <path
+              d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
+              className="fill-blue-600/20"
+            />
+          </svg>
+        </motion.div>
+
+        {/* Animated Particles */}
         <div className="absolute inset-0">
-          {/* Large squares */}
-          <div className="absolute -right-20 -top-20 w-80 h-80 bg-[#D2691E]/20 rounded-[2rem] transform rotate-15" />
-          <div className="absolute -left-20 bottom-0 w-96 h-96 bg-[#8B4513]/30 rounded-[3rem] transform -rotate-12" />
-          
-          {/* Medium squares */}
-          <div className="absolute right-1/4 top-1/3 w-48 h-48 bg-[#A66E38]/20 rounded-[1.5rem] transform rotate-45" />
-          <div className="absolute left-1/3 -bottom-10 w-56 h-56 bg-[#CD853F]/25 rounded-[2rem] transform -rotate-15" />
-          
-          {/* Small squares */}
-          <div className="absolute right-1/3 bottom-1/4 w-32 h-32 bg-[#DEB887]/20 rounded-[1rem] transform rotate-30" />
-          <div className="absolute left-1/4 top-1/4 w-24 h-24 bg-[#B8860B]/20 rounded-[1rem] transform -rotate-[25deg]" />
-          
-          {/* Extra small squares for detail */}
-          <div className="absolute right-1/2 top-1/2 w-16 h-16 bg-[#DAA520]/15 rounded-lg transform rotate-[60deg]" />
-          <div className="absolute left-2/3 bottom-1/3 w-20 h-20 bg-[#D2691E]/20 rounded-lg transform -rotate-[35deg]" />
+          {Array.from({ length: 20 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 bg-blue-200 rounded-full"
+              initial={{
+                x: Math.random() * 100 + "%",
+                y: Math.random() * 100 + "%",
+                scale: Math.random() * 0.5 + 0.5,
+                opacity: Math.random() * 0.5 + 0.25
+              }}
+              animate={{
+                y: [null, "-50%"],
+                opacity: [null, 0]
+              }}
+              transition={{
+                duration: Math.random() * 2 + 2,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            />
+          ))}
         </div>
 
         {/* Subtle dot pattern overlay */}
@@ -87,43 +97,39 @@ export function PageHeader({
         {/* Breadcrumbs */}
         {breadcrumbItems && (
           <nav className="mb-2">
-            <ol className="flex items-center space-x-2 text-sm text-white">
+            <ol className="flex items-center space-x-2 text-sm text-white/90">
               {breadcrumbItems.map((item, index) => (
                 <li key={index} className="flex items-center">
-                  {index > 0 && <ChevronRight className="w-4 h-4 mx-2 text-white" />}
+                  {index > 0 && <ChevronRight className="w-4 h-4 mx-2 text-white/70" />}
                   {item.href ? (
                     <Link 
                       href={item.href}
-                      className="hover:text-gray-200 transition-colors"
+                      className="hover:text-white transition-colors"
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="text-white">{item.label}</span>
+                    <span className="text-white/70">{item.label}</span>
                   )}
                 </li>
               ))}
             </ol>
           </nav>
         )}
-    
+
         {/* Title Section */}
-        <div className="relative">
-          <div className="flex items-center space-x-3">
-            {Icon && (
-              <div className="flex-shrink-0">
-                <Icon className="w-8 h-8 text-white" />
-              </div>
-            )}
-            <h1 className="text-3xl md:text-4xl font-bold text-white">
-              {title}
-            </h1>
-          </div>
-          {subtitle && (
-            <p className="text-lg text-white max-w-3xl mt-3 ml-11">
-              {subtitle}
-            </p>
+        <div className="flex items-center space-x-4">
+          {Icon && (
+            <div className="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
+              <Icon className="w-6 h-6 text-white" />
+            </div>
           )}
+          <div>
+            <h1 className="text-3xl font-bold text-white mb-1">{title}</h1>
+            {subtitle && (
+              <p className="text-lg text-blue-100">{subtitle}</p>
+            )}
+          </div>
         </div>
       </div>
     </div>
