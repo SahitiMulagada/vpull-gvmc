@@ -37,6 +37,19 @@ const MapComponent = ({ selectedLayers }: MapComponentProps) => {
   const mapInstanceRef = useRef<LeafletMap | null>(null)
   const geoJsonLayersRef = useRef<Record<string, LeafletGeoJSON>>({})
 
+  // Function to create popup content
+  const createPopupContent = (properties: any) => {
+    const name = properties.name || properties.Name || properties.NAME
+    const nameTe = properties.name_te || properties.Name_te || properties.NAME_TE
+    
+    return `
+      <div class="p-2">
+        ${name ? `<div><strong>Name:</strong> ${name}</div>` : ''}
+        ${nameTe ? `<div><strong>తెలుగు పేరు:</strong> ${nameTe}</div>` : ''}
+      </div>
+    `
+  }
+
   // Effect to initialize map
   useEffect(() => {
     if (typeof window === 'undefined' || !mapRef.current) return
@@ -88,15 +101,16 @@ const MapComponent = ({ selectedLayers }: MapComponentProps) => {
           Object.entries(geoLayers).map(async ([key, layer]) => {
             try {
               const response = await fetch(layer.path)
+              if (!response.ok) {
+                throw new Error(`Failed to load ${key}: ${response.statusText}`)
+              }
               const geoJson = await response.json()
 
               const geoJsonLayer = L.geoJSON(geoJson, {
                 style: layer.style,
                 onEachFeature: (feature, layer) => {
                   if (feature.properties) {
-                    const popupContent = Object.entries(feature.properties)
-                      .map(([key, value]) => `<strong>${key}:</strong> ${value}`)
-                      .join('<br>')
+                    const popupContent = createPopupContent(feature.properties)
                     layer.bindPopup(popupContent)
                   }
                 }
@@ -104,6 +118,11 @@ const MapComponent = ({ selectedLayers }: MapComponentProps) => {
 
               // Store the layer reference
               geoJsonLayersRef.current[key] = geoJsonLayer
+
+              // If this is GVMC and it's in selectedLayers, add it to the map
+              if (key === 'GVMC' && selectedLayers.includes('GVMC')) {
+                geoJsonLayer.addTo(map)
+              }
             } catch (error) {
               console.error(`Error loading GeoJSON layer ${key}:`, error)
             }
@@ -121,7 +140,7 @@ const MapComponent = ({ selectedLayers }: MapComponentProps) => {
     }
 
     initMap()
-  }, [])
+  }, [selectedLayers]) // Added selectedLayers to dependencies
 
   // Effect to handle layer visibility
   useEffect(() => {
