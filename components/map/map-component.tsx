@@ -1,79 +1,60 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { MapContainer, TileLayer, LayersControl, ZoomControl } from 'react-leaflet'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { useEffect, useRef } from 'react'
+import type { Map as LeafletMap } from 'leaflet'
 
-const baseLayers = [
-  {
-    name: 'OpenStreetMap',
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  },
-  {
-    name: 'Satellite',
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    attribution: '&copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
-  },
-  {
-    name: 'Terrain',
-    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://opentopomap.org">OpenTopoMap</a> contributors'
-  }
-]
-
-interface MapComponentProps {
-  center: [number, number]
-  zoom: number
-}
-
-export default function MapComponent({ center, zoom }: MapComponentProps) {
-  const [isMounted, setIsMounted] = useState(false)
+const MapComponent = () => {
+  const mapRef = useRef<HTMLDivElement>(null)
+  const mapInstanceRef = useRef<LeafletMap | null>(null)
 
   useEffect(() => {
-    setIsMounted(true)
-    // Fix Leaflet default marker icon issue
-    delete L.Icon.Default.prototype._getIconUrl
-    L.Icon.Default.mergeOptions({
-      iconRetinaUrl: '/leaflet/marker-icon-2x.png',
-      iconUrl: '/leaflet/marker-icon.png',
-      shadowUrl: '/leaflet/marker-shadow.png',
-    })
+    if (typeof window === 'undefined' || !mapRef.current) return
+
+    const initMap = async () => {
+      try {
+        // Only import Leaflet on the client side
+        const L = await import('leaflet')
+        
+        // Import CSS
+        await import('leaflet/dist/leaflet.css')
+
+        // If map is already initialized, return
+        if (mapInstanceRef.current) return
+
+        // Initialize the map
+        const map = L.map(mapRef.current).setView([17.6868, 83.2185], 12)
+
+        // Add the OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: ' OpenStreetMap contributors'
+        }).addTo(map)
+
+        // Store the map instance
+        mapInstanceRef.current = map
+
+        // Fix marker icon issues
+        L.Icon.Default.imagePath = '/leaflet/'
+
+        return () => {
+          map.remove()
+          mapInstanceRef.current = null
+        }
+      } catch (error) {
+        console.error('Error initializing map:', error)
+      }
+    }
+
+    initMap()
   }, [])
 
-  if (!isMounted) {
-    return (
-      <div className="w-full h-[600px] bg-gray-100 flex items-center justify-center">
-        <div className="text-gray-500">Loading map...</div>
-      </div>
-    )
-  }
-
   return (
-    <div className="w-full h-[600px]">
-      <MapContainer
-        center={center}
-        zoom={zoom}
-        className="w-full h-full"
-        zoomControl={false}
-      >
-        <ZoomControl position="topright" />
-        <LayersControl position="topright">
-          {baseLayers.map((layer) => (
-            <LayersControl.BaseLayer
-              key={layer.name}
-              name={layer.name}
-              checked={layer.name === 'OpenStreetMap'}
-            >
-              <TileLayer
-                url={layer.url}
-                attribution={layer.attribution}
-              />
-            </LayersControl.BaseLayer>
-          ))}
-        </LayersControl>
-      </MapContainer>
-    </div>
+    <div 
+      ref={mapRef} 
+      style={{ width: '100%', height: '100%' }}
+      className="leaflet-container"
+    />
   )
 }
+
+export default MapComponent

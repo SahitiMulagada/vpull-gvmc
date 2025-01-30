@@ -1,46 +1,39 @@
 'use client'
 
-import { Map } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
-import InteractiveMap from '../../../components/map/interactive-map'
+import { Map } from 'lucide-react'
+import dynamic from 'next/dynamic'
+
+// Import map component with no SSR
+const MapComponent = dynamic(
+  () => import('@/components/map/map-component'),
+  { 
+    ssr: false,
+    loading: () => (
+      <div className="h-full w-full flex items-center justify-center bg-gray-50">
+        <p>Loading map...</p>
+      </div>
+    )
+  }
+)
 
 export default function MapPage() {
   return (
-    <div className="">
-      <main className="flex-grow pt-20">
+    <div className="min-h-screen bg-gray-50">
+      <div className="relative pt-20">
         <PageHeader
           title="Interactive Map"
+          subtitle="Explore Visakhapatnam's urban development projects"
           icon={Map}
-          breadcrumbItems={[
-            { label: 'Home', href: '/' },
-            { label: 'Resources' },
-            { label: 'Map' }
-          ]}
         />
         <div className="container mx-auto px-4 py-8">
           <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="p-6">
-              <div className="mb-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Visakhapatnam City Map</h3>
-                <p className="text-gray-600">
-                  Explore Visakhapatnam using our interactive map. Toggle between different map layers using the controls in the top right corner.
-                </p>
-              </div>
-              <div className="rounded-lg overflow-hidden border border-gray-200">
-                <InteractiveMap />
-              </div>
-              <div className="mt-4 text-sm text-gray-500">
-                <p>Map data sources:</p>
-                <ul className="list-disc list-inside">
-                  <li>OpenStreetMap - Street view</li>
-                  <li>ESRI - Satellite imagery</li>
-                  <li>OpenTopoMap - Terrain view</li>
-                </ul>
-              </div>
+            <div style={{ height: '600px', position: 'relative' }}>
+              <MapComponent />
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   )
 }
