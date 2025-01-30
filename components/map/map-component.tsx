@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import type { Map as LeafletMap, GeoJSON as LeafletGeoJSON } from 'leaflet'
-import { geoLayers } from '@/data/geoLayers'
+import dynamic from 'next/dynamic'
 
 // Base layer configurations
 const baseLayers = {
@@ -25,114 +25,105 @@ const baseLayers = {
     url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
     attribution: ' OpenStreetMap contributors  CARTO',
     name: 'Dark Mode'
+  },
+  EsriStreets: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: ' Esri',
+    name: 'Esri Streets'
+  },
+  EsriTopo: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: ' Esri',
+    name: 'Esri Topographic'
   }
 }
 
 interface MapComponentProps {
+  layers: Array<{
+    id: string
+    name: string
+    style: {
+      color: string
+    }
+    features: any[]
+  }>
   selectedLayers: string[]
 }
 
-const MapComponent = ({ selectedLayers }: MapComponentProps) => {
-  const mapRef = useRef<HTMLDivElement>(null)
-  const mapInstanceRef = useRef<LeafletMap | null>(null)
-  const geoJsonLayersRef = useRef<Record<string, LeafletGeoJSON>>({})
+const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
+  const mapRef = useRef<LeafletMap | null>(null)
+  const mapContainerRef = useRef<HTMLDivElement>(null)
+  const layersRef = useRef<{ [key: string]: LeafletGeoJSON }>({})
+  const baseLayersRef = useRef<{ [key: string]: any }>({})
+  const L = useRef<any>(null)
 
-  // Function to create popup content
-  const createPopupContent = (properties: any) => {
-    const name = properties.name || properties.Name || properties.NAME
-    const nameTe = properties.name_te || properties.Name_te || properties.NAME_TE
-    
-    return `
-      <div class="p-2">
-        ${name ? `<div><strong>Name:</strong> ${name}</div>` : ''}
-        ${nameTe ? `<div><strong>తెలుగు పేరు:</strong> ${nameTe}</div>` : ''}
-      </div>
-    `
-  }
-
-  // Effect to initialize map
+  // Initialize map
   useEffect(() => {
-    if (typeof window === 'undefined' || !mapRef.current) return
+    if (typeof window === 'undefined' || !mapContainerRef.current) return
 
     const initMap = async () => {
       try {
-        // Import Leaflet and plugins
-        const L = await import('leaflet')
-        await import('leaflet/dist/leaflet.css')
-        await import('leaflet-fullscreen')
-        await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
+        // Only initialize if map doesn't exist
+        if (!mapRef.current) {
+          // Dynamically import Leaflet and plugins
+          const leaflet = await import('leaflet')
+          const fullscreen = await import('leaflet-fullscreen')
+          L.current = leaflet.default
+          
+          // Import CSS
+          await import('leaflet/dist/leaflet.css')
+          await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
 
-        // If map is already initialized, return
-        if (mapInstanceRef.current) return
+          const map = L.current.map(mapContainerRef.current, {
+            fullscreenControl: true,
+            fullscreenControlOptions: {
+              position: 'topleft'
+            },
+            zoomControl: false, // We'll add it separately to have more control
+            attributionControl: false // We'll add it separately
+          }).setView([17.6868, 83.2185], 12)
+          
+          // Add zoom control to top-right
+          L.current.control.zoom({
+            position: 'topright'
+          }).addTo(map)
 
-        // Initialize the map
-        const map = L.map(mapRef.current, {
-          fullscreenControl: true,
-          fullscreenControlOptions: {
-            position: 'topleft'
-          }
-        }).setView([17.6868, 83.2185], 10)
+          // Add scale control to bottom-right
+          L.current.control.scale({
+            position: 'bottomright',
+            imperial: false // Only show metric scale
+          }).addTo(map)
 
-        // Create base layers
-        const baseMaps = Object.entries(baseLayers).reduce((acc, [key, config]) => {
-          acc[config.name] = L.tileLayer(config.url, {
-            attribution: config.attribution,
-            maxZoom: 19
-          })
-          return acc
-        }, {} as Record<string, L.TileLayer>)
-
-        // Add the default layer (OpenStreetMap)
-        baseMaps[baseLayers.OpenStreetMap.name].addTo(map)
-
-        // Add base layer control
-        L.control.layers(baseMaps, {}, { 
-          position: 'topright'
-        }).addTo(map)
-
-        // Fix marker icon issues
-        L.Icon.Default.imagePath = '/leaflet/'
-
-        // Store the map instance
-        mapInstanceRef.current = map
-
-        // Load all GeoJSON layers
-        await Promise.all(
-          Object.entries(geoLayers).map(async ([key, layer]) => {
-            try {
-              const response = await fetch(layer.path)
-              if (!response.ok) {
-                throw new Error(`Failed to load ${key}: ${response.statusText}`)
-              }
-              const geoJson = await response.json()
-
-              const geoJsonLayer = L.geoJSON(geoJson, {
-                style: layer.style,
-                onEachFeature: (feature, layer) => {
-                  if (feature.properties) {
-                    const popupContent = createPopupContent(feature.properties)
-                    layer.bindPopup(popupContent)
-                  }
-                }
-              })
-
-              // Store the layer reference
-              geoJsonLayersRef.current[key] = geoJsonLayer
-
-              // If this is GVMC and it's in selectedLayers, add it to the map
-              if (key === 'GVMC' && selectedLayers.includes('GVMC')) {
-                geoJsonLayer.addTo(map)
-              }
-            } catch (error) {
-              console.error(`Error loading GeoJSON layer ${key}:`, error)
+          // Add attribution control to bottom-right
+          L.current.control.attribution({
+            position: 'bottomright'
+          }).addTo(map)
+          
+          // Initialize all base layers
+          Object.entries(baseLayers).forEach(([key, config]) => {
+            const layer = L.current.tileLayer(config.url, {
+              attribution: config.attribution,
+              maxZoom: 19
+            })
+            baseLayersRef.current[key] = layer
+            
+            // Add the OpenStreetMap layer by default
+            if (key === 'OpenStreetMap') {
+              layer.addTo(map)
             }
           })
-        )
 
-        return () => {
-          map.remove()
-          mapInstanceRef.current = null
-          geoJsonLayersRef.current = {}
+          // Add layer control
+          L.current.control.layers(
+            baseLayersRef.current,
+            {},
+            { 
+              position: 'topright',
+              collapsed: false // Keep the layer control expanded by default
+            }
+          ).addTo(map)
+          
+          mapRef.current = map
         }
       } catch (error) {
         console.error('Error initializing map:', error)
@@ -140,32 +131,87 @@ const MapComponent = ({ selectedLayers }: MapComponentProps) => {
     }
 
     initMap()
-  }, [selectedLayers]) // Added selectedLayers to dependencies
+    
+    // Cleanup
+    return () => {
+      if (mapRef.current) {
+        mapRef.current.remove()
+        mapRef.current = null
+      }
+    }
+  }, [])
 
-  // Effect to handle layer visibility
+  // Handle layer visibility
   useEffect(() => {
-    const map = mapInstanceRef.current
-    if (!map) return
+    if (!mapRef.current || !L.current || typeof window === 'undefined') return
 
-    // Update layer visibility based on selection
-    Object.entries(geoJsonLayersRef.current).forEach(([layerId, layer]) => {
-      if (selectedLayers.includes(layerId)) {
-        if (!map.hasLayer(layer)) {
-          layer.addTo(map)
-        }
-      } else {
-        if (map.hasLayer(layer)) {
-          map.removeLayer(layer)
+    // Remove all existing layers first
+    Object.values(layersRef.current).forEach(layer => {
+      if (mapRef.current?.hasLayer(layer)) {
+        layer.remove()
+      }
+    })
+    layersRef.current = {}
+
+    // Add selected layers
+    layers.forEach(layer => {
+      if (selectedLayers.includes(layer.id) && layer.features.length > 0) {
+        try {
+          const geoJsonFeatures = layer.features.map(feature => ({
+            type: 'Feature',
+            geometry: feature.geometry,
+            properties: {
+              ...feature.properties,
+              id: feature.id,
+              name: feature.name,
+              nameTe: feature.nameTe
+            }
+          }))
+
+          const geoJsonLayer = L.current.geoJSON(
+            {
+              type: 'FeatureCollection',
+              features: geoJsonFeatures
+            },
+            {
+              style: () => ({
+                color: layer.style.color,
+                weight: 2,
+                opacity: 0.8,
+                fillOpacity: 0.35
+              }),
+              onEachFeature: (feature: any, layer: any) => {
+                if (feature.properties) {
+                  const name = feature.properties.name || ''
+                  const nameTe = feature.properties.nameTe ? ` (${feature.properties.nameTe})` : ''
+                  layer.bindPopup(`${name}${nameTe}`)
+                }
+              }
+            }
+          )
+
+          if (mapRef.current) {
+            geoJsonLayer.addTo(mapRef.current)
+            layersRef.current[layer.id] = geoJsonLayer
+
+            // Fit bounds to the layer if it's the only one selected
+            if (selectedLayers.length === 1) {
+              const bounds = geoJsonLayer.getBounds()
+              mapRef.current.fitBounds(bounds, { padding: [50, 50] })
+            }
+          }
+        } catch (error) {
+          console.error(`Error adding layer ${layer.id}:`, error)
         }
       }
     })
-  }, [selectedLayers])
+  }, [layers, selectedLayers])
 
   return (
     <div 
-      ref={mapRef} 
-      style={{ width: '100%', height: '100%' }}
-      className="leaflet-container"
+      ref={mapContainerRef} 
+      id="map" 
+      className="w-full h-full relative rounded-lg shadow-lg" 
     />
   )
 }

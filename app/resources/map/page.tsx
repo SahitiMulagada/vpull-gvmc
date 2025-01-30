@@ -3,8 +3,10 @@
 import { PageHeader } from '@/components/common/PageHeader'
 import { Map } from 'lucide-react'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
-import { LayerSelector } from '@/components/map/layer-selector'
+import { useEffect, useState } from 'react'
+import { LayerTreeSelector } from '@/components/map/layer-tree-selector'
+import { geoLayers } from '@/data/geoLayers'
+import { loadGeoJsonFeatures, type GeoFeature } from '@/app/api/geo/actions'
 
 // Import map component with no SSR
 const MapComponent = dynamic(
@@ -19,47 +21,70 @@ const MapComponent = dynamic(
   }
 )
 
+interface LayerWithFeatures {
+  id: string
+  name: string
+  style: {
+    color: string
+  }
+  features: GeoFeature[]
+}
+
 export default function MapPage() {
-  // Initialize with GVMC selected by default
+  const [layers, setLayers] = useState<LayerWithFeatures[]>([])
   const [selectedLayers, setSelectedLayers] = useState<string[]>(['GVMC'])
 
+  // Load GeoJSON features
+  useEffect(() => {
+    const loadLayers = async () => {
+      const layerPromises = Object.entries(geoLayers).map(async ([id, layer]) => {
+        const features = await loadGeoJsonFeatures(layer.path)
+        return {
+          id,
+          name: layer.name,
+          style: layer.style,
+          color: layer.style.color,
+          features
+        }
+      })
+      
+      const layersWithFeatures = await Promise.all(layerPromises)
+      setLayers(layersWithFeatures)
+    }
+
+    loadLayers()
+  }, [])
+
   const handleLayerToggle = (layerId: string) => {
-    setSelectedLayers(prev => {
-      if (prev.includes(layerId)) {
-        return prev.filter(id => id !== layerId)
-      } else {
-        return [...prev, layerId]
-      }
-    })
+    setSelectedLayers(prev => 
+      prev.includes(layerId)
+        ? prev.filter(id => id !== layerId)
+        : [...prev, layerId]
+    )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="relative pt-20">
-        <PageHeader
-          title="Interactive Map"
-          subtitle="Explore Visakhapatnam's urban development projects"
-          icon={Map}
-        />
-        <div className="container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Layer Selector */}
-            <div className="lg:col-span-1">
-              <LayerSelector
-                selectedLayers={selectedLayers}
-                onLayerToggle={handleLayerToggle}
-              />
-            </div>
-            
-            {/* Map Container */}
-            <div className="lg:col-span-3">
-              <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                <div style={{ height: '600px', position: 'relative' }}>
-                  <MapComponent selectedLayers={selectedLayers} />
-                </div>
-              </div>
-            </div>
-          </div>
+    <div className="flex flex-col h-screen">
+      <PageHeader 
+        title="Map Visualization" 
+        icon={Map}
+        subtitle="Explore Vizag's urban landscape through interactive map layers"
+      />
+      
+      <div className="flex flex-1 overflow-hidden">
+        <div className="w-80 p-4 bg-white border-r overflow-y-auto">
+          <LayerTreeSelector
+            layers={layers}
+            selectedItems={selectedLayers}
+            onItemToggle={handleLayerToggle}
+          />
+        </div>
+        
+        <div className="flex-1 relative">
+          <MapComponent
+            layers={layers}
+            selectedLayers={selectedLayers}
+          />
         </div>
       </div>
     </div>
