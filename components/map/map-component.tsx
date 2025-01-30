@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import type { Map as LeafletMap } from 'leaflet'
+import type { Map as LeafletMap, GeoJSON as LeafletGeoJSON } from 'leaflet'
+import { geoLayers } from '@/data/geoLayers'
 
 // Base layer configurations
 const baseLayers = {
@@ -27,22 +28,24 @@ const baseLayers = {
   }
 }
 
-const MapComponent = () => {
+interface MapComponentProps {
+  selectedLayers: string[]
+}
+
+const MapComponent = ({ selectedLayers }: MapComponentProps) => {
   const mapRef = useRef<HTMLDivElement>(null)
   const mapInstanceRef = useRef<LeafletMap | null>(null)
+  const geoJsonLayersRef = useRef<Record<string, LeafletGeoJSON>>({})
 
+  // Effect to initialize map
   useEffect(() => {
     if (typeof window === 'undefined' || !mapRef.current) return
 
     const initMap = async () => {
       try {
-        // Only import Leaflet on the client side
+        // Import Leaflet and plugins
         const L = await import('leaflet')
-        
-        // Import CSS
         await import('leaflet/dist/leaflet.css')
-        
-        // Import fullscreen plugin
         await import('leaflet-fullscreen')
         await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
 
@@ -55,10 +58,10 @@ const MapComponent = () => {
           fullscreenControlOptions: {
             position: 'topleft'
           }
-        }).setView([17.6868, 83.2185], 12)
+        }).setView([17.6868, 83.2185], 10)
 
         // Create base layers
-        const layers = Object.entries(baseLayers).reduce((acc, [key, config]) => {
+        const baseMaps = Object.entries(baseLayers).reduce((acc, [key, config]) => {
           acc[config.name] = L.tileLayer(config.url, {
             attribution: config.attribution,
             maxZoom: 19
@@ -67,10 +70,12 @@ const MapComponent = () => {
         }, {} as Record<string, L.TileLayer>)
 
         // Add the default layer (OpenStreetMap)
-        layers[baseLayers.OpenStreetMap.name].addTo(map)
+        baseMaps[baseLayers.OpenStreetMap.name].addTo(map)
 
-        // Add layer control
-        L.control.layers(layers, {}, { position: 'topright' }).addTo(map)
+        // Add base layer control
+        L.control.layers(baseMaps, {}, { 
+          position: 'topright'
+        }).addTo(map)
 
         // Fix marker icon issues
         L.Icon.Default.imagePath = '/leaflet/'
@@ -78,9 +83,37 @@ const MapComponent = () => {
         // Store the map instance
         mapInstanceRef.current = map
 
+        // Load all GeoJSON layers
+        await Promise.all(
+          Object.entries(geoLayers).map(async ([key, layer]) => {
+            try {
+              const response = await fetch(layer.path)
+              const geoJson = await response.json()
+
+              const geoJsonLayer = L.geoJSON(geoJson, {
+                style: layer.style,
+                onEachFeature: (feature, layer) => {
+                  if (feature.properties) {
+                    const popupContent = Object.entries(feature.properties)
+                      .map(([key, value]) => `<strong>${key}:</strong> ${value}`)
+                      .join('<br>')
+                    layer.bindPopup(popupContent)
+                  }
+                }
+              })
+
+              // Store the layer reference
+              geoJsonLayersRef.current[key] = geoJsonLayer
+            } catch (error) {
+              console.error(`Error loading GeoJSON layer ${key}:`, error)
+            }
+          })
+        )
+
         return () => {
           map.remove()
           mapInstanceRef.current = null
+          geoJsonLayersRef.current = {}
         }
       } catch (error) {
         console.error('Error initializing map:', error)
@@ -89,6 +122,25 @@ const MapComponent = () => {
 
     initMap()
   }, [])
+
+  // Effect to handle layer visibility
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    if (!map) return
+
+    // Update layer visibility based on selection
+    Object.entries(geoJsonLayersRef.current).forEach(([layerId, layer]) => {
+      if (selectedLayers.includes(layerId)) {
+        if (!map.hasLayer(layer)) {
+          layer.addTo(map)
+        }
+      } else {
+        if (map.hasLayer(layer)) {
+          map.removeLayer(layer)
+        }
+      }
+    })
+  }, [selectedLayers])
 
   return (
     <div 
