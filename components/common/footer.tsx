@@ -2,9 +2,10 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { Facebook, Twitter, Instagram, Youtube, Phone, Mail, MapPin } from 'lucide-react'
+import { Facebook, Twitter, Instagram, Youtube, Mail } from 'lucide-react'
 import { socialLinks } from '../../data/menuItems'
 import { useLanguage } from '../../contexts/LanguageContext'
+import Image from 'next/image'
 
 export function Footer() {
   const { language } = useLanguage()
@@ -29,70 +30,90 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* About Section */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">{language === 'en' ? 'About Us' : 'మా గురించి'}</h3>
-            <p className="text-gray-300 text-sm">
-              {language === 'en'
-                ? 'Commissioner & Director of Municipal Administration is dedicated to implementing and monitoring cleanliness initiatives across Andhra Pradesh, ensuring a cleaner and healthier environment for all citizens.'
-                : 'స్వచ్ఛ ఆంధ్ర కార్పొరేషన్ ఆంధ్రప్రదేశ్ అంతటా శుభ్రపరిచే కార్యక్రమాలను అమలు చేయడానికి మరియు పర్యవేక్షించడానికి నిబద్ధతతో ఉంది, అన్ని పౌరులకు శుభ్రమైన మరియు ఆరోగ్యకరమైన వాతావరణాన్ని నిర్ధారిస్తుంది.'}
+            <h3 className="text-lg font-semibold mb-4">About VIPULL</h3>
+            <p className="text-gray-300 text-sm mb-4">
+              Vizag Prajamukhi Urban Living Lab (VIPULL) is dedicated to making Visakhapatnam better through collaborative efforts and innovative solutions.
             </p>
+            <div className="flex items-center space-x-2 text-sm">
+              <Mail size={16} className="text-blue-400" />
+              <a href="mailto:vizag.prajamukhi.ull@gmail.com" className="text-gray-300 hover:text-white transition-colors">
+                vizag.prajamukhi.ull@gmail.com
+              </a>
+            </div>
+          </div>
+
+          {/* Partners */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">In Collaboration With</h3>
+            <div className="flex items-center mb-4">
+              <div className="relative w-32 h-16">
+                <Image
+                  src="/assets/logos/gvmc.png"
+                  alt="GVMC"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
+            <p className="text-sm text-gray-300">Greater Visakhapatnam Municipal Corporation</p>
+          </div>
+
+          {/* Implementation Partner */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Implementation Partner</h3>
+            <div className="space-y-4">
+              <div>
+                <div className="relative w-32 h-16 mb-2">
+                  <Image
+                    src="/assets/logos/main_teri_logo.png"
+                    alt="TERI"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <p className="text-sm text-gray-300">The Energy and Resources Institute (TERI)</p>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">{language === 'en' ? 'Quick Links' : 'త్వరిత లింకులు'}</h3>
+            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/about" className="text-gray-300 hover:text-white transition-colors">
-                  {language === 'en' ? 'About Us' : 'మా గురించి'}
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/schemes" className="text-gray-300 hover:text-white transition-colors">
-                  {language === 'en' ? 'Schemes' : 'పథకాలు'}
+                <Link href="/resources/map" className="text-gray-300 hover:text-white transition-colors">
+                  GVMC Map
                 </Link>
               </li>
               <li>
-                <Link href="/initiatives" className="text-gray-300 hover:text-white transition-colors">
-                  {language === 'en' ? 'Initiatives' : 'కార్యక్రమాలు'}
+                <Link href="/resources/events" className="text-gray-300 hover:text-white transition-colors">
+                  Events
                 </Link>
               </li>
               <li>
-                <Link href="/resources" className="text-gray-300 hover:text-white transition-colors">
-                  {language === 'en' ? 'Resources' : 'వనరులు'}
+                <Link href="/contact" className="text-gray-300 hover:text-white transition-colors">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/resources/reports" className="text-gray-300 hover:text-white transition-colors">
+                  Reports & Publications
                 </Link>
               </li>
             </ul>
           </div>
+        </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">{language === 'en' ? 'Contact Us' : 'సంప్రదించండి'}</h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-center space-x-2">
-                <Phone size={16} className="text-blue-400" />
-                <span className="text-gray-300">+91 123-456-7890</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Mail size={16} className="text-blue-400" />
-                <a href="mailto:info@swachhap.gov.in" className="text-gray-300 hover:text-white transition-colors">
-                  info@swachhap.gov.in
-                </a>
-              </li>
-              <li className="flex items-start space-x-2">
-                <MapPin size={16} className="text-blue-400 mt-1" />
-                <span className="text-gray-300">
-                  {language === 'en'
-                    ? 'Commissioner & Director of Municipal Administration, Vijayawada, Andhra Pradesh'
-                    : 'స్వచ్ఛ ఆంధ్ర కార్పొరేషన్, విజయవాడ, ఆంధ్రప్రదేశ్'}
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">{language === 'en' ? 'Connect With Us' : 'మాతో కనెక్ట్ అవ్వండి'}</h3>
-            <div className="flex space-x-4">
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-gray-800">
+          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p> {new Date().getFullYear()} Vizag Prajamukhi Urban Living Lab. All rights reserved.</p>
+            <div className="mt-4 md:mt-0 flex space-x-4">
               {socialLinks?.map((link, index) => (
                 <a
                   key={index}
@@ -108,21 +129,6 @@ export function Footer() {
                   {link.icon === 'youtube' && <Youtube size={20} />}
                 </a>
               ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-gray-800">
-          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-            <p> {new Date().getFullYear()} {language === 'en' ? 'Commissioner & Director of Municipal Administration. All rights reserved.' : 'స్వచ్ఛ ఆంధ్ర కార్పొరేషన్. అన్ని హక్కులు రక్షించబడ్డాయి.'}</p>
-            <div className="mt-4 md:mt-0 flex space-x-4">
-              <Link href="/privacy-policy" className="hover:text-white transition-colors">
-                {language === 'en' ? 'Privacy Policy' : 'గోప్యతా విధానం'}
-              </Link>
-              <Link href="/terms" className="hover:text-white transition-colors">
-                {language === 'en' ? 'Terms of Use' : 'వినియోగ నిబంధనలు'}
-              </Link>
             </div>
           </div>
         </div>

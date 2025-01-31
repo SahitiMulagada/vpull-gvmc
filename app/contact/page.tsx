@@ -86,6 +86,9 @@ export default function ContactPage() {
           {/* Email Contact */}
           <div className="bg-white rounded-xl shadow-sm p-8 mb-12">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">Email Us</h2>
+            <p className="text-gray-600 mb-6">
+              We are interested in hearing from you and welcome any ideas to make Visakhapatnam better. Your suggestions and feedback are valuable to us!
+            </p>
             <div className="flex items-center space-x-3 text-gray-600">
               <Mail className="w-5 h-5" />
               <a href="mailto:vizag.prajamukhi.ull@gmail.com" className="text-blue-600 hover:text-blue-800">
@@ -96,43 +99,73 @@ export default function ContactPage() {
 
           {/* Partnership Sections */}
           <div className="space-y-16">
-            {sections.map((section, idx) => (
-              <div key={idx}>
-                <div className="bg-white rounded-xl shadow-sm p-8">
-                  <h2 className="text-2xl font-semibold text-gray-900 mb-8 flex items-center">
-                    <span className="mr-4">{section.title}</span>
-                    <div className="flex-1 h-px bg-gray-200" />
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-                    {section.organizations.map((org, orgIdx) => (
-                      <div key={orgIdx} className="flex flex-col items-center text-center">
-                        <div className="relative w-64 h-32 mb-4 group">
-                          <Image
-                            src={org.logo}
-                            alt={org.name}
-                            fill
-                            className="object-contain transition-transform duration-300 group-hover:scale-105"
-                          />
+            {/* First Row - Combined Collaboration and Support */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {sections.slice(0, 2).map((section, idx) => (
+                <div key={idx}>
+                  <div className="bg-white rounded-xl shadow-sm p-8 h-full">
+                    <h2 className="text-2xl font-semibold text-gray-900 mb-8 flex items-center">
+                      <span className="mr-4">{section.title}</span>
+                      <div className="flex-1 h-px bg-gray-200" />
+                    </h2>
+                    <div className="grid grid-cols-1 gap-12">
+                      {section.organizations.map((org, orgIdx) => (
+                        <div key={orgIdx} className="flex flex-col items-center text-center">
+                          <div className="relative w-64 h-32 mb-4 group">
+                            <Image
+                              src={org.logo}
+                              alt={org.name}
+                              fill
+                              className="object-contain transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                          <h3 className="text-lg font-medium text-gray-900">
+                            {org.name}
+                          </h3>
+                          {org.subtitle && (
+                            <p className="mt-2 text-sm text-gray-500 max-w-sm">
+                              {org.subtitle}
+                            </p>
+                          )}
                         </div>
-                        <h3 className="text-lg font-medium text-gray-900">
-                          {org.name}
-                        </h3>
-                        {org.subtitle && (
-                          <p className="mt-2 text-sm text-gray-500 max-w-sm">
-                            {org.subtitle}
-                          </p>
-                        )}
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
-                {idx < sections.length - 1 && (
-                  <div className="my-8 flex justify-center">
-                    <div className="w-16 h-1 bg-gradient-to-r from-gray-200 via-gray-400 to-gray-200 rounded-full" />
-                  </div>
-                )}
+              ))}
+            </div>
+
+            {/* Implementation Section */}
+            <div>
+              <div className="bg-white rounded-xl shadow-sm p-8">
+                <h2 className="text-2xl font-semibold text-gray-900 mb-8 flex items-center">
+                  <span className="mr-4">{sections[2].title}</span>
+                  <div className="flex-1 h-px bg-gray-200" />
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                  {sections[2].organizations.map((org, orgIdx) => (
+                    <div key={orgIdx} className="flex flex-col items-center text-center">
+                      <div className="relative w-64 h-32 mb-4 group">
+                        <Image
+                          src={org.logo}
+                          alt={org.name}
+                          fill
+                          className="object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <h3 className="text-lg font-medium text-gray-900">
+                        {org.name}
+                      </h3>
+                      {org.subtitle && (
+                        <p className="mt-2 text-sm text-gray-500 max-w-sm">
+                          {org.subtitle}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
+            </div>
           </div>
 
           {/* Contact Details Section */}

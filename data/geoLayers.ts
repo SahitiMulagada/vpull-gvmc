@@ -23,10 +23,11 @@ export const geoLayers = {
     name: 'GVMC Boundary',
     path: '/assets/shapefiles/geojson/gvmc.geojson',
     style: {
-      color: '#2563eb',
-      weight: 2,
+      color: '#1d4ed8',
+      weight: 3,
       opacity: 1,
-      fillOpacity: 0.1
+      fillOpacity: 0.15,
+      dashArray: ''
     }
   },
   VisakaUrbanZones: {

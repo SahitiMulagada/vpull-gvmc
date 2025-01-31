@@ -50,15 +50,53 @@ interface MapComponentProps {
   selectedLayers: string[]
 }
 
-// Function to generate a color based on the feature properties
-const getFeatureColor = (baseColor: string, index: number, total: number) => {
-  const hsl = baseColor.match(/\d+/g)?.map(Number)
-  if (!hsl || hsl.length !== 3) return baseColor
+// Function to generate a random color with good contrast
+const getRandomColor = () => {
+  // Use HSL color space for better control over color generation
+  const hue = Math.floor(Math.random() * 360) // Random hue (0-360)
+  const saturation = Math.floor(Math.random() * 20) + 60 // 60-80% saturation for vibrant colors
+  const lightness = Math.floor(Math.random() * 20) + 35 // 35-55% lightness for good visibility
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`
+}
 
-  // Adjust the hue while keeping saturation and lightness similar
-  const hueStep = 30 // degrees to shift hue for each feature
-  const newHue = (hsl[0] + (index * hueStep)) % 360
-  return `hsl(${newHue}, ${hsl[1]}%, ${hsl[2]}%)`
+// Function to generate consistent colors for features
+const generateFeatureColors = (features: any[]) => {
+  const colors: { [key: string]: string } = {}
+  
+  // First pass: generate random colors
+  features.forEach(feature => {
+    colors[feature.id] = getRandomColor()
+  })
+  
+  // Second pass: ensure no adjacent features have similar colors
+  features.forEach(feature => {
+    const adjacentColors = new Set<string>()
+    // If the feature has properties indicating adjacency, use them
+    // For now, we'll just ensure colors are different enough
+    const currentColor = colors[feature.id]
+    const hue = parseInt(currentColor.match(/hsl\((\d+)/)?.[1] || '0')
+    
+    // If we find similar colors, generate a new one
+    let attempts = 0
+    while (attempts < 5) {
+      let hasSimilarColor = false
+      Object.values(colors).forEach(color => {
+        if (color !== currentColor) {
+          const otherHue = parseInt(color.match(/hsl\((\d+)/)?.[1] || '0')
+          const hueDiff = Math.abs(hue - otherHue)
+          if (hueDiff < 30 || hueDiff > 330) { // Too similar
+            hasSimilarColor = true
+          }
+        }
+      })
+      
+      if (!hasSimilarColor) break
+      colors[feature.id] = getRandomColor()
+      attempts++
+    }
+  })
+  
+  return colors
 }
 
 const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
@@ -66,6 +104,7 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
   const mapContainerRef = useRef<HTMLDivElement>(null)
   const layersRef = useRef<{ [key: string]: LeafletGeoJSON }>({})
   const baseLayersRef = useRef<{ [key: string]: any }>({})
+  const featureColorsRef = useRef<{ [key: string]: { [key: string]: string } }>({})
   const L = useRef<any>(null)
 
   // Initialize map
@@ -172,7 +211,13 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
 
       if (hasSelectedFeatures && layer.features.length > 0) {
         try {
-          const geoJsonFeatures = layer.features.map((feature, index) => ({
+          // Generate or retrieve colors for this layer's features
+          if (!featureColorsRef.current[layer.id]) {
+            featureColorsRef.current[layer.id] = generateFeatureColors(layer.features)
+          }
+          const layerColors = featureColorsRef.current[layer.id]
+
+          const geoJsonFeatures = layer.features.map(feature => ({
             type: 'Feature',
             geometry: feature.geometry,
             properties: {
@@ -181,7 +226,7 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
               name: feature.name,
               nameTe: feature.nameTe,
               layerId: layer.id,
-              featureColor: getFeatureColor(layer.style.color, index, layer.features.length)
+              featureColor: layerColors[feature.id]
             }
           }))
 
@@ -194,7 +239,7 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
             },
             {
               style: (feature) => ({
-                color: feature?.properties?.featureColor || layer.style.color,
+                color: feature?.properties?.featureColor,
                 weight: 2,
                 opacity: 0.8,
                 fillOpacity: 0.5

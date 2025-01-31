@@ -24,7 +24,8 @@ export const menuItems = [
       { title: 'Reports & Publications', href: '/resources/reports' },
       // { title: 'Data & Tools', href: '/resources/data-tools' },
       { title: 'Events', href: '/resources/events' },
-      { title: 'Map', href: '/resources/map' },
+      { title: 'GVMC Map', href: '/resources/map' },
+      { title: 'GVMC Profile', href: '/resources/gvmc-profile' },
     ],
   },
   {
