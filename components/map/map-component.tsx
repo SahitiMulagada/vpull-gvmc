@@ -50,6 +50,17 @@ interface MapComponentProps {
   selectedLayers: string[]
 }
 
+// Function to generate a color based on the feature properties
+const getFeatureColor = (baseColor: string, index: number, total: number) => {
+  const hsl = baseColor.match(/\d+/g)?.map(Number)
+  if (!hsl || hsl.length !== 3) return baseColor
+
+  // Adjust the hue while keeping saturation and lightness similar
+  const hueStep = 30 // degrees to shift hue for each feature
+  const newHue = (hsl[0] + (index * hueStep)) % 360
+  return `hsl(${newHue}, ${hsl[1]}%, ${hsl[2]}%)`
+}
+
 const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
   const mapRef = useRef<LeafletMap | null>(null)
   const mapContainerRef = useRef<HTMLDivElement>(null)
@@ -155,36 +166,68 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
 
     // Add selected layers
     layers.forEach(layer => {
-      if (selectedLayers.includes(layer.id) && layer.features.length > 0) {
+      const hasSelectedFeatures = layer.features.some(feature => 
+        selectedLayers.includes(`${layer.id}_${feature.id}`)
+      )
+
+      if (hasSelectedFeatures && layer.features.length > 0) {
         try {
-          const geoJsonFeatures = layer.features.map(feature => ({
+          const geoJsonFeatures = layer.features.map((feature, index) => ({
             type: 'Feature',
             geometry: feature.geometry,
             properties: {
               ...feature.properties,
               id: feature.id,
               name: feature.name,
-              nameTe: feature.nameTe
+              nameTe: feature.nameTe,
+              layerId: layer.id,
+              featureColor: getFeatureColor(layer.style.color, index, layer.features.length)
             }
           }))
 
           const geoJsonLayer = L.current.geoJSON(
             {
               type: 'FeatureCollection',
-              features: geoJsonFeatures
+              features: geoJsonFeatures.filter(feature => 
+                selectedLayers.includes(`${layer.id}_${feature.properties.id}`)
+              )
             },
             {
-              style: () => ({
-                color: layer.style.color,
+              style: (feature) => ({
+                color: feature?.properties?.featureColor || layer.style.color,
                 weight: 2,
                 opacity: 0.8,
-                fillOpacity: 0.35
+                fillOpacity: 0.5
               }),
-              onEachFeature: (feature: any, layer: any) => {
+              onEachFeature: (feature: any, leafletLayer: any) => {
                 if (feature.properties) {
+                  // Create popup content
                   const name = feature.properties.name || ''
                   const nameTe = feature.properties.nameTe ? ` (${feature.properties.nameTe})` : ''
-                  layer.bindPopup(`${name}${nameTe}`)
+                  leafletLayer.bindPopup(
+                    `<div class="p-2">
+                      <div class="font-semibold">${name}</div>
+                      ${nameTe ? `<div class="mt-1 text-gray-600">${nameTe}</div>` : ''}
+                    </div>`,
+                    { closeButton: false }
+                  )
+
+                  // Add hover effect
+                  leafletLayer.on({
+                    mouseover: (e: any) => {
+                      const layer = e.target
+                      layer.setStyle({
+                        weight: 3,
+                        fillOpacity: 0.6
+                      })
+                      layer.openPopup()
+                    },
+                    mouseout: (e: any) => {
+                      const layer = e.target
+                      geoJsonLayer.resetStyle(layer)
+                      layer.closePopup()
+                    }
+                  })
                 }
               }
             }
@@ -194,8 +237,8 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
             geoJsonLayer.addTo(mapRef.current)
             layersRef.current[layer.id] = geoJsonLayer
 
-            // Fit bounds to the layer if it's the only one selected
-            if (selectedLayers.length === 1) {
+            // Fit bounds if this is the first layer being shown
+            if (Object.keys(layersRef.current).length === 1) {
               const bounds = geoJsonLayer.getBounds()
               mapRef.current.fitBounds(bounds, { padding: [50, 50] })
             }
