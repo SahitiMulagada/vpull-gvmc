@@ -2,148 +2,258 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter, usePathname } from 'next/navigation'
-import { usePartner } from '@/contexts/PartnerContext'
-import { cn } from '@/lib/utils'
+import { usePathname } from 'next/navigation'
 import {
-  Home,
+  Award,
   Lightbulb,
   Megaphone,
   Users,
-  Award,
+  UsersRound,
+  Building2,
+  Database,
   Settings,
   LogOut,
-  User
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react'
-import type { PartnerSection } from '@/contexts/PartnerContext'
-
-interface UserInfo {
-  firstName: string
-  lastName: string
-}
+import { cn } from '@/lib/utils'
+import { usePartner } from '@/contexts/PartnerContext'
 
 interface NavItem {
   name: string
-  section: PartnerSection
+  section: string
   icon: any
-  href?: string
+  href: string
+  isDirectory?: boolean
+  iconColor: string
 }
 
 const navigation: NavItem[] = [
-  { name: 'Profile', section: 'profile', icon: User, href: '/partners/profile' },
-  { name: 'Ideaspace', section: 'ideaspace', icon: Lightbulb, href: '/partners/ideaspace' },
-  { name: 'Campaigns', section: 'campaigns', icon: Megaphone, href: '/partners/campaigns' },
-  { name: 'Volunteer', section: 'volunteer', icon: Users, href: '/partners/volunteer' },
-  { name: 'My Contributions', section: 'contributions', icon: Award, href: '/partners/contributions' },
+  { 
+    name: 'My Contributions', 
+    section: 'contributions', 
+    icon: Award, 
+    href: '/partners/contributions',
+    iconColor: 'text-blue-500'
+  },
+  { 
+    name: 'Ideaspace', 
+    section: 'ideaspace', 
+    icon: Lightbulb, 
+    href: '/partners/ideaspace',
+    iconColor: 'text-yellow-500'
+  },
+  { 
+    name: 'Campaigns', 
+    section: 'campaigns', 
+    icon: Megaphone, 
+    href: '/partners/campaigns',
+    iconColor: 'text-purple-500'
+  },
+  { 
+    name: 'Volunteer Options', 
+    section: 'volunteer', 
+    icon: Users, 
+    href: '/partners/volunteer',
+    iconColor: 'text-green-500'
+  },
+  { 
+    name: 'Volunteer Directory', 
+    section: 'directory', 
+    icon: UsersRound, 
+    href: '/partners/volunteer-directory', 
+    isDirectory: true,
+    iconColor: 'text-cyan-500'
+  },
+  { 
+    name: 'Partner Directory', 
+    section: 'directory', 
+    icon: Building2, 
+    href: '/partners/partner-directory', 
+    isDirectory: true,
+    iconColor: 'text-indigo-500'
+  },
+  { 
+    name: 'Data Directory', 
+    section: 'directory', 
+    icon: Database, 
+    href: '/partners/data-directory', 
+    isDirectory: true,
+    iconColor: 'text-fuchsia-500'
+  },
 ]
 
 interface Props {
-  userInfo: UserInfo
+  className?: string
 }
 
-export function PartnerSidebar({ userInfo }: Props) {
-  const router = useRouter()
+export function PartnerSidebar({ className }: Props) {
   const pathname = usePathname()
-  const { activeSection, setActiveSection } = usePartner()
+  const { partner } = usePartner()
+  const [isMinimized, setIsMinimized] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isOpen, setIsOpen] = useState(true)
 
-  // Set active section based on URL path
   useEffect(() => {
-    const section = pathname.split('/').pop()
-    if (section && section !== 'dashboard') {
-      setActiveSection(section as any)
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+      setIsOpen(window.innerWidth >= 768)
     }
-  }, [pathname, setActiveSection])
+    
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
-  const handleNavClick = (item: NavItem) => {
-    if (item.href) {
-      setActiveSection(item.section)
-      router.push(item.href)
+  const isActive = (item: NavItem) => {
+    if (item.isDirectory) {
+      return pathname === item.href
+    }
+    return pathname.startsWith(item.href)
+  }
+
+  const toggleSidebar = () => {
+    if (isMobile) {
+      setIsOpen(!isOpen)
+    } else {
+      setIsMinimized(!isMinimized)
     }
   }
 
+  if (!isOpen && isMobile) {
+    return (
+      <button
+        onClick={toggleSidebar}
+        className="fixed top-4 left-4 z-50 p-2 bg-white rounded-full shadow-lg hover:shadow-xl transition-shadow"
+      >
+        <ChevronRight className="w-6 h-6 text-gray-600" />
+      </button>
+    )
+  }
+
   return (
-    <div className="fixed left-0 top-0 h-full w-64 bg-white shadow-lg flex flex-col pt-20">
+    <div 
+      className={cn(
+        "fixed left-0 top-0 h-full bg-white shadow-lg flex flex-col transition-all duration-300 pt-60",
+        isMinimized ? "w-20" : "w-64",
+        isMobile ? "z-50" : "z-30",
+        className
+      )}
+    >
       {/* Logo */}
-      <div className="p-6">
-        <Link href="/partners/dashboard" className="text-2xl font-bold text-gray-900">
-          VIPULL
-        </Link>
-      </div>
-
-      {/* Navigation */}
-      <nav className="flex-1 px-4 pb-4">
-        <div className="space-y-1">
-          {navigation.map((item) => {
-            const isActive = item.href === '/partners/profile'
-              ? pathname === item.href
-              : activeSection === item.section
-
-            return (
-              <button
-                key={item.section}
-                onClick={() => handleNavClick(item)}
-                className={cn(
-                  'group flex items-center w-full px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200',
-                  isActive
-                    ? 'bg-gray-100 text-gray-900 shadow-sm'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                )}
-              >
-                <item.icon
-                  className={cn(
-                    'mr-3 h-5 w-5 flex-shrink-0 transition-colors duration-200',
-                    isActive
-                      ? 'text-gray-900'
-                      : 'text-gray-400 group-hover:text-gray-500'
-                  )}
-                />
-                {item.name}
-              </button>
-            )
-          })}
-        </div>
-      </nav>
-
-      {/* User Info */}
-      <div className="px-4 py-4 border-t border-gray-200">
-        <div className="flex items-center">
-          <div className="flex-shrink-0">
-            <div className="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center">
-              <span className="text-sm font-medium text-gray-600">
-                {userInfo.firstName[0]}
-                {userInfo.lastName[0]}
-              </span>
-            </div>
-          </div>
-          <div className="ml-3">
-            <p className="text-sm font-medium text-gray-900">
-              {userInfo.firstName} {userInfo.lastName}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Section */}
-      <div className="p-4 border-t mt-auto">
-        <Link
-          href="/partners/profile"
+      <div className={cn(
+        "p-6 transition-all duration-300",
+        isMinimized ? "p-4" : "p-6"
+      )}>
+        <Link 
+          href="/partners/dashboard" 
           className={cn(
-            "flex items-center px-4 py-2 text-sm font-medium rounded-md transition-colors",
-            '/partners/profile'
-              ? "bg-blue-50 text-blue-700"
-              : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+            "block text-center transition-all duration-300",
+            isMinimized ? "text-xl" : "text-2xl"
           )}
         >
-          <User className="w-5 h-5 mr-3" />
-          Profile
+          <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-transparent bg-clip-text font-bold">
+            {isMinimized ? "VP" : "V-PULL"}
+          </div>
+          {!isMinimized && (
+            <div className="text-sm text-gray-500 mt-1">
+              Urban Living Lab
+            </div>
+          )}
         </Link>
-        <Link
-          href="/auth/login"
-          className="flex items-center px-4 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-gray-900 mt-2"
-        >
-          <LogOut className="w-5 h-5 mr-3" />
-          Sign out
-        </Link>
+      </div>
+
+      {/* Toggle Button */}
+      <button
+        onClick={toggleSidebar}
+        className={cn(
+          "absolute -right-3 top-8 p-1.5 bg-white rounded-full shadow-md hover:shadow-lg transition-all duration-300",
+          "border border-gray-200"
+        )}
+      >
+        {isMinimized ? (
+          <ChevronRight className="w-4 h-4 text-gray-600" />
+        ) : (
+          <ChevronLeft className="w-4 h-4 text-gray-600" />
+        )}
+      </button>
+
+      {/* Navigation */}
+      <nav className="flex-1 px-4 pb-4 overflow-y-auto">
+        <ul className="space-y-1">
+          {navigation.map((item) => (
+            <li key={item.name}>
+              <Link
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md transition-all duration-300",
+                  isActive(item)
+                    ? "bg-gray-50"
+                    : "hover:bg-gray-50"
+                )}
+              >
+                <item.icon className={cn(
+                  "h-5 w-5 transition-transform duration-300",
+                  item.iconColor,
+                  isActive(item) ? "scale-110" : "group-hover:scale-110"
+                )} />
+                {!isMinimized && (
+                  <span className={cn(
+                    "transition-colors duration-300",
+                    isActive(item) ? "text-gray-900" : "text-gray-600"
+                  )}>
+                    {item.name}
+                  </span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* User Section */}
+      <div className={cn(
+        "p-4 border-t transition-all duration-300",
+        isMinimized ? "items-center" : ""
+      )}>
+        <div className={cn(
+          "flex items-center gap-3",
+          isMinimized ? "justify-center" : "px-4 py-2"
+        )}>
+          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+            <span className="text-sm font-medium text-white">
+              {partner?.name?.[0] || 'P'}
+            </span>
+          </div>
+          {!isMinimized && (
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-gray-900 truncate">
+                {partner?.name || 'Partner Name'}
+              </p>
+              <p className="text-xs text-gray-500 truncate">
+                {partner?.email || 'partner@email.com'}
+              </p>
+            </div>
+          )}
+        </div>
+        {!isMinimized && (
+          <div className="mt-2 space-y-1">
+            <Link
+              href="/partners/settings"
+              className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"
+            >
+              <Settings className="h-5 w-5" />
+              Settings
+            </Link>
+            <button
+              onClick={() => {/* Add logout handler */}}
+              className="w-full flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"
+            >
+              <LogOut className="h-5 w-5" />
+              Log out
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

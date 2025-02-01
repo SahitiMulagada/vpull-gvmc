@@ -19,7 +19,7 @@ export function PartnerPageLayout({
     <PartnerProvider>
       <div className="min-h-screen bg-gray-50 pt-20">
         <PartnerSidebar userInfo={userInfo} />
-        <main className="pl-64">
+        <main className="pl-0">
           {children}
         </main>
       </div>

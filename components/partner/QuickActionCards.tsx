@@ -3,165 +3,162 @@
 import { useRouter } from 'next/navigation'
 import { usePartner } from '../../contexts/PartnerContext'
 import { cn } from '@/lib/utils'
-import { Lightbulb, Users, Award, Megaphone } from 'lucide-react'
+import { 
+  Lightbulb, 
+  Users, 
+  Award, 
+  Megaphone, 
+  UsersRound, 
+  Building2, 
+  Database 
+} from 'lucide-react'
 import type { PartnerSection } from '@/contexts/PartnerContext'
+import Link from 'next/link'
+import { useState } from 'react'
+import { DirectoryContent } from './DirectoryContent'
 
-interface QuickActionCard {
-  title: string
-  description: string
-  icon: any
-  section: PartnerSection
-  colors: {
-    bg: string
-    border: string
-    icon: string
-    activeBg: string
-    activeBorder: string
-  }
+interface DirectoryState {
+  volunteer: boolean;
+  partner: boolean;
+  data: boolean;
 }
 
-const cards: QuickActionCard[] = [
-  {
-    title: 'Ideaspace',
-    description: 'Share and explore innovative ideas for urban development',
-    icon: Lightbulb,
-    section: 'ideaspace',
-    colors: {
-      bg: 'bg-indigo-500/10',
-      border: 'border-indigo-500/20',
-      icon: 'text-indigo-600',
-      activeBg: 'bg-indigo-500/20',
-      activeBorder: 'border-indigo-500'
-    }
-  },
-  {
-    title: 'Campaigns',
-    description: 'Participate in ongoing urban improvement campaigns',
-    icon: Megaphone,
-    section: 'campaigns',
-    colors: {
-      bg: 'bg-sky-500/10',
-      border: 'border-sky-500/20',
-      icon: 'text-sky-600',
-      activeBg: 'bg-sky-500/20',
-      activeBorder: 'border-sky-500'
-    }
-  },
-  {
-    title: 'Volunteer',
-    description: 'Find volunteering opportunities in your community',
-    icon: Users,
-    section: 'volunteer',
-    colors: {
-      bg: 'bg-emerald-500/10',
-      border: 'border-emerald-500/20',
-      icon: 'text-emerald-600',
-      activeBg: 'bg-emerald-500/20',
-      activeBorder: 'border-emerald-500'
-    }
-  },
-  {
-    title: 'My Contributions',
-    description: 'Track your contributions and impact',
-    icon: Award,
-    section: 'contributions',
-    colors: {
-      bg: 'bg-rose-500/10',
-      border: 'border-rose-500/20',
-      icon: 'text-rose-600',
-      activeBg: 'bg-rose-500/20',
-      activeBorder: 'border-rose-500'
-    }
-  }
-]
-
 export function QuickActionCards() {
-  const router = useRouter()
-  const { activeSection, setActiveSection } = usePartner()
+  const [activeDirectories, setActiveDirectories] = useState<DirectoryState>({
+    volunteer: false,
+    partner: false,
+    data: false
+  });
 
-  const handleCardClick = async (card: QuickActionCard) => {
-    // Set active section first
-    setActiveSection(card.section)
-    // Then navigate
-    await router.push(`/partners/${card.section}`)
-  }
+  const toggleDirectory = (key: keyof DirectoryState) => {
+    setActiveDirectories(prev => ({
+      volunteer: key === 'volunteer' ? !prev.volunteer : false,
+      partner: key === 'partner' ? !prev.partner : false,
+      data: key === 'data' ? !prev.data : false
+    }));
+  };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {cards.map((card) => {
-        const isActive = activeSection === card.section
-        
-        return (
-          <button
-            key={card.section}
-            onClick={() => handleCardClick(card)}
-            className={cn(
-              'relative p-6 rounded-xl transition-all duration-300 transform',
-              'border-2 shadow-lg hover:shadow-xl',
-              'hover:-translate-y-1 active:translate-y-0',
-              'overflow-hidden group',
-              isActive
-                ? cn(card.colors.activeBg, card.colors.activeBorder)
-                : cn(
-                    card.colors.bg,
-                    card.colors.border,
-                    'hover:border-opacity-100'
-                  )
-            )}
-          >
-            {/* Animated highlight effect */}
-            <div 
-              className={cn(
-                'absolute inset-0 opacity-0 group-hover:opacity-100',
-                'transition-opacity duration-300 pointer-events-none',
-                'bg-gradient-to-br from-white/10 to-white/5'
-              )}
-            />
+    <div className="space-y-6">
+      {/* Main Action Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Link
+          href="/partners/contributions"
+          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-white">My Contributions</h3>
+            <Award className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+          </div>
+          <p className="text-blue-100">Track and manage your contributions to the community</p>
+        </Link>
 
-            {/* Content */}
-            <div className="relative">
-              <div className="flex items-center space-x-4 mb-4">
-                <div
-                  className={cn(
-                    'p-3 rounded-lg transition-all duration-300',
-                    'bg-white/90 group-hover:scale-110',
-                    'shadow-sm group-hover:shadow'
-                  )}
-                >
-                  <card.icon
-                    className={cn(
-                      'w-6 h-6',
-                      card.colors.icon,
-                      'transform transition-transform duration-300',
-                      'group-hover:scale-110'
-                    )}
-                  />
-                </div>
-                <h3
-                  className={cn(
-                    'font-semibold text-lg transition-colors duration-300',
-                    isActive
-                      ? 'text-gray-900'
-                      : 'text-gray-800 group-hover:text-gray-900'
-                  )}
-                >
-                  {card.title}
-                </h3>
-              </div>
-              <p
-                className={cn(
-                  'text-sm transition-colors duration-300',
-                  isActive
-                    ? 'text-gray-700'
-                    : 'text-gray-600 group-hover:text-gray-700'
-                )}
-              >
-                {card.description}
-              </p>
+        <Link
+          href="/partners/ideaspace"
+          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-white">Ideaspace</h3>
+            <Lightbulb className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+          </div>
+          <p className="text-yellow-100">Share and explore innovative ideas for urban development</p>
+        </Link>
+
+        <Link
+          href="/partners/campaigns"
+          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-purple-400 to-pink-500 hover:from-purple-500 hover:to-pink-600"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-white">Campaigns</h3>
+            <Megaphone className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+          </div>
+          <p className="text-purple-100">View and participate in ongoing community campaigns</p>
+        </Link>
+
+        <Link
+          href="/partners/volunteer"
+          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-white">Volunteer Options</h3>
+            <Users className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+          </div>
+          <p className="text-green-100">Find opportunities to volunteer and make a difference</p>
+        </Link>
+      </div>
+
+      {/* Directory Quick Links */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button
+          onClick={() => toggleDirectory('volunteer')}
+          className={cn(
+            "group flex items-center justify-between p-4 rounded-lg shadow-lg transition-all duration-300",
+            "bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600",
+            "transform hover:-translate-y-1",
+            activeDirectories.volunteer && "ring-2 ring-white ring-offset-2 ring-offset-blue-100"
+          )}
+        >
+          <h3 className="text-lg font-semibold text-white">Volunteer Directory</h3>
+          <UsersRound className="h-6 w-6 text-white transform group-hover:rotate-12 transition-transform" />
+        </button>
+
+        <button
+          onClick={() => toggleDirectory('partner')}
+          className={cn(
+            "group flex items-center justify-between p-4 rounded-lg shadow-lg transition-all duration-300",
+            "bg-gradient-to-r from-indigo-400 to-violet-500 hover:from-indigo-500 hover:to-violet-600",
+            "transform hover:-translate-y-1",
+            activeDirectories.partner && "ring-2 ring-white ring-offset-2 ring-offset-indigo-100"
+          )}
+        >
+          <h3 className="text-lg font-semibold text-white">Partner Directory</h3>
+          <Building2 className="h-6 w-6 text-white transform group-hover:rotate-12 transition-transform" />
+        </button>
+
+        <button
+          onClick={() => toggleDirectory('data')}
+          className={cn(
+            "group flex items-center justify-between p-4 rounded-lg shadow-lg transition-all duration-300",
+            "bg-gradient-to-r from-fuchsia-400 to-pink-500 hover:from-fuchsia-500 hover:to-pink-600",
+            "transform hover:-translate-y-1",
+            activeDirectories.data && "ring-2 ring-white ring-offset-2 ring-offset-pink-100"
+          )}
+        >
+          <h3 className="text-lg font-semibold text-white">Data Directory</h3>
+          <Database className="h-6 w-6 text-white transform group-hover:rotate-12 transition-transform" />
+        </button>
+      </div>
+
+      {/* Directory Content */}
+      <div className="relative">
+        {(activeDirectories.volunteer || activeDirectories.partner || activeDirectories.data) && (
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 to-transparent h-8 -top-8" />
+        )}
+        
+        {activeDirectories.volunteer && (
+          <div className="mt-8 transform transition-all duration-300 ease-in-out animate-fadeIn">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <DirectoryContent type="volunteer" />
             </div>
-          </button>
-        )
-      })}
+          </div>
+        )}
+
+        {activeDirectories.partner && (
+          <div className="mt-8 transform transition-all duration-300 ease-in-out animate-fadeIn">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <DirectoryContent type="partner" />
+            </div>
+          </div>
+        )}
+
+        {activeDirectories.data && (
+          <div className="mt-8 transform transition-all duration-300 ease-in-out animate-fadeIn">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <DirectoryContent type="data" />
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
