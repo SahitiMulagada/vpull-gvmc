@@ -55,9 +55,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text">
                 Partner Dashboard
               </h1>
-              <p className="mt-2 text-gray-600">
-                Manage your contributions and engage with the community
-              </p>
             </div>
             
             {/* Quick Action Cards - always visible */}

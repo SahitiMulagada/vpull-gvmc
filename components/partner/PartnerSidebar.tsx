@@ -134,7 +134,7 @@ export function PartnerSidebar({ className }: Props) {
   return (
     <div 
       className={cn(
-        "fixed left-0 top-0 h-full bg-white shadow-lg flex flex-col transition-all duration-300 pt-60",
+        "fixed left-0 top-0 h-full bg-white shadow-lg flex flex-col transition-all duration-300 pt-52",
         isMinimized ? "w-20" : "w-64",
         isMobile ? "z-50" : "z-30",
         className
@@ -216,33 +216,18 @@ export function PartnerSidebar({ className }: Props) {
         "p-4 border-t transition-all duration-300",
         isMinimized ? "items-center" : ""
       )}>
-        <div className={cn(
-          "flex items-center gap-3",
-          isMinimized ? "justify-center" : "px-4 py-2"
-        )}>
-          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
-            <span className="text-sm font-medium text-white">
-              {partner?.name?.[0] || 'P'}
-            </span>
-          </div>
-          {!isMinimized && (
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">
-                {partner?.name || 'Partner Name'}
-              </p>
-              <p className="text-xs text-gray-500 truncate">
-                {partner?.email || 'partner@email.com'}
-              </p>
-            </div>
-          )}
-        </div>
+
         {!isMinimized && (
           <div className="mt-2 space-y-1">
             <Link
               href="/partners/profile"
               className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"
             >
-              <Settings className="h-5 w-5" />
+                       <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+            <span className="text-sm font-medium text-white">
+              {partner?.name?.[0] || 'P'}
+            </span>
+          </div>
               Profile
             </Link>
             <button
