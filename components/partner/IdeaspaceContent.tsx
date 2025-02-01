@@ -78,6 +78,123 @@ const mockIdeas: Idea[] = [
   },
 ]
 
+function NewIdeaPanel({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 bg-gray-500 bg-opacity-75 z-50">
+      <div className="fixed inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="fixed inset-y-0 right-0 flex max-w-full">
+            <div className="w-screen">
+              <div className="flex h-full flex-col bg-white shadow-xl">
+                {/* Panel Header */}
+                <div className="flex items-center justify-between p-6 border-b">
+                  <h3 className="text-xl font-semibold text-gray-900">Submit New Idea</h3>
+                  <button
+                    onClick={onClose}
+                    className="p-2 rounded-lg hover:bg-gray-100"
+                  >
+                    <X className="w-5 h-5 text-gray-500" />
+                  </button>
+                </div>
+
+                {/* Panel Content */}
+                <div className="flex-1 overflow-y-auto p-6">
+                  <form className="max-w-3xl mx-auto space-y-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Title
+                      </label>
+                      <input
+                        type="text"
+                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Enter idea title"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Description
+                      </label>
+                      <textarea
+                        rows={4}
+                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Describe your idea in detail"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Expected Impact
+                      </label>
+                      <textarea
+                        rows={3}
+                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="What impact will this idea have?"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Dependencies
+                      </label>
+                      <textarea
+                        rows={3}
+                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="List any dependencies or requirements"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        Supporting Documents
+                      </label>
+                      <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg">
+                        <div className="space-y-1 text-center">
+                          <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                          <div className="flex text-sm text-gray-600">
+                            <label
+                              htmlFor="file-upload"
+                              className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500"
+                            >
+                              <span>Upload a file</span>
+                              <input id="file-upload" name="file-upload" type="file" className="sr-only" />
+                            </label>
+                            <p className="pl-1">or drag and drop</p>
+                          </div>
+                          <p className="text-xs text-gray-500">
+                            PDF, DOC up to 10MB
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                {/* Panel Footer */}
+                <div className="border-t p-6">
+                  <div className="flex gap-4 justify-end max-w-3xl mx-auto">
+                    <button
+                      onClick={onClose}
+                      className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
+                    >
+                      Submit Idea
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function IdeaspaceContent() {
   const router = useRouter()
   const [showNewIdeaPanel, setShowNewIdeaPanel] = useState(false)
@@ -175,114 +292,10 @@ export function IdeaspaceContent() {
           ))}
         </div>
 
-        {/* New Idea Panel */}
-        <div
-          className={cn(
-            "fixed inset-y-0 right-0 w-[600px] bg-white shadow-xl transform transition-transform duration-300 ease-in-out pt-20",
-            showNewIdeaPanel ? "translate-x-0" : "translate-x-full"
-          )}
-        >
-          <div className="h-full flex flex-col">
-            {/* Fixed Header */}
-            <div className="fixed top-0 right-0 w-[600px] bg-white z-10 pt-20 px-6 pb-4 border-b">
-              <div className="flex justify-between items-center">
-                <h3 className="text-xl font-semibold">Submit New Idea</h3>
-                <button
-                  onClick={() => setShowNewIdeaPanel(false)}
-                  className="p-2 hover:bg-gray-100 rounded-full"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto pt-36 px-6 pb-6">
-              <form className="space-y-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Title
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                    placeholder="Enter your idea title"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Description
-                  </label>
-                  <textarea
-                    rows={4}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                    placeholder="Describe your idea in detail"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Impact on Visakhapatnam
-                  </label>
-                  <textarea
-                    rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                    placeholder="How will this idea benefit the city?"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Dependencies
-                  </label>
-                  <textarea
-                    rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                    placeholder="What resources or approvals are needed?"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Attachments
-                  </label>
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      className="w-full px-4 py-4 border-2 border-dashed border-gray-300 rounded-md hover:border-gray-400 flex items-center justify-center gap-2"
-                    >
-                      <Upload className="w-5 h-5 text-gray-400" />
-                      <span className="text-gray-600">Upload files</span>
-                    </button>
-                    <p className="text-xs text-gray-500">
-                      Attach presentations, documents, or images (max 10MB each)
-                    </p>
-                  </div>
-                </div>
-              </form>
-            </div>
-
-            {/* Fixed Footer */}
-            <div className="fixed bottom-0 right-0 w-[600px] bg-white border-t px-6 py-4">
-              <div className="flex justify-end gap-4">
-                <button
-                  type="button"
-                  onClick={() => setShowNewIdeaPanel(false)}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700"
-                >
-                  Submit Idea
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Render panel only when showNewIdeaPanel is true */}
+        {showNewIdeaPanel && (
+          <NewIdeaPanel onClose={() => setShowNewIdeaPanel(false)} />
+        )}
       </div>
     </div>
   )
