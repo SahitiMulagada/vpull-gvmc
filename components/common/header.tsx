@@ -70,7 +70,12 @@ export function Header({
     { id: 'janasena', name: 'Janasena Theme', color: '#FF0000' },
     { id: 'light', name: 'Light Theme', color: '#FFFFFF' },
   ]
-  setTheme('ocean')  ;
+
+  useEffect(() => {
+    if (defaultTheme) {
+      setTheme(defaultTheme)
+    }
+  }, [defaultTheme, setTheme])
 
   const isActive = (href: string) => {
     if (href === '/') {

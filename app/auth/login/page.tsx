@@ -160,7 +160,7 @@ export default function LoginPage() {
         </div>
 
         <PageHeader
-          title={isLogin ? "Login" : "Register"}
+          title={isLogin ? "Login to V-PULL" : "Register to V-PULL"}
           subtitle={isLogin ? "Welcome back" : "Join our community"}
           icon={isLogin ? LogIn : UserPlus}
         />

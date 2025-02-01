@@ -50,6 +50,13 @@ export default function MapPage() {
       
       const layersWithFeatures = await Promise.all(layerPromises)
       setLayers(layersWithFeatures)
+
+      // Add GVMC layer features to selectedLayers
+      const gvmcLayer = layersWithFeatures.find(layer => layer.id === 'GVMC')
+      if (gvmcLayer && gvmcLayer.features) {
+        const gvmcFeatureIds = gvmcLayer.features.map((_, index) => `GVMC_${index}`)
+        setSelectedLayers(prev => [...new Set([...prev, ...gvmcFeatureIds])])
+      }
     }
 
     loadLayers()

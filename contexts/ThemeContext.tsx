@@ -54,10 +54,16 @@ const themes: Record<ThemeId, ThemeColors> = {
   }
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
+const defaultTheme: ThemeId = 'ocean'
+
+const ThemeContext = createContext<ThemeContextType>({
+  theme: defaultTheme,
+  setTheme: () => {},
+  colors: themes[defaultTheme]
+})
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<ThemeId>('default')
+  const [theme, setTheme] = useState<ThemeId>(defaultTheme)
 
   return (
     <ThemeContext.Provider value={{ 
@@ -74,7 +80,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 export function useTheme() {
   const context = useContext(ThemeContext)
-  if (context === undefined) {
+  if (!context) {
     throw new Error('useTheme must be used within a ThemeProvider')
   }
   return context

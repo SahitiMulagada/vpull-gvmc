@@ -1,9 +1,12 @@
 'use client'
 
+import { useState } from 'react'
 import { PageHeader } from '@/components/common/PageHeader'
-import { Users, Building2, Users2, Landmark, GraduationCap, Heart } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
+import { partners, categories, Partner, PartnerCategory } from '@/data/partners'
 
 const container = {
   hidden: { opacity: 0 },
@@ -20,207 +23,161 @@ const item = {
   show: { opacity: 1, y: 0 }
 }
 
-// Sample data - replace with actual data from your backend
-const partners = {
-  'Business/Private Sector': [
-    { 
-      prtnr_id: 'prtnr_001',
-      partnerNo: 'BPS001',
-      name: 'Tech Innovations Ltd', 
-      description: 'Leading technology solutions provider', 
-      logo: '/logos/tech-innovations.png',
-      enabled: true
-    },
-    { 
-      prtnr_id: 'prtnr_002',
-      partnerNo: 'BPS002',
-      name: 'DREAMSTEP Software Innovations Pvt. Ltd.', 
-      description: 'A data engineering company', 
-      logo: '/logos/green-build.png',
-      enabled: true
-    },
-  ],
-  'NGOs': [
-    { 
-      prtnr_id: 'prtnr_003',
-      partnerNo: 'NGO001',
-      name: 'Urban Development Forum', 
-      description: 'Promoting sustainable urban growth', 
-      logo: '/logos/udf.png',
-      enabled: false
-    },
-    { 
-      prtnr_id: 'prtnr_004',
-      partnerNo: 'NGO002',
-      name: 'Green City Initiative', 
-      description: 'Environmental conservation group', 
-      logo: '/logos/gci.png',
-      enabled: false
-    },
-  ],
-  'Government': [
-    { 
-      prtnr_id: 'prtnr_005',
-      partnerNo: 'GOV001',
-      name: 'GVMC', 
-      description: 'Greater Visakhapatnam Municipal Corporation', 
-      logo: '/assets/logos/gvmc.png',
-      enabled: true
-    }
-  ],
-  'Academic Institutions': [
-    { 
-      prtnr_id: 'prtnr_006',
-      partnerNo: 'ACA001',
-      name: 'Andhra University', 
-      description: 'Research and education partner', 
-      logo: '/logos/au.png',
-      enabled: false
-    },
-    { 
-      prtnr_id: 'prtnr_007',
-      partnerNo: 'ACA002',
-      name: 'GITAM University', 
-      description: 'Technical education partner', 
-      logo: '/logos/gitam.png',
-      enabled: false
-    },
-  ],
-  'Civil Society': [
-    { 
-      prtnr_id: 'prtnr_008',
-      partnerNo: 'CS001',
-      name: 'Citizens Forum', 
-      description: 'Community engagement group', 
-      logo: '/logos/cf.png',
-      enabled: false
-    },
-    { 
-      prtnr_id: 'prtnr_009',
-      partnerNo: 'CS002',
-      name: 'Vizag First', 
-      description: 'City development advocacy group', 
-      logo: '/logos/vf.png',
-      enabled: false
-    },
-  ]
-}
-
-const categoryIcons = {
-  'Business/Private Sector': Building2,
-  'NGOs': Users2,
-  'Government': Landmark,
-  'Academic Institutions': GraduationCap,
-  'Civil Society': Heart
-}
-
 export default function PartnersPage() {
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState<PartnerCategory | null>(null)
+
+  // Filter partners based on search and category
+  const filteredPartners = partners.filter(partner => {
+    const matchesSearch = 
+      partner.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      partner.description.toLowerCase().includes(searchQuery.toLowerCase())
+    
+    if (selectedCategory) {
+      return matchesSearch && partner.category === selectedCategory
+    }
+    return matchesSearch
+  })
+
+  // Group partners by category
+  const groupedPartners = filteredPartners.reduce((acc, partner) => {
+    if (!acc[partner.category]) {
+      acc[partner.category] = []
+    }
+    acc[partner.category].push(partner)
+    return acc
+  }, {} as Record<PartnerCategory, Partner[]>)
+
+  const categoryEntries = Object.entries(categories) as [PartnerCategory, typeof categories[keyof typeof categories]][]
+
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="relative pt-20">
-        <PageHeader
-          title="Our Partners"
-          subtitle="Meet the organizations working together to transform Visakhapatnam"
-          icon={Users}
-        />
+      <PageHeader
+        title="Our Partners"
+        icon={Search}
+        subtitle="Discover the organizations working together to create a better urban future"
+      />
 
-        <div className="py-12">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="space-y-16"
-            >
-              {Object.entries(partners).map(([category, categoryPartners]) => {
-                const Icon = categoryIcons[category]
-                return (
-                  <motion.div key={category} variants={item}>
-                    <div className="flex items-center gap-3 mb-6">
-                      <Icon className="w-6 h-6 text-blue-600" />
-                      <h2 className="text-2xl font-bold text-gray-900">{category}</h2>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                      {categoryPartners.map((partner, index) => (
-                        <motion.div
-                          key={index}
-                          variants={item}
-                          className={`bg-white rounded-xl shadow-sm transition-shadow duration-200 ${
-                            partner.enabled ? 'hover:shadow-md cursor-pointer' : 'opacity-50'
-                          }`}
-                        >
-                          {partner.enabled ? (
-                            <Link href={`/get-involved/partners/profile/${partner.prtnr_id}`}>
-                              <div className="p-6">
-                                <div className="flex items-center gap-4">
-                                  <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center">
-                                    {/* Replace with actual logo */}
-                                    <span className="text-xl font-bold text-gray-400">
-                                      {partner.name.charAt(0)}
-                                    </span>
-                                  </div>
-                                  <div>
-                                    <h3 className="text-lg font-semibold text-gray-900">
-                                      {partner.name}
-                                    </h3>
-                                    <p className="text-sm text-gray-500">
-                                      {partner.partnerNo}
-                                    </p>
-                                    <p className="text-sm text-gray-600">
-                                      {partner.description}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-                            </Link>
-                          ) : (
-                            <div className="p-6">
-                              <div className="flex items-center gap-4">
-                                <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center">
-                                  <span className="text-xl font-bold text-gray-400">
-                                    {partner.name.charAt(0)}
-                                  </span>
-                                </div>
-                                <div>
-                                  <h3 className="text-lg font-semibold text-gray-900">
-                                    {partner.name}
-                                  </h3>
-                                  <p className="text-sm text-gray-500">
-                                    {partner.partnerNo}
-                                  </p>
-                                  <p className="text-sm text-gray-600">
-                                    {partner.description}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </motion.div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </motion.div>
+      <div className="container mx-auto px-4 py-8">
+        {/* Search and Filter */}
+        <div className="mb-8 space-y-4">
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Search partners..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-4 py-2 pl-10 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+            <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="mt-16 text-center"
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setSelectedCategory(null)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                !selectedCategory
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-white text-gray-600 hover:bg-gray-100'
+              }`}
             >
-              <p className="text-gray-600">
-                Want to become a partner?{' '}
-                <a
-                  href="/get-involved/why-join"
-                  className="text-blue-600 hover:text-blue-700 font-medium"
-                >
-                  Learn more about joining VPULL
-                </a>
-              </p>
-            </motion.div>
+              All
+            </button>
+            {categoryEntries.map(([key, category]) => (
+              <button
+                key={key}
+                onClick={() => setSelectedCategory(key)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  selectedCategory === key
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-white text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                {category.name}
+              </button>
+            ))}
           </div>
         </div>
+
+        {/* Partners List */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="space-y-8"
+        >
+          {Object.entries(groupedPartners).map(([category, partners]) => {
+            const categoryInfo = categories[category as PartnerCategory]
+            const Icon = categoryInfo.icon
+
+            return (
+              <motion.div key={category} variants={item} className="space-y-4">
+                <div className="flex items-center space-x-2">
+                  {Icon && (
+                    <Icon className="w-6 h-6 text-blue-500" />
+                  )}
+                  <h2 className="text-2xl font-bold text-gray-900">
+                    {categoryInfo.name}
+                  </h2>
+                </div>
+                <p className="text-gray-600">{categoryInfo.description}</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {partners.map((partner) => (
+                    <motion.div
+                      key={partner.id}
+                      variants={item}
+                      className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+                    >
+                      <div className="p-6">
+                        {partner.logo && (
+                          <div className="mb-4 relative h-20">
+                            <Image
+                              src={partner.logo}
+                              alt={partner.name}
+                              fill
+                              className="object-contain"
+                            />
+                          </div>
+                        )}
+                        <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                          {partner.name}
+                        </h3>
+                        <p className="text-gray-600 mb-4">{partner.description}</p>
+                        {partner.details && (
+                          <div className="space-y-1 text-sm text-gray-500">
+                            {partner.details.map((detail, index) => (
+                              <p key={index}>{detail}</p>
+                            ))}
+                          </div>
+                        )}
+                        {partner.website && (
+                          <Link
+                            href={partner.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block mt-4 text-blue-500 hover:text-blue-600"
+                          >
+                            Visit Website →
+                          </Link>
+                        )}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            )
+          })}
+
+          {Object.keys(groupedPartners).length === 0 && (
+            <motion.div
+              variants={item}
+              className="text-center py-12 text-gray-500"
+            >
+              No partners found matching your search criteria
+            </motion.div>
+          )}
+        </motion.div>
       </div>
     </div>
   )

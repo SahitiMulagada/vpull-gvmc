@@ -13,18 +13,18 @@ export default function RootLayoutClient({
   children: React.ReactNode
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { colors } = useTheme()
+  const { colors = { pageContent: 'bg-[#fffbf5]' } } = useTheme()
   const pathname = usePathname()
   const isHomePage = pathname === '/'
 
   return (
     <div className={cn(
       'min-h-screen w-full',
-      colors.pageContent
+      colors?.pageContent || 'bg-[#fffbf5]'
     )}>
       <div className="flex flex-col min-h-screen">
         <Header 
-          theme="light" 
+          theme="ocean" 
           onMobileMenuToggle={setIsMobileMenuOpen} 
           isMobileMenuOpen={isMobileMenuOpen} 
         />
