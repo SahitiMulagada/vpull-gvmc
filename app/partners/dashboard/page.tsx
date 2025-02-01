@@ -1,9 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { PartnerPageLayout } from '../../../components/partner/PartnerPageLayout'
+import { useEffect } from 'react'
 import { usePartner } from '../../../contexts/PartnerContext'
-import { QuickActionCards } from '../../../components/partner/QuickActionCards'
 import { IdeaspaceContent } from '../../../components/partner/IdeaspaceContent'
 import { CampaignsContent } from '../../../components/partner/CampaignsContent'
 import { VolunteerContent } from '../../../components/partner/VolunteerContent'
@@ -19,7 +17,6 @@ const SectionComponents = {
 
 export default function PartnerDashboard() {
   const { activeSection, setActiveSection } = usePartner()
-  const [currentSection, setCurrentSection] = useState<PartnerSection>(activeSection)
 
   // Set initial section
   useEffect(() => {
@@ -27,29 +24,7 @@ export default function PartnerDashboard() {
     setActiveSection('ideaspace')
   }, [])
 
-  // Update local state when context changes
-  useEffect(() => {
-    console.log('Dashboard: Active section changed to:', activeSection)
-    setCurrentSection(activeSection)
-  }, [activeSection])
+  const CurrentComponent = SectionComponents[activeSection as keyof typeof SectionComponents] || SectionComponents.ideaspace
 
-  const CurrentComponent = SectionComponents[currentSection] || SectionComponents.ideaspace
-
-  return (
-    <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
-      <div className="pt-20 px-6">
-        <h1 className="text-2xl font-bold mb-6">Partner Dashboard</h1>
-        
-        {/* Quick Action Cards */}
-        <div className="mb-8">
-          <QuickActionCards />
-        </div>
-
-        {/* Content Area */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
-          <CurrentComponent />
-        </div>
-      </div>
-    </PartnerPageLayout>
-  )
+  return <CurrentComponent />
 }

@@ -1,120 +1,123 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { 
-  LogOut, 
-  User, 
-  Lightbulb, 
-  Users, 
-  Award,
-  LayoutDashboard 
-} from 'lucide-react'
-import { usePartner } from '../../contexts/PartnerContext'
+import { useRouter, usePathname } from 'next/navigation'
+import { usePartner } from '@/contexts/PartnerContext'
 import { cn } from '@/lib/utils'
-
-interface MenuItem {
-  name: string;
-  href: string;
-  icon: typeof User;
-  section?: string;
-}
-
-const menuItems: MenuItem[] = [
-  // {
-  //   name: 'Dashboard',
-  //   href: '/partners/dashboard',
-  //   icon: LayoutDashboard,
-  // },
-  {
-    name: 'Ideaspace',
-    href: '/partners/ideaspace',
-    icon: Lightbulb,
-    section: 'ideaspace'
-  },
-  {
-    name: 'Campaigns',
-    href: '/partners/campaigns',
-    icon: Users,
-    section: 'campaigns'
-  },
-  {
-    name: 'Volunteer Activities',
-    href: '/partners/volunteer',
-    icon: Users,
-    section: 'volunteer'
-  },
-  {
-    name: 'My Contributions',
-    href: '/partners/dashboard',
-    icon: Award,
-    section: 'contributions'
-  }
-]
+import {
+  Home,
+  Lightbulb,
+  Megaphone,
+  Users,
+  Award,
+  Settings,
+  LogOut,
+  User
+} from 'lucide-react'
+import type { PartnerSection } from '@/contexts/PartnerContext'
 
 interface UserInfo {
-  firstName: string;
-  lastName: string;
+  firstName: string
+  lastName: string
 }
 
-export function PartnerSidebar({ userInfo }: { userInfo: UserInfo }) {
+interface NavItem {
+  name: string
+  section: PartnerSection
+  icon: any
+  href?: string
+}
+
+const navigation: NavItem[] = [
+  { name: 'Profile', section: 'profile', icon: User, href: '/partners/profile' },
+  { name: 'Ideaspace', section: 'ideaspace', icon: Lightbulb, href: '/partners/ideaspace' },
+  { name: 'Campaigns', section: 'campaigns', icon: Megaphone, href: '/partners/campaigns' },
+  { name: 'Volunteer', section: 'volunteer', icon: Users, href: '/partners/volunteer' },
+  { name: 'My Contributions', section: 'contributions', icon: Award, href: '/partners/contributions' },
+]
+
+interface Props {
+  userInfo: UserInfo
+}
+
+export function PartnerSidebar({ userInfo }: Props) {
+  const router = useRouter()
   const pathname = usePathname()
   const { activeSection, setActiveSection } = usePartner()
 
-  const handleNavigation = (section?: string) => {
-    if (section) {
-      setActiveSection(section)
+  const handleNavClick = (item: NavItem) => {
+    if (item.href) {
+      if (item.href === '/partners/profile') {
+        router.push(item.href)
+      } else {
+        router.push(item.href)
+        setActiveSection(item.section)
+      }
     }
   }
 
   return (
     <div className="fixed left-0 top-0 h-full w-64 bg-white shadow-lg flex flex-col pt-20">
       {/* Logo */}
-      <div className="p-6 pt-20">
+      <div className="p-6">
         <Link href="/partners/dashboard" className="text-2xl font-bold text-gray-900">
           VIPULL
         </Link>
       </div>
 
+      {/* Navigation */}
+      <nav className="flex-1 px-4 pb-4">
+        <div className="space-y-1">
+          {navigation.map((item) => {
+            const isActive = item.href === '/partners/profile'
+              ? pathname === item.href
+              : activeSection === item.section
+
+            return (
+              <button
+                key={item.section}
+                onClick={() => handleNavClick(item)}
+                className={cn(
+                  'group flex items-center w-full px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200',
+                  isActive
+                    ? 'bg-gray-100 text-gray-900 shadow-sm'
+                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                )}
+              >
+                <item.icon
+                  className={cn(
+                    'mr-3 h-5 w-5 flex-shrink-0 transition-colors duration-200',
+                    isActive
+                      ? 'text-gray-900'
+                      : 'text-gray-400 group-hover:text-gray-500'
+                  )}
+                />
+                {item.name}
+              </button>
+            )
+          })}
+        </div>
+      </nav>
+
       {/* User Info */}
-      <div className="px-4 mb-6">
-        <div className="flex flex-col items-center border-b border-gray-200 pb-6">
-          <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-3">
-            <User className="w-8 h-8 text-blue-600" />
+      <div className="px-4 py-4 border-t border-gray-200">
+        <div className="flex items-center">
+          <div className="flex-shrink-0">
+            <div className="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center">
+              <span className="text-sm font-medium text-gray-600">
+                {userInfo.firstName[0]}
+                {userInfo.lastName[0]}
+              </span>
+            </div>
           </div>
-          <h3 className="text-lg font-semibold text-gray-800">
-            {userInfo.firstName} {userInfo.lastName}
-          </h3>
+          <div className="ml-3">
+            <p className="text-sm font-medium text-gray-900">
+              {userInfo.firstName} {userInfo.lastName}
+            </p>
+          </div>
         </div>
       </div>
-
-      {/* Navigation */}
-      <nav className="flex-1 px-4 space-y-1">
-        {menuItems.map((item) => {
-          const isActive = item.section 
-            ? activeSection === item.section
-            : pathname === item.href
-
-          const IconComponent = item.icon
-
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={() => handleNavigation(item.section)}
-              className={cn(
-                "flex items-center px-4 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive
-                  ? "bg-blue-50 text-blue-700"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-              )}
-            >
-              <IconComponent className="w-5 h-5 mr-3" />
-              {item.name}
-            </Link>
-          )
-        })}
-      </nav>
 
       {/* Bottom Section */}
       <div className="p-4 border-t mt-auto">
@@ -122,7 +125,7 @@ export function PartnerSidebar({ userInfo }: { userInfo: UserInfo }) {
           href="/partners/profile"
           className={cn(
             "flex items-center px-4 py-2 text-sm font-medium rounded-md transition-colors",
-            pathname === '/partners/profile'
+            '/partners/profile'
               ? "bg-blue-50 text-blue-700"
               : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
           )}

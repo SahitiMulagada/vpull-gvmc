@@ -1,109 +1,160 @@
 'use client'
 
-import { useCallback } from 'react'
-import { usePartner } from '@/contexts/PartnerContext'
-import type { PartnerSection } from '@/contexts/PartnerContext'
-import { Lightbulb, Megaphone, Users, Award } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { usePartner } from '../../contexts/PartnerContext'
 import { cn } from '@/lib/utils'
+import { Lightbulb, Users, Award, Megaphone } from 'lucide-react'
+import type { PartnerSection } from '@/contexts/PartnerContext'
 
 interface QuickActionCard {
   title: string
   description: string
-  section: PartnerSection
   icon: any
-  gradient: string
-  hoverGradient: string
-  iconBg: string
+  section: PartnerSection
+  colors: {
+    bg: string
+    border: string
+    icon: string
+    activeBg: string
+    activeBorder: string
+  }
 }
 
-const quickActions: QuickActionCard[] = [
+const cards: QuickActionCard[] = [
   {
-    title: 'Submit an Idea',
-    description: 'Share your ideas for improving the city',
-    section: 'ideaspace',
+    title: 'Ideaspace',
+    description: 'Share and explore innovative ideas for urban development',
     icon: Lightbulb,
-    gradient: 'from-purple-50 to-pink-50',
-    hoverGradient: 'from-purple-100 to-pink-100',
-    iconBg: 'bg-purple-500'
+    section: 'ideaspace',
+    colors: {
+      bg: 'bg-indigo-500/10',
+      border: 'border-indigo-500/20',
+      icon: 'text-indigo-600',
+      activeBg: 'bg-indigo-500/20',
+      activeBorder: 'border-indigo-500'
+    }
   },
   {
-    title: 'Join a Campaign',
-    description: 'Participate in ongoing campaigns',
-    section: 'campaigns',
+    title: 'Campaigns',
+    description: 'Participate in ongoing urban improvement campaigns',
     icon: Megaphone,
-    gradient: 'from-blue-50 to-cyan-50',
-    hoverGradient: 'from-blue-100 to-cyan-100',
-    iconBg: 'bg-blue-500'
+    section: 'campaigns',
+    colors: {
+      bg: 'bg-sky-500/10',
+      border: 'border-sky-500/20',
+      icon: 'text-sky-600',
+      activeBg: 'bg-sky-500/20',
+      activeBorder: 'border-sky-500'
+    }
   },
   {
     title: 'Volunteer',
-    description: 'Sign up for volunteer activities',
-    section: 'volunteer',
+    description: 'Find volunteering opportunities in your community',
     icon: Users,
-    gradient: 'from-green-50 to-emerald-50',
-    hoverGradient: 'from-green-100 to-emerald-100',
-    iconBg: 'bg-green-500'
+    section: 'volunteer',
+    colors: {
+      bg: 'bg-emerald-500/10',
+      border: 'border-emerald-500/20',
+      icon: 'text-emerald-600',
+      activeBg: 'bg-emerald-500/20',
+      activeBorder: 'border-emerald-500'
+    }
   },
   {
     title: 'My Contributions',
-    description: 'View your ideas, campaigns & activities',
-    section: 'contributions',
+    description: 'Track your contributions and impact',
     icon: Award,
-    gradient: 'from-amber-50 to-yellow-50',
-    hoverGradient: 'from-amber-100 to-yellow-100',
-    iconBg: 'bg-amber-500'
+    section: 'contributions',
+    colors: {
+      bg: 'bg-rose-500/10',
+      border: 'border-rose-500/20',
+      icon: 'text-rose-600',
+      activeBg: 'bg-rose-500/20',
+      activeBorder: 'border-rose-500'
+    }
   }
 ]
 
 export function QuickActionCards() {
+  const router = useRouter()
   const { activeSection, setActiveSection } = usePartner()
 
-  const handleClick = useCallback((section: PartnerSection) => {
-    console.log('QuickActionCards: Switching from', activeSection, 'to', section)
-    setActiveSection(section)
-  }, [setActiveSection]) // Remove activeSection from deps
+  const handleCardClick = (card: QuickActionCard) => {
+    setActiveSection(card.section)
+  }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-10">
-      {quickActions.map((action) => {
-        const Icon = action.icon
-        const isActive = activeSection === action.section
-
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {cards.map((card) => {
+        const isActive = activeSection === card.section
+        
         return (
           <button
-            key={action.section}
-            onClick={() => handleClick(action.section)}
+            key={card.section}
+            onClick={() => handleCardClick(card)}
             className={cn(
-              "w-full p-6 rounded-xl transition-all duration-300 transform",
-              "bg-gradient-to-br shadow-sm",
-              isActive 
-                ? cn(action.hoverGradient, "scale-105 shadow-lg")
-                : cn(action.gradient, "hover:scale-105 hover:shadow-md"),
+              'relative p-6 rounded-xl transition-all duration-300 transform',
+              'border-2 shadow-lg hover:shadow-xl',
+              'hover:-translate-y-1 active:translate-y-0',
+              'overflow-hidden group',
+              isActive
+                ? cn(card.colors.activeBg, card.colors.activeBorder)
+                : cn(
+                    card.colors.bg,
+                    card.colors.border,
+                    'hover:border-opacity-100'
+                  )
             )}
           >
-            <div className="flex flex-col items-start space-y-4">
-              <div className={cn(
-                "p-3 rounded-lg text-white",
-                action.iconBg,
-                "transform transition-transform duration-300",
-                isActive ? "scale-110" : "group-hover:scale-110"
-              )}>
-                <Icon className="w-6 h-6" />
-              </div>
-              <div className="space-y-2">
-                <h3 className={cn(
-                  "text-lg font-semibold transition-colors duration-300",
-                  isActive ? "text-gray-900" : "text-gray-800"
-                )}>
-                  {action.title}
+            {/* Animated highlight effect */}
+            <div 
+              className={cn(
+                'absolute inset-0 opacity-0 group-hover:opacity-100',
+                'transition-opacity duration-300 pointer-events-none',
+                'bg-gradient-to-br from-white/10 to-white/5'
+              )}
+            />
+
+            {/* Content */}
+            <div className="relative">
+              <div className="flex items-center space-x-4 mb-4">
+                <div
+                  className={cn(
+                    'p-3 rounded-lg transition-all duration-300',
+                    'bg-white/90 group-hover:scale-110',
+                    'shadow-sm group-hover:shadow'
+                  )}
+                >
+                  <card.icon
+                    className={cn(
+                      'w-6 h-6',
+                      card.colors.icon,
+                      'transform transition-transform duration-300',
+                      'group-hover:scale-110'
+                    )}
+                  />
+                </div>
+                <h3
+                  className={cn(
+                    'font-semibold text-lg transition-colors duration-300',
+                    isActive
+                      ? 'text-gray-900'
+                      : 'text-gray-800 group-hover:text-gray-900'
+                  )}
+                >
+                  {card.title}
                 </h3>
-                <p className={cn(
-                  "text-sm transition-colors duration-300",
-                  isActive ? "text-gray-700" : "text-gray-600"
-                )}>
-                  {action.description}
-                </p>
               </div>
+              <p
+                className={cn(
+                  'text-sm transition-colors duration-300',
+                  isActive
+                    ? 'text-gray-700'
+                    : 'text-gray-600 group-hover:text-gray-700'
+                )}
+              >
+                {card.description}
+              </p>
             </div>
           </button>
         )

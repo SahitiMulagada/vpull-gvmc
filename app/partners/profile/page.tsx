@@ -8,6 +8,8 @@ import SimpleCaptcha from '../../../components/auth/SimpleCaptcha'
 import OTPInput from '../../../components/auth/OTPInput'
 import { PartnerPageLayout } from '../../../components/partner/PartnerPageLayout'
 import { usePartner } from '../../../contexts/PartnerContext'
+import { User, Upload } from 'lucide-react'
+import Image from 'next/image'
 
 type UpdateMode = 'profile' | 'password' | 'phone'
 
@@ -16,6 +18,10 @@ interface ProfileData {
   lastName: string
   phone: string
   email: string
+  aboutMe: string
+  address: string
+  isPublic: boolean
+  profilePic: string | null
 }
 
 export default function ProfilePage() {
@@ -32,7 +38,11 @@ export default function ProfilePage() {
     firstName: 'John',
     lastName: 'Doe',
     phone: '9876543210',
-    email: 'john@example.com'
+    email: 'john@example.com',
+    aboutMe: '',
+    address: '',
+    isPublic: false,
+    profilePic: null
   })
 
   const [passwordData, setPasswordData] = useState({
@@ -45,7 +55,7 @@ export default function ProfilePage() {
 
   const handleProfileUpdate = (e: React.FormEvent) => {
     e.preventDefault()
-    // Add profile update logic
+    console.log('Updating profile:', profileData)
     alert('Profile updated successfully!')
   }
 
@@ -55,7 +65,6 @@ export default function ProfilePage() {
       alert('Please complete the captcha')
       return
     }
-    // Add password update logic
     alert('Password updated successfully!')
   }
 
@@ -63,11 +72,20 @@ export default function ProfilePage() {
     e.preventDefault()
     if (!showOTP) {
       setShowOTP(true)
-      // Send OTP logic here
       return
     }
-    // Verify OTP and update phone
     alert('Phone number updated successfully!')
+  }
+
+  const handleProfilePicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setProfileData(prev => ({ ...prev, profilePic: reader.result as string }))
+      }
+      reader.readAsDataURL(file)
+    }
   }
 
   return (
@@ -126,6 +144,45 @@ export default function ProfilePage() {
               {mode === 'profile' ? (
                 <div className="max-w-2xl">
                   <form onSubmit={handleProfileUpdate} className="space-y-6">
+                    {/* Profile Picture */}
+                    <div className="flex items-start space-x-6">
+                      <div className="relative">
+                        <div className="w-32 h-32 rounded-full overflow-hidden bg-gray-100 relative">
+                          {profileData.profilePic ? (
+                            <Image
+                              src={profileData.profilePic}
+                              alt="Profile"
+                              fill
+                              className="object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center">
+                              <User className="w-8 h-8 text-gray-400" />
+                            </div>
+                          )}
+                        </div>
+                        <label
+                          htmlFor="profile-pic"
+                          className="absolute bottom-0 right-0 bg-white rounded-full p-2 shadow-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                        >
+                          <Upload className="w-4 h-4 text-gray-600" />
+                          <input
+                            type="file"
+                            id="profile-pic"
+                            className="hidden"
+                            accept="image/*"
+                            onChange={handleProfilePicChange}
+                          />
+                        </label>
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-medium mb-2">Profile Picture</h3>
+                        <p className="text-sm text-gray-500">
+                          Upload a profile picture to personalize your account. Recommended size: 400x400px
+                        </p>
+                      </div>
+                    </div>
+
                     <div className="grid grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-gray-700">First Name</label>
@@ -156,6 +213,46 @@ export default function ProfilePage() {
                         className="mt-1 block w-full rounded-md border-gray-300 bg-gray-50 shadow-sm"
                       />
                       <p className="mt-1 text-sm text-gray-500">Email cannot be changed</p>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700">About Me</label>
+                      <textarea
+                        value={profileData.aboutMe}
+                        onChange={(e) => setProfileData({...profileData, aboutMe: e.target.value})}
+                        rows={4}
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        placeholder="Tell us about yourself..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700">Address</label>
+                      <textarea
+                        value={profileData.address}
+                        onChange={(e) => setProfileData({...profileData, address: e.target.value})}
+                        rows={3}
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                        placeholder="Enter your address"
+                      />
+                    </div>
+
+                    <div className="flex items-center space-x-3">
+                      <input
+                        type="checkbox"
+                        id="isPublic"
+                        checked={profileData.isPublic}
+                        onChange={(e) => setProfileData({...profileData, isPublic: e.target.checked})}
+                        className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      />
+                      <div>
+                        <label htmlFor="isPublic" className="text-sm font-medium text-gray-700">
+                          Make Profile Public
+                        </label>
+                        <p className="text-sm text-gray-500">
+                          Allow other users to view your profile information
+                        </p>
+                      </div>
                     </div>
 
                     <div className="flex justify-end">
@@ -202,9 +299,7 @@ export default function ProfilePage() {
                       />
                     </div>
 
-                    <div className="mt-6">
-                      <SimpleCaptcha onVerify={setIsCaptchaVerified} />
-                    </div>
+                    <SimpleCaptcha onVerify={() => setIsCaptchaVerified(true)} />
 
                     <div className="flex justify-end">
                       <button
@@ -221,7 +316,7 @@ export default function ProfilePage() {
                 <div className="max-w-2xl">
                   <form onSubmit={handlePhoneUpdate} className="space-y-6">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700">Current Mobile Number</label>
+                      <label className="block text-sm font-medium text-gray-700">Current Phone</label>
                       <input
                         type="tel"
                         value={profileData.phone}
@@ -231,41 +326,21 @@ export default function ProfilePage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700">New Mobile Number</label>
-                      <div className="mt-1 flex rounded-md shadow-sm">
-                        <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
-                          +91
-                        </span>
-                        <input
-                          type="tel"
-                          value={newPhone}
-                          onChange={(e) => setNewPhone(e.target.value)}
-                          maxLength={10}
-                          placeholder="Enter 10 digit mobile number"
-                          className="flex-1 block w-full rounded-none rounded-r-md border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                        />
-                      </div>
+                      <label className="block text-sm font-medium text-gray-700">New Phone Number</label>
+                      <input
+                        type="tel"
+                        value={newPhone}
+                        onChange={(e) => setNewPhone(e.target.value)}
+                        className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                      />
                     </div>
 
                     {showOTP && (
-                      <div className="mt-6">
-                        <label className="block text-sm font-medium text-gray-700 mb-4">
-                          Enter 4-digit OTP sent to {newPhone}
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-3">
+                          Enter OTP sent to your new phone number
                         </label>
-                        <div className="flex gap-2 max-w-xs">
-                          {[...Array(4)].map((_, index) => (
-                            <input
-                              key={index}
-                              type="text"
-                              maxLength={1}
-                              className="w-12 h-12 text-center text-xl font-semibold border-gray-300 rounded-md focus:border-blue-500 focus:ring-blue-500"
-                              // Add OTP input logic here
-                            />
-                          ))}
-                        </div>
-                        <p className="mt-2 text-sm text-gray-500">
-                          Didn't receive OTP? <button type="button" className="text-blue-600 hover:text-blue-700">Resend</button>
-                        </p>
+                        <OTPInput length={6} onComplete={() => {}} />
                       </div>
                     )}
 
@@ -274,15 +349,15 @@ export default function ProfilePage() {
                         type="submit"
                         className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                       >
-                        {showOTP ? (
-                          <>
-                            <CheckCircle className="w-4 h-4 mr-2" />
-                            Verify & Update
-                          </>
-                        ) : (
+                        {!showOTP ? (
                           <>
                             <Send className="w-4 h-4 mr-2" />
                             Send OTP
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle className="w-4 h-4 mr-2" />
+                            Verify & Update
                           </>
                         )}
                       </button>

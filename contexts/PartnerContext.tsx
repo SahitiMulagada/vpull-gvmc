@@ -9,7 +9,7 @@ interface PartnerContextType {
   setActiveSection: (section: PartnerSection) => void
 }
 
-const defaultSection: PartnerSection = 'ideaspace'
+const defaultSection: PartnerSection = 'profile'
 
 const PartnerContext = createContext<PartnerContextType>({
   activeSection: defaultSection,

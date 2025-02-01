@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect } from 'react'
-import { PartnerPageLayout } from '../../../components/partner/PartnerPageLayout'
+import { DashboardLayout } from '../../../components/partner/DashboardLayout'
 import { usePartner } from '../../../contexts/PartnerContext'
+import { IdeaspaceContent } from '../../../components/partner/IdeaspaceContent'
 
 export default function IdeaspacePage() {
   const { setActiveSection } = usePartner()
@@ -12,11 +13,8 @@ export default function IdeaspacePage() {
   }, [setActiveSection])
 
   return (
-    <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
-      <div className="p-8">
-        <h1 className="text-2xl font-bold mb-4">Ideaspace</h1>
-        {/* Add ideaspace content here */}
-      </div>
-    </PartnerPageLayout>
+    <DashboardLayout>
+      <IdeaspaceContent />
+    </DashboardLayout>
   )
 }

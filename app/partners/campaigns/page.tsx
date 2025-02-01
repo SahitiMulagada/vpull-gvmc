@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import { PartnerPageLayout } from '../../../components/partner/PartnerPageLayout'
+import { DashboardLayout } from '../../../components/partner/DashboardLayout'
+import { CampaignsContent } from '../../../components/partner/CampaignsContent'
 import { usePartner } from '../../../contexts/PartnerContext'
 
 export default function CampaignsPage() {
@@ -12,11 +13,8 @@ export default function CampaignsPage() {
   }, [setActiveSection])
 
   return (
-    <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
-      <div className="p-8">
-        <h1 className="text-2xl font-bold mb-4">Campaigns</h1>
-        {/* Add campaigns content here */}
-      </div>
-    </PartnerPageLayout>
+    <DashboardLayout>
+      <CampaignsContent />
+    </DashboardLayout>
   )
 }
