@@ -54,12 +54,12 @@ const navigation: NavItem[] = [
     name: 'Volunteer Options', 
     section: 'volunteer', 
     icon: Users, 
-    href: '/partners/volunteer',
+    href: '/partners/volunteer-options',
     iconColor: 'text-green-500'
   },
   { 
     name: 'Volunteer Directory', 
-    section: 'directory', 
+    section: 'directory1', 
     icon: UsersRound, 
     href: '/partners/volunteer-directory', 
     isDirectory: true,
@@ -67,7 +67,7 @@ const navigation: NavItem[] = [
   },
   { 
     name: 'Partner Directory', 
-    section: 'directory', 
+    section: 'directory2', 
     icon: Building2, 
     href: '/partners/partner-directory', 
     isDirectory: true,
@@ -75,7 +75,7 @@ const navigation: NavItem[] = [
   },
   { 
     name: 'Data Directory', 
-    section: 'directory', 
+    section: 'directory3', 
     icon: Database, 
     href: '/partners/data-directory', 
     isDirectory: true,
@@ -188,8 +188,8 @@ export function PartnerSidebar({ className }: Props) {
                 className={cn(
                   "flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md transition-all duration-300",
                   isActive(item)
-                    ? "bg-gray-50"
-                    : "hover:bg-gray-50"
+                    ? "bg-gray-300 border-pink-500"
+                    : "hover:bg-gray-300 border-pink-500"
                 )}
               >
                 <item.icon className={cn(
@@ -239,11 +239,11 @@ export function PartnerSidebar({ className }: Props) {
         {!isMinimized && (
           <div className="mt-2 space-y-1">
             <Link
-              href="/partners/settings"
+              href="/partners/profile"
               className="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"
             >
               <Settings className="h-5 w-5" />
-              Settings
+              Profile
             </Link>
             <button
               onClick={() => {/* Add logout handler */}}

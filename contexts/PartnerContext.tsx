@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode } from 'react'
 
-export type PartnerSection = 'profile' | 'ideaspace' | 'campaigns' | 'volunteer' | 'contributions'
+export type PartnerSection = 'profile' | 'ideaspace' | 'campaigns' | 'volunteer' | 'contributions' | 'volunteer-directory' | 'partner-directory' | 'data-directory'
 
 interface PartnerContextType {
   activeSection: PartnerSection

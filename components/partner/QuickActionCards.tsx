@@ -29,13 +29,26 @@ export function QuickActionCards() {
     partner: false,
     data: false
   });
+  const [selectedDirectory, setSelectedDirectory] = useState<keyof DirectoryState | null>(null);
 
   const toggleDirectory = (key: keyof DirectoryState) => {
-    setActiveDirectories(prev => ({
-      volunteer: key === 'volunteer' ? !prev.volunteer : false,
-      partner: key === 'partner' ? !prev.partner : false,
-      data: key === 'data' ? !prev.data : false
-    }));
+    // If clicking the same directory, toggle it off
+    if (selectedDirectory === key) {
+      setSelectedDirectory(null);
+      setActiveDirectories(prev => ({
+        volunteer: false,
+        partner: false,
+        data: false
+      }));
+    } else {
+      // Select new directory
+      setSelectedDirectory(key);
+      setActiveDirectories({
+        volunteer: key === 'volunteer',
+        partner: key === 'partner',
+        data: key === 'data'
+      });
+    }
   };
 
   return (
@@ -76,7 +89,7 @@ export function QuickActionCards() {
         </Link>
 
         <Link
-          href="/partners/volunteer"
+          href="/partners/volunteer-options"
           className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600"
         >
           <div className="flex items-center justify-between mb-4">
@@ -89,71 +102,77 @@ export function QuickActionCards() {
 
       {/* Directory Quick Links */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <button
-          onClick={() => toggleDirectory('volunteer')}
+        <Link
+           href="/partners/volunteer-directory"
           className={cn(
             "group flex items-center justify-between p-4 rounded-lg shadow-lg transition-all duration-300",
-            "bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600",
-            "transform hover:-translate-y-1",
-            activeDirectories.volunteer && "ring-2 ring-white ring-offset-2 ring-offset-blue-100"
+            "bg-gradient-to-r from-blue-400 to-cyan-500 hover:from-blue-500 hover:to-cyan-600",
+            "transform hover:-translate-y-1 border-2",
+            activeDirectories.volunteer 
+              ? "ring-4 ring-blue-200 shadow-xl scale-[1.02] font-bold border-blue-300" 
+              : "border-transparent"
           )}
         >
           <h3 className="text-lg font-semibold text-white">Volunteer Directory</h3>
           <UsersRound className="h-6 w-6 text-white transform group-hover:rotate-12 transition-transform" />
-        </button>
+        </Link>
 
-        <button
-          onClick={() => toggleDirectory('partner')}
+        <Link
+           href="/partners/partner-directory"
           className={cn(
             "group flex items-center justify-between p-4 rounded-lg shadow-lg transition-all duration-300",
             "bg-gradient-to-r from-indigo-400 to-violet-500 hover:from-indigo-500 hover:to-violet-600",
-            "transform hover:-translate-y-1",
-            activeDirectories.partner && "ring-2 ring-white ring-offset-2 ring-offset-indigo-100"
+            "transform hover:-translate-y-1 border-2",
+            activeDirectories.partner 
+              ? "ring-4 ring-indigo-200 shadow-xl scale-[1.02] font-bold border-indigo-300" 
+              : "border-transparent"
           )}
         >
           <h3 className="text-lg font-semibold text-white">Partner Directory</h3>
           <Building2 className="h-6 w-6 text-white transform group-hover:rotate-12 transition-transform" />
-        </button>
+        </Link>
 
-        <button
-          onClick={() => toggleDirectory('data')}
+        <Link
+           href="/partners/data-directory"
           className={cn(
             "group flex items-center justify-between p-4 rounded-lg shadow-lg transition-all duration-300",
             "bg-gradient-to-r from-fuchsia-400 to-pink-500 hover:from-fuchsia-500 hover:to-pink-600",
-            "transform hover:-translate-y-1",
-            activeDirectories.data && "ring-2 ring-white ring-offset-2 ring-offset-pink-100"
+            "transform hover:-translate-y-1 border-2",
+            activeDirectories.data 
+              ? "ring-4 ring-pink-200 shadow-xl scale-[1.02] font-bold border-pink-300" 
+              : "border-transparent"
           )}
         >
           <h3 className="text-lg font-semibold text-white">Data Directory</h3>
           <Database className="h-6 w-6 text-white transform group-hover:rotate-12 transition-transform" />
-        </button>
+        </Link>
       </div>
 
       {/* Directory Content */}
       <div className="relative">
-        {(activeDirectories.volunteer || activeDirectories.partner || activeDirectories.data) && (
+        {selectedDirectory && (
           <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 to-transparent h-8 -top-8" />
         )}
         
-        {activeDirectories.volunteer && (
+        {selectedDirectory === 'volunteer' && (
           <div className="mt-8 transform transition-all duration-300 ease-in-out animate-fadeIn">
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-blue-200">
               <DirectoryContent type="volunteer" />
             </div>
           </div>
         )}
 
-        {activeDirectories.partner && (
+        {selectedDirectory === 'partner' && (
           <div className="mt-8 transform transition-all duration-300 ease-in-out animate-fadeIn">
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-indigo-200">
               <DirectoryContent type="partner" />
             </div>
           </div>
         )}
 
-        {activeDirectories.data && (
+        {selectedDirectory === 'data' && (
           <div className="mt-8 transform transition-all duration-300 ease-in-out animate-fadeIn">
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-pink-200">
               <DirectoryContent type="data" />
             </div>
           </div>
