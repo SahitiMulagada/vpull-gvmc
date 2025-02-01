@@ -25,7 +25,14 @@ export default function DashboardLayout({
   return (
     <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
       <div className="px-6">
-        <h1 className="text-2xl font-bold mb-6">Partner Dashboard</h1>
+        <div className="mb-8 py-4 border-b border-gray-200">
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text">
+            Partner Dashboarduuu
+          </h1>
+          <p className="mt-2 text-gray-600">
+            Manage your contributions and engage with the community
+          </p>
+        </div>
         
         {/* Quick Action Cards */}
         <div className="mb-8">

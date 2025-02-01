@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { Users, Calendar, MapPin, Building } from 'lucide-react'
+import { sectionConfigs } from '@/lib/partner-sections'
+import { cn } from '@/lib/utils'
 
 interface VolunteerActivity {
   id: string
@@ -60,6 +62,8 @@ const categories = [
 ]
 
 export function VolunteerContent() {
+  const config = sectionConfigs.volunteer
+  const Icon = config.icon
   const [selectedCategory, setSelectedCategory] = useState('all')
 
   const filteredActivities = selectedCategory === 'all'
@@ -68,70 +72,95 @@ export function VolunteerContent() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-semibold">Volunteer Activities</h2>
-        <div className="flex gap-2">
-          {categories.map(category => (
-            <button
-              key={category.id}
-              onClick={() => setSelectedCategory(category.id)}
-              className={`px-4 py-2 text-sm font-medium rounded-md ${
-                selectedCategory === category.id
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              {category.label}
-            </button>
-          ))}
+      {/* Header */}
+      <div className="flex items-center space-x-4 mb-6">
+        <div className={cn(
+          'p-3 rounded-lg',
+          config.colors.bg,
+          config.colors.border,
+          'border-2'
+        )}>
+          <Icon className={cn('w-6 h-6', config.colors.icon)} />
+        </div>
+        <div>
+          <h2 className={cn(
+            'text-2xl font-bold',
+            config.colors.text
+          )}>
+            {config.title}
+          </h2>
+          <p className="text-gray-600">
+            {config.description}
+          </p>
         </div>
       </div>
 
-      <div className="space-y-4">
-        {filteredActivities.map((activity) => (
-          <div
-            key={activity.id}
-            className="p-6 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
-          >
-            <div className="flex justify-between items-start mb-4">
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {activity.title}
-                </h3>
-                <p className="text-gray-600 mb-4">{activity.description}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-gray-400" />
-                <span className="text-sm text-gray-600">
-                  {activity.currentVolunteers}/{activity.requiredVolunteers} volunteers
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-6 text-sm text-gray-600">
-              <div className="flex items-center gap-2">
-                <Building className="w-4 h-4" />
-                {activity.organization}
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" />
-                {activity.location}
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                {activity.date}
-              </div>
-            </div>
-
-            <div className="mt-4 flex justify-end">
+      {/* Content */}
+      <div className="space-y-6">
+        <div className="flex justify-between items-center">
+          <div className="flex gap-2">
+            {categories.map(category => (
               <button
-                className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700"
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                className={`px-4 py-2 text-sm font-medium rounded-md ${
+                  selectedCategory === category.id
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
               >
-                Volunteer Now
+                {category.label}
               </button>
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div className="space-y-4">
+          {filteredActivities.map((activity) => (
+            <div
+              key={activity.id}
+              className="p-6 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
+            >
+              <div className="flex justify-between items-start mb-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    {activity.title}
+                  </h3>
+                  <p className="text-gray-600 mb-4">{activity.description}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4 text-gray-400" />
+                  <span className="text-sm text-gray-600">
+                    {activity.currentVolunteers}/{activity.requiredVolunteers} volunteers
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-6 text-sm text-gray-600">
+                <div className="flex items-center gap-2">
+                  <Building className="w-4 h-4" />
+                  {activity.organization}
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4" />
+                  {activity.location}
+                </div>
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4" />
+                  {activity.date}
+                </div>
+              </div>
+
+              <div className="mt-4 flex justify-end">
+                <button
+                  className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700"
+                >
+                  Volunteer Now
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

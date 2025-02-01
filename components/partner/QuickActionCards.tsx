@@ -79,9 +79,11 @@ export function QuickActionCards() {
   const router = useRouter()
   const { activeSection, setActiveSection } = usePartner()
 
-  const handleCardClick = (card: QuickActionCard) => {
+  const handleCardClick = async (card: QuickActionCard) => {
+    // Set active section first
     setActiveSection(card.section)
-    router.push(`/partners/${card.section}`)
+    // Then navigate
+    await router.push(`/partners/${card.section}`)
   }
 
   return (

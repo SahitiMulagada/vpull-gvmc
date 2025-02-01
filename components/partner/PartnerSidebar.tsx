@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import { usePartner } from '@/contexts/PartnerContext'
@@ -46,14 +46,18 @@ export function PartnerSidebar({ userInfo }: Props) {
   const pathname = usePathname()
   const { activeSection, setActiveSection } = usePartner()
 
+  // Set active section based on URL path
+  useEffect(() => {
+    const section = pathname.split('/').pop()
+    if (section && section !== 'dashboard') {
+      setActiveSection(section as any)
+    }
+  }, [pathname, setActiveSection])
+
   const handleNavClick = (item: NavItem) => {
     if (item.href) {
-      if (item.href === '/partners/profile') {
-        router.push(item.href)
-      } else {
-        router.push(item.href)
-        setActiveSection(item.section)
-      }
+      setActiveSection(item.section)
+      router.push(item.href)
     }
   }
 
