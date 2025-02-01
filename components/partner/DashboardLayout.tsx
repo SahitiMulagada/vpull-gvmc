@@ -11,7 +11,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
     <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
       <div className="px-6">
-        <h1 className="text-2xl font-bold mb-6">Partner Dashboard</h1>
+        <h1 className="text-3xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-transparent bg-clip-text">
+          Partner Dashboard
+        </h1>
         
         {/* Quick Action Cards */}
         <div className="mb-8">

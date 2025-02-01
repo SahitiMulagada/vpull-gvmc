@@ -81,6 +81,7 @@ export function QuickActionCards() {
 
   const handleCardClick = (card: QuickActionCard) => {
     setActiveSection(card.section)
+    router.push(`/partners/${card.section}`)
   }
 
   return (
