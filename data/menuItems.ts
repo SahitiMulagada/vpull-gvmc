@@ -28,6 +28,11 @@ export const menuItems = [
       { title: 'GVMC Profile', href: '/resources/gvmc-profile' },
     ],
   },
+  { 
+    title: 'Citizen Engagement',
+    titleTel: 'పౌర సంస్థానం',
+    href: '/media/communication-engagement/event-list' 
+  },
   {
     title: 'Get Involved',
     submenu: [
