@@ -16,6 +16,10 @@ const implementingOrganizations = [
     ],
     logo: '/assets/logos/main_teri_logo.png'
   },
+  
+]
+
+const auction_with = [
   {
     title: 'United Nations University - Institute for Environment and Human Security (UNU-EHS)',
     details: [
@@ -66,6 +70,13 @@ const sections = [
   {
     title: 'Implemented by:',
     organizations: implementingOrganizations.map(org => ({
+      name: org.title,
+      logo: org.logo
+    }))
+  },
+  {
+    title: 'Auction with:',
+    organizations: auction_with.map(org => ({
       name: org.title,
       logo: org.logo
     }))
@@ -144,6 +155,38 @@ export default function ContactPage() {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                   {sections[2].organizations.map((org, orgIdx) => (
+                    <div key={orgIdx} className="flex flex-col items-center text-center">
+                      <div className="relative w-64 h-32 mb-4 group">
+                        <Image
+                          src={org.logo}
+                          alt={org.name}
+                          fill
+                          className="object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <h3 className="text-lg font-medium text-gray-900">
+                        {org.name}
+                      </h3>
+                      {org.subtitle && (
+                        <p className="mt-2 text-sm text-gray-500 max-w-sm">
+                          {org.subtitle}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+             {/* Auction Section */}
+             <div>
+              <div className="bg-white rounded-xl shadow-sm p-8">
+                <h2 className="text-2xl font-semibold text-gray-900 mb-8 flex items-center">
+                  <span className="mr-4">{sections[3].title}</span>
+                  <div className="flex-1 h-px bg-gray-200" />
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                  {sections[3].organizations.map((org, orgIdx) => (
                     <div key={orgIdx} className="flex flex-col items-center text-center">
                       <div className="relative w-64 h-32 mb-4 group">
                         <Image

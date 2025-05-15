@@ -1,7 +1,7 @@
 'use client'
 
 import { useLanguage } from '../contexts/LanguageContext'
-import { AnimatedBanner } from '../components/animated-banner'
+// import { AnimatedBanner } from '../components/animated-banner'
 import { 
   Leaf, 
   Droplet, 
@@ -15,7 +15,10 @@ import {
   Puzzle, 
   Rocket, 
   BookOpen, 
-  TrendingUp 
+  TrendingUp,
+  Waves,
+  CloudSunRain,
+  TabletSmartphone
 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -158,41 +161,41 @@ const keyPeople = [
 
 const initiatives = [
   {
-    icon: <Leaf className="w-8 h-8" />,
-    title: "Plastic Free Andhra Pradesh",
-    description: "Making Andhra Pradesh plastic-free through comprehensive waste management and community engagement.",
-    href: "/initiatives/plastic-free"
+    icon: <Waves className="w-8 h-8" />,
+    title: "Urban Flooding",
+    description: "Enhancing community preparedness and infrastructure to manage stormwater and reduce urban flooding risks, especially in vulnerable low-lying areas.",
+    href: "/initiatives/urban-flooding"
   },
   {
-    icon: <Factory className="w-8 h-8" />,
-    title: "ODF++",
-    description: "Achieving and maintaining Open Defecation Free status while implementing advanced sanitation practices.",
-    href: "/initiatives/odf-plus-plus"
+    icon: <TabletSmartphone className="w-8 h-8" />,
+    title: "M-Governance",
+    description: "Leveraging mobile and digital tools for real-time reporting, community feedback, and transparency in climate-resilient urban planning.",
+    href: "/initiatives/m-governance"
+  },
+  {
+    icon: <CloudSunRain className="w-8 h-8" />,
+    title: "Urban Heat Island Hazards",
+    description: "Mitigating rising city temperatures through nature-based solutions, cool roofing, and inclusive urban greening for heat-vulnerable populations.",
+    href: "/initiatives/urban-heat-island-hazards"
   },
   {
     icon: <Recycle className="w-8 h-8" />,
-    title: "100% Source Segregation",
-    description: "Implementing complete waste segregation at source for efficient waste management and recycling.",
-    href: "/initiatives/source-segregation"
-  },
-  {
-    icon: <Droplet className="w-8 h-8" />,
-    title: "Swachha Sankalpam",
-    description: "A comprehensive cleanliness mission focusing on urban and rural sanitation improvement.",
-    href: "/initiatives/swachha-sankalpam"
+    title: "Infrastructure-Related Hazards",
+    description: "Identifying and addressing risks in public infrastructure, with a focus on safety audits, climate-proofing, and proactive risk reduction strategies.",
+    href: "/initiatives/infrastructure-related-hazards"
   },
   {
     icon: <Trash className="w-8 h-8" />,
-    title: "Clean Andhra Pradesh",
-    description: "A state-wide initiative for maintaining cleanliness and promoting sustainable practices.",
-    href: "/initiatives/clean-ap"
+    title: "Waste Management",
+    description: "Promoting decentralized and inclusive solid waste practices that support segregation, recycling, and livelihood resilience for informal waste workers.",
+    href: "/initiatives/waste-management"
   },
-  {
-    icon: <Users className="w-8 h-8" />,
-    title: "Swachh Varotsavalu",
-    description: "Celebrating and promoting cleanliness through community participation and awareness programs.",
-    href: "/initiatives/swachh-varotsavalu"
-  }
+  // {
+  //   icon: <Users className="w-8 h-8" />,
+  //   title: "Swachh Varotsavalu",
+  //   description: "Celebrating and promoting cleanliness through community participation and awareness programs.",
+  //   href: "/initiatives/swachh-varotsavalu"
+  // }
 ]
 
 const latestNews = [
@@ -536,7 +539,7 @@ export default function Home() {
                 <h2 className="text-4xl font-bold relative">
                   <span className="relative z-10">
                     {language === 'en' 
-                      ? 'Our Key Initiatives' 
+                      ? 'Our Focus Areas' 
                       : 'మా ముఖ్య కార్యక్రమాలు'}
                   </span>
                   <div className="absolute -bottom-3 left-0 w-full h-3 bg-yellow-200 -skew-x-3 opacity-50"></div>
@@ -547,11 +550,11 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {initiatives.map((initiative, index) => (
-              <Link 
-                key={index}
-                href={initiative.href}
-                className="block group"
-              >
+              // <Link 
+              //   key={index}
+              //   href={initiative.href}
+              //   className="block group"
+              // >
                 <motion.div
                   className="initiative-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 h-full flex flex-col"
                   initial={{ opacity: 0, y: 20 }}
@@ -563,7 +566,7 @@ export default function Home() {
                   </div>
                   <h3 className="text-xl font-semibold mb-2">{initiative.title}</h3>
                   <p className="text-gray-600 mb-4 flex-grow">{initiative.description}</p>
-                  <div 
+                  {/* <div 
                     className="inline-flex items-center text-blue-600 group-hover:text-blue-700 font-medium transition-colors duration-200"
                   >
                     Get more details
@@ -580,9 +583,9 @@ export default function Home() {
                         d="M9 5l7 7-7 7"
                       />
                     </svg>
-                  </div>
+                  </div> */}
                 </motion.div>
-              </Link>
+              // </Link>
             ))}
           </div>
         </div>

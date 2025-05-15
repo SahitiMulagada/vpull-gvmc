@@ -97,7 +97,7 @@ const AccessibilityToolbar = ({ setTheme, language, setLanguage }) => {
         <span>Screen Reader Access</span>
       </div> */}
 
-      <div className="language-selector">
+      {/* <div className="language-selector">
         <button style={{ border: '0px solid #be8c3c' }}
           onClick={() => {
             const newLanguage = language === 'en' ? 'te' : 'en';
@@ -113,7 +113,7 @@ const AccessibilityToolbar = ({ setTheme, language, setLanguage }) => {
             </span>
           </div>
         </button>
-      </div>
+      </div> */}
 
 
       <Link
@@ -125,7 +125,7 @@ const AccessibilityToolbar = ({ setTheme, language, setLanguage }) => {
 
       <Link
         href="/auth/login"
-        className={`flex items-center space-x-1 px-3 py-1 rounded-md  bg-[#272793] text-white hover:bg-white/20 hover:text-black hover:border-2 hover:border-[#272793]-600`}
+        className={`flex items-center space-x-1 px-3 py-1 rounded-md  bg-[#1e54c9] text-white hover:bg-[#0a348e]`}
       >
         <div className="rounded-md" style={{fontSize: '12px'}}>Engage with us</div>
       </Link>
@@ -549,7 +549,9 @@ export function Header({
                                         "block px-4 py-2 text-sm rounded-md",
                                         "hover:bg-gray-50 hover:text-blue-600",
                                         "transition-all duration-200 ease-in-out",
-                                        isActive(subItem.href) ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
+                                        isActive(subItem.href)
+                                          ? 'border border-solid border-[#eff6ff] h-[35px] rounded-[7px] bg-[#006bff] text-white flex items-center justify-center'
+                                          : 'text-gray-700 hover:bg-gray-50 hover:text-blue-600'
                                       )}
                                     >
                                       {subItem.title}
@@ -564,8 +566,8 @@ export function Header({
                                 className={cn(
                                   "block px-4 py-2 text-sm font-medium",
                                   isActive(item.href)
-                                    ? 'bg-blue-50 text-blue-600'
-                                    : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
+                                    ? 'border border-solid border-[#eff6ff] h-[35px] rounded-[7px] bg-[#006bff] text-white flex items-center justify-center'
+                                    : 'text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-md'
                                 )}
                               >
                                 {item.title}
