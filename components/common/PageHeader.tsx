@@ -8,6 +8,7 @@ interface PageHeaderProps {
   title: string
   subtitle?: string
   icon?: LucideIcon
+  videoSrc?: string
 }
 
 const containerVariants = {
@@ -45,23 +46,30 @@ const iconVariants = {
   }
 }
 
-export function PageHeader({ title, subtitle, icon: Icon }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, icon: Icon, videoSrc }: PageHeaderProps) {
   return (
     <motion.div 
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="relative isolate overflow-hidden h-[200px]"
+      className="relative isolate overflow-hidden h-[300px]"
     >
-      {/* Background Image */}
+      {/* Background Video */}
       <div className="absolute inset-0">
-        <Image
-          src="/assets/gallery/Vizag-smart-city-2.jpg"
-          alt="Vizag Smart City"
-          fill
-          className="object-cover"
-          priority
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute w-full h-full object-cover"
+        >
+          {!videoSrc && <source src="/assets/03 Community_Garden.MP4" type="video/mp4" />}
+          {videoSrc && <source src={videoSrc} type="video/mp4" />}
+
+
+          {/* <source src={videoSrc || "/assets/03-Community_Garden.mp4"} type="video/mp4" /> */}
+          {/* Your browser does not support the video tag. */}
+        </video>
         {/* Dark overlay for better text visibility */}
         <div className="absolute inset-0 bg-gray-900/30" />
       </div>

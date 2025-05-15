@@ -33,6 +33,20 @@ import { HomeFace } from '../components/home-face'
 import HomeServices from '../components/home-services'
 import AnimatedShapes from '../components/animated-shapes'
 import MainLayout from '@/components/layouts/MainLayout'
+import React from "react";
+import Masonry from "react-masonry-css";
+import LightGallery from "lightgallery/react";
+import lgZoom from "lightgallery/plugins/zoom";
+import lgThumbnail from "lightgallery/plugins/thumbnail";
+
+import "lightgallery/css/lightgallery.css";
+import "lightgallery/css/lg-zoom.css";
+import "lightgallery/css/lg-thumbnail.css";
+
+import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
+import 'react-vertical-timeline-component/style.min.css';
+import { MdOutlineWork } from "react-icons/md";
+import '../app/globals.css';
 
 const useScrollAnimation = () => {
   const controls = useAnimation();
@@ -339,65 +353,128 @@ function VPULLProcessFlow() {
 
           {/* Right side - Animated Diagram */}
           <div className="relative flex justify-center items-center">
-            <div className="w-[400px] h-[400px] relative">
-              <div className="aspect-square rounded-full border-4 border-blue-100 p-8 animate-spin-slow">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-3/4 h-3/4 rounded-full border-4 border-blue-200 animate-reverse-spin">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-2/3 h-2/3 rounded-full border-4 border-blue-300 animate-spin-slow">
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="w-1/2 h-1/2 rounded-full bg-blue-400/10 animate-pulse flex items-center justify-center p-2">
-                            <img 
-                              src="/assets/logos/vpull_logo.png" 
-                              alt="VPULL Logo" 
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Stakeholder Nodes */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-bounce-slow">
-                  <div className="bg-green-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    Government 
-                  </div>
-                </div>
-                <div className="absolute top-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-100">
-                  <div className="bg-yellow-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    NGOs
-                  </div>
-                </div>
-                <div className="absolute bottom-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-200">
-                  <div className="bg-purple-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    Academia
-                  </div>
-                </div>
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 animate-bounce-slow delay-300">
-                  <div className="bg-blue-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    Business Sector
-                  </div>
-                </div>
-                <div className="absolute bottom-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-400">
-                  <div className="bg-orange-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                  Civil Society
-                  </div>
-                </div>
-                <div className="absolute top-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-500">
-                  <div className="bg-red-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-                    Private Sector
-                  </div>
+  <div className="w-[400px] h-[400px] relative">
+    {/* Spinning Borders */}
+    <div className="aspect-square rounded-full border-4 border-blue-100 p-8 animate-spin-slow">
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-3/4 h-3/4 rounded-full border-4 border-blue-200 animate-reverse-spin">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-2/3 h-2/3 rounded-full border-4 border-blue-300 animate-spin-slow">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-1/2 h-1/2 rounded-full bg-blue-400/10 animate-pulse flex items-center justify-center p-2">
+                  {/* Empty Center, logo will be placed separately */}
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Stakeholder Nodes */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-bounce-slow">
+        <div className="bg-green-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+          Government
+        </div>
+      </div>
+      <div className="absolute top-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-100">
+        <div className="bg-yellow-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+          NGOs
+        </div>
+      </div>
+      <div className="absolute bottom-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-200">
+        <div className="bg-purple-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+          Academia
+        </div>
+      </div>
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 animate-bounce-slow delay-300">
+        <div className="bg-blue-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+          Business Sector
+        </div>
+      </div>
+      <div className="absolute bottom-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-400">
+        <div className="bg-orange-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+          Civil Society
+        </div>
+      </div>
+      <div className="absolute top-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-500">
+        <div className="bg-red-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+          Private Sector
+        </div>
+      </div>
+    </div>
+
+    {/* ✅ Static Center Logo */}
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div className="w-1/2 h-1/2 p-2">
+        <img
+          src="/assets/logos/vpull_logo.png"
+          alt="VPULL Logo"
+          className="w-full h-full object-contain"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </div>
     </section>
   )
 }
+
+const images = [
+  { src: "/assets/VPULL1.jpg", alt: "Image 1", gridClass: "grid-item-large" },
+  { src: "/assets/VPULL2.JPG", alt: "Image 2",gridClass: "grid-item" },
+  { src: "/assets/VPULL3.png", alt: "Image 3",gridClass: "grid-item-tall" },
+  { src: "/assets/VPULL4.jpg", alt: "Image 4", gridClass: "grid-item-wide" },
+  { src: "/assets/VPULL5.jpg", alt: "Image 5", gridClass: "grid-item-wide" },
+  { src: "/assets/VPULL6.jpg", alt: "Image 6", gridClass: "grid-item" },
+  // { src: "/assets/VPULL7.JPG", alt: "Image 7", gridClass: "grid-item-large"  },
+  // { src: "/assets/VPULL8.jpg", alt: "Image 8" , gridClass: "grid-item-tall" },
+  // { src: "/assets/VPULL9.jpg", alt: "Image 9" , gridClass: "grid-item-tall" },
+  // { src: "/assets/VPULL10.jpg", alt: "Image 10" , gridClass: "grid-item-wide"  },
+  // { src: "/assets/VPULL11.jpg", alt: "Image 11" , gridClass: "grid-item-wide" },
+  // { src: "/assets/VPULL13.jpg", alt: "Image 13" , gridClass: "grid-item-wide" },
+  // { src: "/assets/VPULL12.jpg", alt: "Image 12" , gridClass: "grid-item"  },
+];
+
+const breakpointColumnsObj = {
+  default: 4,
+  1100: 3,
+  700: 2,
+  500: 1
+};
+
+
+const timelineData = [
+  {
+    date: "2021",
+    title: "T-CAP Planning Phase",
+    description: "TERI collaborated with Telangana government to frame climate action roadmap.",
+  },
+  {
+    date: "2022",
+    title: "District Climate Profiles",
+    description: "Climate vulnerability assessments were conducted across Telangana districts.",
+  },
+  {
+    date: "2023",
+    title: "Action Plan Finalization",
+    description: "Sector-wise adaptation and mitigation plans were developed.",
+  },
+  {
+    date: "2024",
+    title: "Implementation Kickoff",
+    description: "TERI supported implementation of initial climate-resilient infrastructure projects.",
+  },
+  {
+    date: "2025",
+    title: "Monitoring and Evaluation",
+    description: "Progress indicators are tracked and updated annually by TERI & state bodies.",
+  },
+];
+
+
 
 export default function Home() {
   const { language } = useLanguage()
@@ -553,12 +630,12 @@ export default function Home() {
               </div>
               <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
                 {language === 'en' 
-                  ? 'Stay updated with the latest news and developments from Swachh Andhra Corporation' 
-                  : 'స్వచ్ఛ ఆంధ్ర కార్పొరేషన్ నుండి తాజా వార్తలు మరియు పరిణామాలతో అప్‌డేట్‌గా ఉండండి'}
+                  ? 'Stay updated with the latest news and developments from TERI-AP' 
+                  : 'TERI-AP నుండి తాజా వార్తలు మరియు పరిణామాలతో అప్‌డేట్‌గా ఉండండి'}
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {latestNews.map((news, index) => (
               <div
                 key={index}
@@ -593,7 +670,87 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
+          </div> */}
+
+<div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6">
+
+<div className="col-span-12 md:col-span-6 lg:col-span-6">
+<LightGallery speed={500} plugins={[lgThumbnail, lgZoom]} elementClassNames="collage-grid">
+      {images.map((img, index) => (
+        <a key={index} href={img.src} className={`collage-img ${img.gridClass}`}>
+          <img src={img.src} alt={img.alt} />
+        </a>
+      ))}
+    </LightGallery>
+
+    <div className="mt-4 text-center" style={{justifyContent: 'end',
+    position: 'relative',
+    display: 'flex'}}>
+      <Link 
+        href="/gallery" 
+        className="inline-block px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+      >
+        View More Images
+      </Link>
+    </div>
+
+
+    <div className="bg-gradient-to-br from-[#2cbce0] via-[#2563eb] to-[#19496a] text-white flex items-center justify-center rounded-3xl mt-10" style={{width: 'fit-content'}}>
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1, ease: 'easeOut' }}
+        className="max-w-2xl text-center bg-black bg-opacity-40 p-10 rounded-3xl shadow-2xl backdrop-blur-md"
+      >
+        <motion.h1
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="text-4xl md:text-5xl font-extrabold mb-4 tracking-wide text-yellow-300 drop-shadow-lg"
+        >
+           Engage with TERI-AP 
+        </motion.h1>
+
+        <p className="text-lg md:text-xl mb-6 font-medium text-white">
+          Join us as we unveil climate milestones in Vishakhapatnam.
+        </p>
+
+        <Link href="/media/media/communication-engagement/event-list">
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          className="bg-yellow-300 text-black font-bold px-6 py-3 rounded-full shadow-xl hover:bg-white transition"
+        >
+          Click Here
+        </motion.button>
+        </Link>
+      </motion.div>
+    </div>
+</div>
+
+<div className="col-span-12 md:col-span-6 lg:col-span-6">
+  <div style={{ minHeight: "500px", position: "relative", zIndex: 1 }}>
+    <h2 className="text-2xl font-bold text-center my-6">TERI's Milestones</h2>
+    <VerticalTimeline lineColor="#2563eb">
+      {timelineData.map((item, index) => (
+        <VerticalTimelineElement
+          key={index}
+          date={item.date}
+          icon={<MdOutlineWork />}
+          iconStyle={{ background: '#fff', color: '#2563eb', zIndex: 10, border: '4px solid #2563eb', boxShadow: 'none' }}
+          contentStyle={{ background: '#f4f4f5', color: '#111', boxShadow: '0 3px 10px rgba(0, 0, 0, 0.2)' }}
+          contentArrowStyle={{ borderRight: '7px solid #f4f4f5' }}
+          visible={true}
+        >
+          <h3 className="font-semibold tmln-hdr">{item.title}</h3>
+          <p>{item.description}</p>
+        </VerticalTimelineElement>
+      ))}
+    </VerticalTimeline>
+  </div>
+</div>
+
+</div>
+
+
         </div>
       </section>
     </MainLayout>

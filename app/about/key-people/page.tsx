@@ -58,7 +58,7 @@ export default function KeyPeoplePage() {
 
   return (
     <div className="min-h-screen">
-      <main className="relative overflow-hidden pt-28">
+      <main className="relative overflow-hidden pt-28" >
         <PageHeader
           title="Key People"
           icon={Users}

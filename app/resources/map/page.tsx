@@ -76,6 +76,7 @@ export default function MapPage() {
         title="Map Visualization" 
         icon={Map}
         subtitle="Explore Vizag's urban landscape through interactive map layers"
+        videoSrc="/assets/01 Municipal Corporation.MP4" 
       />
       
       <div className="flex flex-1 overflow-hidden">

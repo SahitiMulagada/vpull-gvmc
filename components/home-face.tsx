@@ -108,17 +108,19 @@ export function HomeFace() {
         "-mt-[1px]"
       )}
     >
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 z-0 h-full w-full"
-        style={{
-          backgroundImage: 'url(/assets/carousel/home/pull_GVMC.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          willChange: 'transform'
-        }}
-      />
+      {/* Background Video */}
+      <div className="absolute inset-0 z-0 h-full w-full overflow-hidden">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute w-full h-full object-cover"
+        >
+          <source src="/assets/04 Vizag_city.MP4" type="video/mp4" />
+          {/* Your browser does not support the video tag. */}
+        </video>
+      </div>
       
       {/* Gradient Overlay */}
       <div 

@@ -50,14 +50,14 @@ export const geoLayers = {
       fillOpacity: 0.1
     }
   },
-  AnakapalliMandals: {
-    name: 'Anakapalli Mandals',
-    path: '/assets/shapefiles/geojson/anakapalli_mandals.geojson',
-    style: {
-      color: '#9333ea',
-      weight: 2,
-      opacity: 1,
-      fillOpacity: 0.1
-    }
-  }
+  // AnakapalliMandals: {
+  //   name: 'Anakapalli Mandals',
+  //   path: '/assets/shapefiles/geojson/anakapalli_mandals.geojson',
+  //   style: {
+  //     color: '#9333ea',
+  //     weight: 2,
+  //     opacity: 1,
+  //     fillOpacity: 0.1
+  //   }
+  // }
 }

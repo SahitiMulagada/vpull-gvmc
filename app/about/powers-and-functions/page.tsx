@@ -9,7 +9,7 @@ export default function PowersAndFunctionsPage() {
   
   return (
     <div className="min-h-screen">
-      <main className="relative overflow-hidden pt-28">
+      <main className="relative overflow-hidden pt-28" >
         <PageHeader
           title="C&DMA Powers & Functions"
           icon={BookOpen}

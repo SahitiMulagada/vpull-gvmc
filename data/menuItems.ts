@@ -16,14 +16,15 @@ export const menuItems = [
       // { title: 'Our Key Initiatives', href: '/projects/current-initiatives' },
       // { title: 'Climate Action', href: '/projects/climate-action' },
       { title: 'Success Stories', href: '/projects/success-stories' },
-    ],
-  },
-  {
-    title: 'Resources',
-    submenu: [
       { title: 'Reports & Publications', href: '/resources/reports' },
       // { title: 'Data & Tools', href: '/resources/data-tools' },
       { title: 'Events', href: '/resources/events' },
+    ],
+  },
+  {
+    title: 'GVMC',
+    submenu: [
+      
       { title: 'GVMC Map', href: '/resources/map' },
       { title: 'GVMC Profile', href: '/resources/gvmc-profile' },
     ],
@@ -49,27 +50,44 @@ export const menuItems = [
       { title: 'FAQ', href: '/contact/faq' },
     ],
   },
+  { 
+    title: 'Gallery',
+    titleTel: 'గ్యాలరీ',
+    href: '/gallery' 
+  },
 ];
+
 
 export const socialLinks = [
   {
-    icon: 'facebook',
-    href: 'https://www.facebook.com/SwachhAndhra',
-    label: 'Facebook'
-  },
-  {
-    icon: 'twitter',
-    href: 'https://twitter.com/SwachhAndhra',
-    label: 'Twitter'
-  },
-  {
     icon: 'instagram',
-    href: 'https://www.instagram.com/swachhandhra',
-    label: 'Instagram'
+    href: 'https://www.instagram.com/gvmc_visakhapatnam/',
+    label: 'Instagram',
+    labelTe: 'ఇన్‌స్టాగ్రామ్'
+  },
+  {
+    icon: 'facebook',
+    href: 'https://www.facebook.com/TERIIN',
+    label: 'Facebook',
+    labelTe: 'ఫేస్‌బుక్'
   },
   {
     icon: 'youtube',
-    href: 'https://www.youtube.com/c/SwachhAndhra',
-    label: 'YouTube'
-  }
+    href: 'https://www.youtube.com/@teri',
+    label: 'YouTube',
+    labelTe: 'యూట్యూబ్'
+  },
+  {
+    icon: 'twitter',
+    href: 'https://www.youtube.com/@teri',
+    label: 'Twitter',
+    labelTe: 'ట్విటర్'
+  },
+  // {
+  //   icon: 'linkedin',
+  //   href: 'https://www.linkedin.com/company/prajarajadhani',
+  //   label: 'LinkedIn',
+  //   labelTe: 'లింక్డ్ఇన్'
+  // }
 ]
+

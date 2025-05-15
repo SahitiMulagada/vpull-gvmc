@@ -34,7 +34,7 @@ export default function RootLayoutClient({
           <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setIsMobileMenuOpen(false)} />
         )}
 
-        <main className="flex-grow pt-28">
+        <main className="flex-grow pt-28" >
           {children}
         </main>
 

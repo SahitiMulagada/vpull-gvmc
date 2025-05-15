@@ -1,8 +1,11 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Map as LeafletMap, GeoJSON as LeafletGeoJSON } from 'leaflet'
 import dynamic from 'next/dynamic'
+import 'leaflet/dist/leaflet.css'
+import 'leaflet-fullscreen/dist/leaflet.fullscreen.css'
+import { MapPin, Droplets, Thermometer, AlertTriangle, Layers } from 'lucide-react'
 
 // Base layer configurations
 const baseLayers = {
@@ -107,6 +110,15 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
   const featureColorsRef = useRef<{ [key: string]: { [key: string]: string } }>({})
   const L = useRef<any>(null)
 
+  // Add dashboard stats state
+  const [dashboardStats, setDashboardStats] = useState({
+    zones: 14,
+    floodingAreas: 23,
+    heatwaveAreas: 18,
+    criticalPoints: 7,
+    totalLayers: 16
+  })
+
   // Initialize map
   useEffect(() => {
     if (typeof window === 'undefined' || !mapContainerRef.current) return
@@ -120,9 +132,9 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
           const fullscreen = await import('leaflet-fullscreen')
           L.current = leaflet.default
           
-          // Import CSS
-          await import('leaflet/dist/leaflet.css')
-          await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
+          // Don't try to dynamically import CSS this way - it won't work
+          // await import('leaflet/dist/leaflet.css')
+          // await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
 
           const map = L.current.map(mapContainerRef.current, {
             fullscreenControl: true,
@@ -296,11 +308,72 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
   }, [layers, selectedLayers])
 
   return (
-    <div 
-      ref={mapContainerRef} 
-      id="map" 
-      className="w-full h-full relative rounded-lg shadow-lg" 
-    />
+    <>
+      {/* Dashboard Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4 p-4">
+        <div className="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-4 shadow-lg relative overflow-hidden">
+          <div className="absolute top-2 right-2 bg-white bg-opacity-20 rounded-full p-2">
+            <Layers className="w-6 h-6 text-white" />
+          </div>
+          <div className="pt-2">
+            <h3 className="text-white text-opacity-80 text-sm font-medium">Zones</h3>
+            <p className="text-white text-2xl font-bold">{dashboardStats.zones}</p>
+            <p className="text-white text-opacity-70 text-xs mt-1">Geographical areas</p>
+          </div>
+        </div>
+        
+        <div className="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl p-4 shadow-lg relative overflow-hidden">
+          <div className="absolute top-2 right-2 bg-white bg-opacity-20 rounded-full p-2">
+            <Droplets className="w-6 h-6 text-white" />
+          </div>
+          <div className="pt-2">
+            <h3 className="text-white text-opacity-80 text-sm font-medium">Flooding Areas</h3>
+            <p className="text-white text-2xl font-bold">{dashboardStats.floodingAreas}</p>
+            <p className="text-white text-opacity-70 text-xs mt-1">Flood-prone regions</p>
+          </div>
+        </div>
+        
+        <div className="bg-gradient-to-br from-red-500 to-amber-600 rounded-xl p-4 shadow-lg relative overflow-hidden">
+          <div className="absolute top-2 right-2 bg-white bg-opacity-20 rounded-full p-2">
+            <Thermometer className="w-6 h-6 text-white" />
+          </div>
+          <div className="pt-2">
+            <h3 className="text-white text-opacity-80 text-sm font-medium">Heatwave Areas</h3>
+            <p className="text-white text-2xl font-bold">{dashboardStats.heatwaveAreas}</p>
+            <p className="text-white text-opacity-70 text-xs mt-1">High temperature zones</p>
+          </div>
+        </div>
+        
+        <div className="bg-gradient-to-br from-amber-500 to-red-600 rounded-xl p-4 shadow-lg relative overflow-hidden">
+          <div className="absolute top-2 right-2 bg-white bg-opacity-20 rounded-full p-2">
+            <AlertTriangle className="w-6 h-6 text-white" />
+          </div>
+          <div className="pt-2">
+            <h3 className="text-white text-opacity-80 text-sm font-medium">Critical Points</h3>
+            <p className="text-white text-2xl font-bold">{dashboardStats.criticalPoints}</p>
+            <p className="text-white text-opacity-70 text-xs mt-1">High priority areas</p>
+          </div>
+        </div>
+        
+        <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl p-4 shadow-lg relative overflow-hidden">
+          <div className="absolute top-2 right-2 bg-white bg-opacity-20 rounded-full p-2">
+            <MapPin className="w-6 h-6 text-white" />
+          </div>
+          <div className="pt-2">
+            <h3 className="text-white text-opacity-80 text-sm font-medium">Total Layers</h3>
+            <p className="text-white text-2xl font-bold">{dashboardStats.totalLayers}</p>
+            <p className="text-white text-opacity-70 text-xs mt-1">Active map layers</p>
+          </div>
+        </div>
+      </div>
+      
+      {/* Map Container */}
+      <div 
+        ref={mapContainerRef} 
+        id="map" 
+        className="w-full h-full relative rounded-lg shadow-lg" 
+      />
+    </>
   )
 }
 

@@ -6,9 +6,9 @@ import Image from 'next/image'
 
 const successStories = [
   {
-    title: 'Analysis of Flood-Prone Areas in Visakhapatnam',
+    title: 'Flood-Prone Areas in Visakhapatnam',
     Icon: MapPin,
-    image: 'https://images.unsplash.com/photo-1547683905-f686c993aae5?q=80&w=1800',
+    image: '/assets/Urban Flooding - Ref image.jpg',
     description: 'Comprehensive study of flood-prone zones in Visakhapatnam, identifying critical areas and developing mitigation strategies. This analysis has helped GVMC in better urban planning and disaster preparedness.',
     highlights: [
       'Mapped high-risk flood zones across the city',
@@ -23,7 +23,7 @@ const successStories = [
   {
     title: 'Urban Heat Wave Study in Vizag',
     Icon: MapPin,
-    image: 'https://images.unsplash.com/photo-1621799754526-a0d52c49fad5?q=80&w=1800',
+    image: '/assets/Heatwave - Reference Image.jpg',
     description: "In-depth analysis of urban heat islands and their impact on Visakhapatnam residents. The study focuses on temperature variations across different urban zones and their correlation with urban development patterns.",
     highlights: [
       'Identified urban heat island hotspots',
