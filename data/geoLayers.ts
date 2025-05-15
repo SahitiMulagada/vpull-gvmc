@@ -50,6 +50,16 @@ export const geoLayers = {
       fillOpacity: 0.1
     }
   },
+  FloodHotspots: {
+    name: 'Flood Hotspots',
+    path: '/assets/shapefiles/geojson/Flood_hotspots.geojson',
+    style: {
+      color: '#dc2626',
+      weight: 2,
+      opacity: 1,
+      fillOpacity: 0.1
+    }
+  },
   // AnakapalliMandals: {
   //   name: 'Anakapalli Mandals',
   //   path: '/assets/shapefiles/geojson/anakapalli_mandals.geojson',

@@ -556,6 +556,7 @@ export default function Home() {
               //   className="block group"
               // >
                 <motion.div
+                  key={index}
                   className="initiative-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 h-full flex flex-col"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}

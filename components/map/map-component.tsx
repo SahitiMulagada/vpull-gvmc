@@ -112,7 +112,7 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
 
   // Add dashboard stats state
   const [dashboardStats, setDashboardStats] = useState({
-    zones: 14,
+    zones: 7,
     floodingAreas: 23,
     heatwaveAreas: 18,
     criticalPoints: 7,
@@ -123,70 +123,75 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
   useEffect(() => {
     if (typeof window === 'undefined' || !mapContainerRef.current) return
 
+    // Cleanup function to remove map on unmount
+    return () => {
+      if (mapRef.current) {
+        mapRef.current.remove()
+        mapRef.current = null
+      }
+    }
+  }, []) // Empty dependency array means this only runs on mount/unmount
+
+  // Initialize map
+  useEffect(() => {
+    if (typeof window === 'undefined' || !mapContainerRef.current) return
+
     const initMap = async () => {
       try {
-        // Only initialize if map doesn't exist
-        if (!mapRef.current) {
-          // Dynamically import Leaflet and plugins
-          const leaflet = await import('leaflet')
-          const fullscreen = await import('leaflet-fullscreen')
-          L.current = leaflet.default
-          
-          // Don't try to dynamically import CSS this way - it won't work
-          // await import('leaflet/dist/leaflet.css')
-          // await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
+        // Don't initialize if map already exists
+        if (mapRef.current) return
 
-          const map = L.current.map(mapContainerRef.current, {
-            fullscreenControl: true,
-            fullscreenControlOptions: {
-              position: 'topleft'
-            },
-            zoomControl: false, // We'll add it separately to have more control
-            attributionControl: false // We'll add it separately
-          }).setView([17.6868, 83.2185], 12)
-          
-          // Add zoom control to top-right
-          L.current.control.zoom({
-            position: 'topright'
-          }).addTo(map)
+        // Dynamically import Leaflet and plugins
+        const leaflet = await import('leaflet')
+        const fullscreen = await import('leaflet-fullscreen')
+        L.current = leaflet.default
+        
+        // Don't try to dynamically import CSS this way - it won't work
+        // await import('leaflet/dist/leaflet.css')
+        // await import('leaflet-fullscreen/dist/leaflet.fullscreen.css')
 
-          // Add scale control to bottom-right
-          L.current.control.scale({
-            position: 'bottomright',
-            imperial: false // Only show metric scale
-          }).addTo(map)
+        const map = L.current.map(mapContainerRef.current, {
+          fullscreenControl: true,
+          fullscreenControlOptions: {
+            position: 'topleft'
+          },
+          zoomControl: false, // We'll add it separately to have more control
+          attributionControl: false // We'll add it separately
+        }).setView([17.6868, 83.2185], 12)
+        
+        // Add zoom control to top-right
+        L.current.control.zoom({
+          position: 'topright'
+        }).addTo(map)
 
-          // Add attribution control to bottom-right
-          L.current.control.attribution({
-            position: 'bottomright'
-          }).addTo(map)
-          
-          // Initialize all base layers
-          Object.entries(baseLayers).forEach(([key, config]) => {
-            const layer = L.current.tileLayer(config.url, {
-              attribution: config.attribution,
-              maxZoom: 19
-            })
-            baseLayersRef.current[key] = layer
-            
-            // Add the OpenStreetMap layer by default
-            if (key === 'OpenStreetMap') {
-              layer.addTo(map)
-            }
-          })
+        // Add attribution control to bottom-right
+        L.current.control.attribution({
+          position: 'bottomright'
+        }).addTo(map)
 
-          // Add layer control
-          L.current.control.layers(
-            baseLayersRef.current,
-            {},
-            { 
-              position: 'topright',
-              collapsed: false // Keep the layer control expanded by default
-            }
-          ).addTo(map)
-          
-          mapRef.current = map
-        }
+        // Add base layers
+        baseLayersRef.current.osm = L.current.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: ' OpenStreetMap contributors'
+        }).addTo(map)
+
+        baseLayersRef.current.satellite = L.current.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: ' Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+        })
+
+        // Add layer control
+        L.current.control.layers(
+          {
+            'OpenStreetMap': baseLayersRef.current.osm,
+            'Satellite': baseLayersRef.current.satellite
+          },
+          {},
+          {
+            position: 'topright',
+            collapsed: false // Keep the layer control expanded by default
+          }
+        ).addTo(map)
+
+        mapRef.current = map
       } catch (error) {
         console.error('Error initializing map:', error)
       }
@@ -217,9 +222,170 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
 
     // Add selected layers
     layers.forEach(layer => {
+      const isFloodHotspots = layer.id === 'FloodHotspots'
+
+      // Handle Flood Hotspots
+      if (isFloodHotspots) {
+        // Check if any flood hotspot feature is selected
+        const hasSelectedFloodHotspots = selectedLayers.some(id => id.startsWith('FloodHotspots_feature'));
+        console.log('Has selected flood hotspots:', hasSelectedFloodHotspots);
+        
+        if (hasSelectedFloodHotspots) {
+          console.log('Processing Flood Hotspots layer');
+          try {
+            // Ensure we have valid features
+            if (!layer.features || !Array.isArray(layer.features)) {
+              console.error('Invalid features array for Flood Hotspots')
+              return
+            }
+            // Ensure we have valid features
+            if (!layer.features || !Array.isArray(layer.features)) {
+              console.error('Invalid features array for Flood Hotspots')
+              return
+            }
+            
+            console.log('Number of flood hotspot features:', layer.features.length)
+
+            // Ensure each feature has valid GeoJSON structure
+            const validFeatures = layer.features.map(feature => {
+              // Ensure the feature has geometry
+              if (!feature.geometry || !feature.geometry.coordinates) {
+                console.error('Invalid feature geometry:', feature);
+                return null;
+              }
+
+              // Ensure coordinates are in the correct format [longitude, latitude]
+              const [longitude, latitude] = feature.geometry.coordinates;
+              if (typeof longitude !== 'number' || typeof latitude !== 'number') {
+                console.error('Invalid coordinates:', feature.geometry.coordinates);
+                return null;
+              }
+
+              return {
+                type: 'Feature',
+                geometry: {
+                  type: 'Point',
+                  coordinates: [longitude, latitude]
+                },
+                properties: feature.properties || {}
+              };
+            }).filter(Boolean); // Remove any null features
+
+            console.log('Valid features:', validFeatures.length);
+
+            if (validFeatures.length === 0) {
+              console.warn('No valid features to display');
+              return;
+            }
+
+            // Create markers layer group
+            const markersLayer = L.current.layerGroup();
+
+            // Create markers for each feature
+            validFeatures.forEach(feature => {
+              try {
+                const [lng, lat] = feature.geometry.coordinates;
+                const latlng = L.current.latLng(lat, lng);
+
+                const icon = L.current.divIcon({
+                  html: `<div class="w-4 h-4 bg-red-600 rounded-full border-2 border-white shadow-lg"></div>`,
+                  className: 'flood-hotspot-marker',
+                  iconSize: [16, 16],
+                  iconAnchor: [8, 8]
+                });
+
+                const marker = L.current.marker(latlng, { icon });
+                if (feature.properties?.Name) {
+                  marker.bindTooltip(feature.properties.Name, {
+                    permanent: false,
+                    direction: 'top'
+                  });
+                }
+
+                marker.addTo(markersLayer);
+              } catch (error) {
+                console.error('Error creating marker:', error);
+              }
+            });
+
+            // Add markers layer to map
+            if (mapRef.current) {
+              markersLayer.addTo(mapRef.current);
+              layersRef.current[layer.id] = markersLayer;
+              console.log('Markers added to map');
+            }
+
+            if (mapRef.current) {
+              console.log('Adding layer to map...')
+              try {
+                geoJsonLayer.addTo(mapRef.current)
+                console.log('Layer added to map successfully')
+                layersRef.current[layer.id] = geoJsonLayer
+              } catch (error) {
+                console.error('Error adding layer to map:', error)
+              }
+            } else {
+              console.error('Map reference is not available')
+            }
+          } catch (error) {
+            console.error('Error adding flood hotspots:', error)
+          }
+        }
+        return
+      }
+
+      // Handle regular layers
       const hasSelectedFeatures = layer.features.some(feature => 
         selectedLayers.includes(`${layer.id}_${feature.id}`)
       )
+      if (hasSelectedFeatures) {
+        try {
+
+          // Ensure we have valid features
+          if (!layer.features || !Array.isArray(layer.features)) {
+            console.error('Invalid features array for Flood Hotspots')
+            return
+          }
+          
+          // Ensure each feature has the required GeoJSON structure
+          const validFeatures = layer.features.map(feature => ({
+            type: 'Feature',
+            properties: feature.properties || {},
+            geometry: feature.geometry
+          }))
+
+          const geoJsonLayer = L.current.geoJSON({
+            type: 'FeatureCollection',
+            features: validFeatures
+          }, {
+            pointToLayer: (feature, latlng) => {
+              const icon = L.current.divIcon({
+                html: `<div class="w-4 h-4 bg-red-600 rounded-full border-2 border-white shadow-lg"></div>`,
+                className: 'flood-hotspot-marker',
+                iconSize: [16, 16],
+                iconAnchor: [8, 8]
+              })
+              return L.current.marker(latlng, { icon })
+            },
+            onEachFeature: (feature, leafletLayer) => {
+              if (feature.properties && feature.properties.Name) {
+                leafletLayer.bindTooltip(feature.properties.Name, {
+                  permanent: false,
+                  direction: 'top'
+                })
+              }
+            }
+          })
+
+          if (mapRef.current) {
+            geoJsonLayer.addTo(mapRef.current)
+            layersRef.current[layer.id] = geoJsonLayer
+          }
+        } catch (error) {
+          console.error('Error adding flood hotspots:', error)
+        }
+        return
+      }
 
       if (hasSelectedFeatures && layer.features.length > 0) {
         try {
@@ -273,16 +439,28 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
                   leafletLayer.on({
                     mouseover: (e: any) => {
                       const layer = e.target
-                      layer.setStyle({
-                        weight: 3,
-                        fillOpacity: 0.6
-                      })
-                      layer.openPopup()
+                      if (layer.setStyle && typeof layer.setStyle === 'function') {
+                        layer.setStyle({
+                          weight: 3,
+                          fillOpacity: 0.6
+                        })
+                      }
+                      // For markers and other features
+                      if (feature.properties && feature.properties.name) {
+                        const popup = L.current.popup()
+                          .setLatLng(e.latlng)
+                          .setContent(`<div class="p-2">${feature.properties.name}</div>`)
+                          .openOn(mapRef.current)
+                      }
                     },
                     mouseout: (e: any) => {
                       const layer = e.target
-                      geoJsonLayer.resetStyle(layer)
-                      layer.closePopup()
+                      if (geoJsonLayer.resetStyle && typeof geoJsonLayer.resetStyle === 'function') {
+                        geoJsonLayer.resetStyle(layer)
+                      }
+                      if (mapRef.current) {
+                        mapRef.current.closePopup()
+                      }
                     }
                   })
                 }
