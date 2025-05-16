@@ -9,6 +9,11 @@ interface PageHeaderProps {
   subtitle?: string
   icon?: LucideIcon
   videoSrc?: string
+  breadcrumbItems?: Array<{
+    label: string;
+    href?: string;
+  }>
+  className?: string
 }
 
 const containerVariants = {
@@ -46,15 +51,17 @@ const iconVariants = {
   }
 }
 
-export function PageHeader({ title, subtitle, icon: Icon, videoSrc }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, icon: Icon, videoSrc, breadcrumbItems, className }: PageHeaderProps) {
   return (
     <motion.div 
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="relative isolate overflow-hidden h-[300px]"
+      className={`relative isolate overflow-hidden h-[300px] ${className || ''}`}
     >
       {/* Background Video */}
+      {typeof window !== 'undefined' && (
+
       <div className="absolute inset-0">
         <video
           autoPlay
@@ -73,9 +80,40 @@ export function PageHeader({ title, subtitle, icon: Icon, videoSrc }: PageHeader
         {/* Dark overlay for better text visibility */}
         <div className="absolute inset-0 bg-gray-900/30" />
       </div>
+      )}
       
       {/* Frosted Glass Effect Container */}
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        {/* Add breadcrumbs if provided */}
+        {breadcrumbItems && breadcrumbItems.length > 0 && (
+          <div className="w-full max-w-4xl px-4 mb-4">
+            <nav className="flex" aria-label="Breadcrumb">
+              <ol className="flex items-center space-x-2">
+                {breadcrumbItems.map((item, index) => (
+                  <li key={index} className="flex items-center">
+                    {index > 0 && (
+                      <span className="mx-2 text-white text-xs opacity-70">/</span>
+                    )}
+                    
+                    {item.href ? (
+                      <a 
+                        href={item.href} 
+                        className="text-white text-sm hover:text-blue-100 transition"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span className="text-white text-sm opacity-90">
+                        {item.label}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+        )}
+        
         <div className="relative px-8 py-6 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 shadow-lg">
           <div className="flex flex-col items-center text-center">
             {Icon && (

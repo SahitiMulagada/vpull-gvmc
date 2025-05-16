@@ -23,7 +23,10 @@ export default function DashboardLayout({
   }, [pathname, setActiveSection])
 
   return (
-    <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
+    <PartnerPageLayout userInfo={{ 
+      name: 'John Doe',
+      role: 'Partner'
+    }}>
       <div className="px-6">
         <div className="mb-8 py-4 border-b border-gray-200">
           <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text">

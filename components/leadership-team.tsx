@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useLanguage } from '../contexts/LanguageContext'
 import PersonPlaceholder from './placeholders/person-placeholder'
 import AnimatedSection from './animated-section'
+import { motion } from 'framer-motion'
 
 interface Person {
   name: {

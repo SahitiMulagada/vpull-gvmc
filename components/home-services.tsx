@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import * as Icons from 'lucide-react'
 import { cn } from '../lib/utils'
+import { LucideIcon } from 'lucide-react'
 
 const innovationFlow = [
   {
@@ -64,6 +65,17 @@ const innovationFlow = [
   }
 ]
 
+interface Section {
+  title: string;
+  description: string;
+  icon: LucideIcon | null;
+  color: string;
+  bgColor: string;
+  borderColor: string;
+  iconBg: string;
+  items: { label: string; icon: string; href: string }[];
+}
+
 export default function HomeServices() {
   return (
     <div className="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
@@ -102,7 +114,7 @@ export default function HomeServices() {
             <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-indigo-200 via-cyan-200 to-rose-200 transform -translate-y-1/2 hidden md:block"></div>
             
             {innovationFlow.map((section, index) => {
-              const SectionIcon = Icons[section.icon as keyof typeof Icons]
+              const SectionIcon: LucideIcon | null = section.icon ? Icons[section.icon as keyof typeof Icons] as LucideIcon : null
               return (
                 <div 
                   key={index} 
@@ -136,7 +148,7 @@ export default function HomeServices() {
                   
                   <div className="space-y-3">
                     {section.items.map((item, itemIndex) => {
-                      const ItemIcon = Icons[item.icon as keyof typeof Icons]
+                      const ItemIcon = item.icon ? Icons[item.icon as keyof typeof Icons] as React.ComponentType<any> || null : null
                       return (
                         <Link
                           key={itemIndex}

@@ -85,7 +85,9 @@ export function VolunteerContent() {
         <div>
           <h2 className={cn(
             'text-2xl font-bold',
-            config.colors.text
+            { 'text-blue-700': config.colors.bg.includes('blue'),
+              'text-green-700': config.colors.bg.includes('green'),
+              'text-purple-700': config.colors.bg.includes('purple') }
           )}>
             {config.title}
           </h2>

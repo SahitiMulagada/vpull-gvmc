@@ -1,14 +1,9 @@
 'use client'
 
-import { PartnerProvider } from '@/contexts/PartnerContext'
+import { PartnerProvider, UserInfo } from '@/contexts/PartnerContext'
 import { PartnerSidebar } from './PartnerSidebar'
 import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
-
-interface UserInfo {
-  firstName: string;
-  lastName: string;
-}
 
 export function PartnerPageLayout({
   children,

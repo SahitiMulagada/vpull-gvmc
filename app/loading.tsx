@@ -40,7 +40,7 @@ export default function LaunchScreen() {
           transition={{ duration: 0.5 }}
         >
           <Image 
-            src="/assets/logo.png" 
+            src="/assets/V-PULL_Logo.png" 
             alt="TERI Logo" 
             width={180} 
             height={180}

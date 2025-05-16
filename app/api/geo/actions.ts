@@ -1,13 +1,14 @@
-'use server'
+// 'use server'
 
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
+import { readFileSync } from 'fs'
+import path from 'path'
 
 export interface GeoFeature {
   id: string
   name: string
   nameTe?: string
   properties: any
+  geometry: any
 }
 
 export interface GeoLayerData {
@@ -18,9 +19,8 @@ export interface GeoLayerData {
 
 export async function loadGeoJsonFeatures(filePath: string): Promise<GeoFeature[]> {
   try {
-    const absolutePath = path.join(process.cwd(), 'public', filePath)
-    const fileContent = readFileSync(absolutePath, 'utf-8')
-    const geoJson = JSON.parse(fileContent)
+    const response = await fetch(`/${filePath}`)
+    const geoJson = await response.json()
     
     return geoJson.features.map((feature: any) => ({
       id: feature.id || feature.properties.id || `feature-${Math.random()}`,

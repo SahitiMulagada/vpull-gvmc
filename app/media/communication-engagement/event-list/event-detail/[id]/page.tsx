@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { Calendar, MapPin, Clock, ArrowLeft, User, Phone, ThumbsUp, Reply, X, Facebook, Twitter, Instagram, Youtube, Play, Eye, Lightbulb, MessageCircle, Users } from 'lucide-react';
+import { Calendar, MapPin, Clock, ArrowLeft, User, Phone, ThumbsUp, Reply, X, Facebook, Twitter, Instagram, Youtube, Play, Eye, Lightbulb, MessageCircle, Users, Home } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader'
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
@@ -524,31 +524,16 @@ export default function EventDetailsPage() {
     return <div>Event not found</div>;
   }
 
-  const breadcrumbs = [
-    {
-      label: { en: 'Home', te: 'హోమ్' },
-      href: '/',
-    },
-    {
-      label: { en: 'Media', te: 'మీడియా' },
-      href: '/media',
-    },
-    {
-      label: { en: 'Events', te: 'ఈవెంట్స్' },
-      href: '/media/communication-engagement/event-list',
-    },
-    {
-      label: { en: event.title, te: event.title },
-      href: `/media/communication-engagement/event-list/event-detail/${event.id}`,
-    },
-  ];
-
   return (
     <div className="min-h-screen">
       <main className="relative overflow-hidden">
         <PageHeader
           title={event.title}
-          breadcrumbItems={breadcrumbs}
+          breadcrumbItems={[
+            { label: 'Home', href: '/' },
+            { label: 'Citizen Engagement', href: '/media/communication-engagement/event-list' },
+            { label: event.title , href: `/media/communication-engagement/event-list/event-detail/${event.id}`}
+          ]}
         />
 
         <div className="bg-gray-50">

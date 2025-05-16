@@ -41,7 +41,7 @@ const baseLayers = {
   }
 }
 
-interface MapComponentProps {
+export interface MapComponentProps {
   layers: Array<{
     id: string
     name: string
@@ -51,6 +51,8 @@ interface MapComponentProps {
     features: any[]
   }>
   selectedLayers: string[]
+  initialCenter?: [number, number]
+  initialZoom?: number
 }
 
 // Function to generate a random color with good contrast
@@ -318,6 +320,17 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
             if (mapRef.current) {
               console.log('Adding layer to map...')
               try {
+                // Create the GeoJSON layer first
+                const geoJsonLayer = L.current.geoJSON(layer.features, {
+                  style: {
+                    color: layer.style.color || '#3388ff',
+                    weight: 2,
+                    opacity: 0.8,
+                    fillOpacity: 0.4
+                  }
+                })
+                
+                // Then add it to the map
                 geoJsonLayer.addTo(mapRef.current)
                 console.log('Layer added to map successfully')
                 layersRef.current[layer.id] = geoJsonLayer
@@ -469,8 +482,25 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
           )
 
           if (mapRef.current) {
-            geoJsonLayer.addTo(mapRef.current)
-            layersRef.current[layer.id] = geoJsonLayer
+            console.log('Adding layer to map...')
+            try {
+              // Create the GeoJSON layer first
+              const geoJsonLayer = L.current.geoJSON(layer.features, {
+                style: {
+                  color: layer.style.color || '#3388ff',
+                  weight: 2,
+                  opacity: 0.8,
+                  fillOpacity: 0.4
+                }
+              })
+              
+              // Then add it to the map
+              geoJsonLayer.addTo(mapRef.current)
+              console.log('Layer added to map successfully')
+              layersRef.current[layer.id] = geoJsonLayer
+            } catch (error) {
+              console.error('Error adding layer to map:', error)
+            }
 
             // Fit bounds if this is the first layer being shown
             if (Object.keys(layersRef.current).length === 1) {

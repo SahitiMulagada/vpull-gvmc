@@ -17,7 +17,7 @@ import {
   ChevronRight
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { usePartner } from '@/contexts/PartnerContext'
+import { usePartner, UserInfo } from '@/contexts/PartnerContext'
 
 interface NavItem {
   name: string
@@ -85,11 +85,12 @@ const navigation: NavItem[] = [
 
 interface Props {
   className?: string
+  onMinimize: (minimized: boolean) => void
+  userInfo: UserInfo
 }
 
-export function PartnerSidebar({ className }: Props) {
+export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
   const pathname = usePathname()
-  const { partner } = usePartner()
   const [isMinimized, setIsMinimized] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const [isOpen, setIsOpen] = useState(true)
@@ -113,11 +114,9 @@ export function PartnerSidebar({ className }: Props) {
   }
 
   const toggleSidebar = () => {
-    if (isMobile) {
-      setIsOpen(!isOpen)
-    } else {
-      setIsMinimized(!isMinimized)
-    }
+    const newMinimizedState = !isMinimized
+    setIsMinimized(newMinimizedState)
+    onMinimize(newMinimizedState)
   }
 
   if (!isOpen && isMobile) {
@@ -225,7 +224,7 @@ export function PartnerSidebar({ className }: Props) {
             >
                        <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
             <span className="text-sm font-medium text-white">
-              {partner?.name?.[0] || 'P'}
+              {userInfo.name?.[0] || 'P'}
             </span>
           </div>
               Profile

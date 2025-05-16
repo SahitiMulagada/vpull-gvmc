@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '../../contexts/LanguageContext'
-import { useTheme } from '../../contexts/ThemeContext'
+import { useTheme, type ThemeId } from '../../contexts/ThemeContext'
 import { useFontSize } from '../../contexts/FontSizeContext'
 import { ChevronDown, Palette, Type, Menu, X, LogIn, Map, LayoutDashboard, Home, Building2, Construction, Recycle, Languages, Linkedin, Twitter, Youtube, Instagram, Facebook } from 'lucide-react'
 import { usePathname } from 'next/navigation'
@@ -181,8 +181,16 @@ export function Header({
   ]
 
   useEffect(() => {
-    if (defaultTheme) {
-      setTheme(defaultTheme)
+    if (defaultTheme && (
+      defaultTheme === 'default' || 
+      defaultTheme === 'nature' || 
+      defaultTheme === 'ocean' || 
+      defaultTheme === 'lighter' || 
+      defaultTheme === 'tdp' || 
+      defaultTheme === 'bjp' || 
+      defaultTheme === 'janasena'
+    )) {
+      setTheme(defaultTheme as ThemeId)
     }
   }, [defaultTheme, setTheme])
 
@@ -425,9 +433,9 @@ export function Header({
                               'hover:bg-emerald-100': theme === 'nature',
                               'hover:bg-blue-100': theme === 'ocean',
                               'before:bg-blue-600': theme === 'default',
-                              'before:bg-blue-700': theme === 'lighter',
-                              'before:bg-emerald-600': theme === 'nature',
-                              'before:bg-blue-600': theme === 'ocean'
+                              'before:bg-blue-700-lighter': theme === 'lighter',
+                              'before:bg-emerald-600-nature': theme === 'nature',
+                              'before:bg-blue-600-ocean': theme === 'ocean'
                             },
                             isActive(item.href) && {
                               'bg-amber-200/60 text-amber-900': theme === 'default',

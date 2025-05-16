@@ -17,6 +17,13 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const { setActiveSection } = usePartner()
   const [isSidebarMinimized, setIsSidebarMinimized] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  
+  // Create a mock userInfo if needed
+  const mockUserInfo = {
+    name: "John Partner",
+    role: "Community Partner",
+    avatar: "/assets/avatars/partner1.jpg"
+  }
 
   // Set active section based on URL path
   useEffect(() => {
@@ -37,7 +44,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   }, [])
 
   return (
-    <PartnerPageLayout>
+    <PartnerPageLayout userInfo={mockUserInfo}>
       {/* Header - white background */}
       {/* <header className="fixed top-0 left-0 right-0 bg-white border-b z-40">
         <div className="px-6">
@@ -53,6 +60,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       <PartnerSidebar 
         onMinimize={(minimized: boolean) => setIsSidebarMinimized(minimized)}
         className="bg-white"
+        userInfo={mockUserInfo}
       />
 
       {/* Main Content - cream background */}

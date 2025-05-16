@@ -12,7 +12,6 @@ import {
   FolderKanban,
   Phone,
   Circle,
-  type Icon as LucideIcon,
   Palmtree,
   Droplets,
   MapPin,
@@ -25,6 +24,10 @@ import {
   Sun,
   Navigation2,
 } from 'lucide-react'
+
+import type { LucideProps } from 'lucide-react'
+
+export type LucideIcon = React.ComponentType<LucideProps>
 
 export type Icon = LucideIcon
 

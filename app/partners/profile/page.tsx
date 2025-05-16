@@ -89,7 +89,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <PartnerPageLayout userInfo={{ firstName: 'John', lastName: 'Doe' }}>
+    <PartnerPageLayout userInfo={{ name: 'John Doe', role: 'Partner' }}>
       <div className="p-8 w-full pt-20">
         <div className="w-full max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-6">

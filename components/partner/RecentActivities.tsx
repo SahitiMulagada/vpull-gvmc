@@ -6,9 +6,11 @@ import { usePartner } from '@/contexts/PartnerContext'
 import { GrievanceTable } from './tables/GrievanceTable'
 import { ServicesTable } from './tables/ServicesTable'
 import { PaymentsTable } from './tables/PaymentsTable'
+import { useState } from 'react'
 
 export function RecentActivities() {
   const { activeSection, setActiveSection } = usePartner()
+  const [activeTab, setActiveTab] = useState('grievances')
 
   return (
     <div className="bg-white rounded-xl shadow-sm p-6">
@@ -33,13 +35,11 @@ export function RecentActivities() {
         {['Grievances', 'Services', 'Payments'].map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveSection(tab.toLowerCase() as 'grievances' | 'services' | 'payments')}
+            onClick={() => setActiveTab(tab.toLowerCase())}
             className={cn(
               "px-6 py-3 text-sm font-medium",
               "border-b-2 -mb-px",
-              activeSection === tab.toLowerCase()
-                ? "border-blue-500 text-blue-600"
-                : "border-transparent text-gray-500 hover:text-gray-700"
+              activeTab === tab.toLowerCase() ? "border-blue-500 text-blue-600" : "border-transparent text-gray-500 hover:text-gray-700"
             )}
           >
             {tab}
@@ -48,9 +48,9 @@ export function RecentActivities() {
       </div>
 
       <div className="mt-4">
-        {activeSection === 'grievances' && <GrievanceTable />}
-        {activeSection === 'services' && <ServicesTable />}
-        {activeSection === 'payments' && <PaymentsTable />}
+        {activeTab === 'grievances' && <GrievanceTable />}
+        {activeTab === 'services' && <ServicesTable />}
+        {activeTab === 'payments' && <PaymentsTable />}
       </div>
     </div>
   )

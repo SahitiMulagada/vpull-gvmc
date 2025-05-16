@@ -7,16 +7,7 @@ import Link from 'next/link';
 
 export default function Page() {
   const { language } = useLanguage();
-  const breadcrumbs = [
-    {
-      label: { en: 'Home', te: 'హోమ్' },
-      href: '/',
-    },
-    {
-      label: { en: 'Citizen Engagement', te: 'పౌర సంస్థానం' },
-      href: '/media/communication-engagement/event-list',
-    },
-  ];
+ 
   const events = [
     {
       id: 1,
@@ -109,7 +100,10 @@ export default function Page() {
       <main className="relative overflow-hidden">
         <PageHeader
           title="Community Events"
-          breadcrumbItems={breadcrumbs}
+          breadcrumbItems={[
+            { label: 'Home', href: '/' },
+            { label: 'Citizen Engagement', href: '/media/communication-engagement/event-list' }
+          ]}
         />
 
         <div className="bg-gray-50">

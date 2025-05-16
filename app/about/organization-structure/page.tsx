@@ -166,14 +166,11 @@ export default function OrganizationStructurePage() {
                 <div key={team.name} className="relative">
                   <motion.div
                     className={`group cursor-pointer relative overflow-hidden rounded-xl bg-white shadow-md hover:shadow-xl transition-all duration-300 h-[350px] ${
-                      isSelected ? 'ring-4' : ''
+                      isSelected ? 
+                        team.color.includes('emerald') ? 'ring-4 ring-[#059669]' :
+                        team.color.includes('blue') ? 'ring-4 ring-[#3B82F6]' :
+                        'ring-4 ring-[#A855F7]' : ''
                     }`}
-                    style={{
-                      ringColor: isSelected ? 
-                        team.color.includes('emerald') ? '#059669' :
-                        team.color.includes('blue') ? '#3B82F6' :
-                        '#A855F7' : 'transparent'
-                    }}
                     onClick={() => setSelectedTeam(team.name)}
                     whileHover={{ y: -5 }}
                   >

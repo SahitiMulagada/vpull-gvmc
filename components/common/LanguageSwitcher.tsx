@@ -1,6 +1,6 @@
 'use client'
 
-import { useLanguage } from '../contexts/LanguageContext'
+import { useLanguage } from '../../contexts/LanguageContext'
 
 export function LanguageSwitcher() {
   const { language, setLanguage } = useLanguage()

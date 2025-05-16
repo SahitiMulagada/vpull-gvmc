@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 interface Idea {
   id: string
   title: string
-  status: 'under_review' | 'published' | 'implemented'
+  status: string
 }
 
 interface ProfilePanelProps {

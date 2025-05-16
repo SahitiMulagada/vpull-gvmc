@@ -6,16 +6,30 @@ import dynamic from 'next/dynamic'
 const VIZAG_CENTER: [number, number] = [17.6868, 83.2185]
 const DEFAULT_ZOOM = 12
 
-// Dynamically import the map component with no SSR
-const MapWithNoSSR = dynamic(() => import('./map-component'), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-[600px] bg-gray-100 flex items-center justify-center">
-      <div className="text-gray-500">Loading map...</div>
-    </div>
-  ),
-})
+// Define interface for what MapWithNoSSR expects
+interface MapWithNoSSRProps {
+  initialCenter: [number, number];
+  initialZoom: number;
+}
+
+// Dynamically import with proper typing
+const MapWithNoSSR = dynamic<MapWithNoSSRProps>(() => 
+  import('./map-component').then(mod => {
+    // This wrapper component adapts the props
+    const WrappedMap = (props: MapWithNoSSRProps) => {
+      // Use initialCenter and initialZoom instead of center and zoom
+      return <mod.default 
+        layers={[]} 
+        selectedLayers={[]} 
+        initialCenter={props.initialCenter}
+        initialZoom={props.initialZoom}
+      />
+    }
+    return WrappedMap
+  }),
+  { ssr: false }
+)
 
 export default function InteractiveMap() {
-  return <MapWithNoSSR center={VIZAG_CENTER} zoom={DEFAULT_ZOOM} />
+  return <MapWithNoSSR initialCenter={VIZAG_CENTER} initialZoom={DEFAULT_ZOOM} />
 }

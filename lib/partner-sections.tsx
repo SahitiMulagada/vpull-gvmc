@@ -16,7 +16,8 @@ interface SectionConfig {
   }
 }
 
-export const sectionConfigs: Record<PartnerSection, SectionConfig> = {
+// First define a base config without the extra sections
+const baseConfigs = {
   ideaspace: {
     title: 'Ideaspace',
     description: 'Share and explore innovative ideas for urban development',
@@ -86,5 +87,94 @@ export const sectionConfigs: Record<PartnerSection, SectionConfig> = {
       activeBorder: 'border-gray-500',
       gradient: 'from-gray-600 to-gray-700'
     }
+  },
+} as const;
+
+// Then cast the entire object
+export const sectionConfigs = {
+  ...baseConfigs,
+  'volunteer-directory': {
+    title: 'Volunteer Directory',
+    description: 'Browse volunteers in your community',
+    icon: Users,
+    section: 'volunteer-directory',
+    colors: {
+      bg: 'bg-cyan-500/10',
+      border: 'border-cyan-500/20',
+      icon: 'text-cyan-600',
+      activeBg: 'bg-cyan-500/20',
+      activeBorder: 'border-cyan-500',
+      gradient: 'from-cyan-600 to-teal-600'
+    }
+  },
+  'partner-directory': {
+    title: 'Partner Directory',
+    description: 'Explore our partners network',
+    icon: Users,
+    section: 'partner-directory',
+    colors: {
+      bg: 'bg-cyan-500/10',
+      border: 'border-cyan-500/20',
+      icon: 'text-cyan-600',
+      activeBg: 'bg-cyan-500/20',
+      activeBorder: 'border-cyan-500',
+      gradient: 'from-cyan-600 to-teal-600'
+    }
+  },
+  'data-directory': {
+    title: 'Data Directory',
+    description: 'Access and manage data directories',
+    icon: Users,
+    section: 'data-directory',
+    colors: {
+      bg: 'bg-teal-500/10',
+      border: 'border-teal-500/20',
+      icon: 'text-teal-600',
+      activeBg: 'bg-teal-500/20',
+      activeBorder: 'border-teal-500',
+      gradient: 'from-teal-600 to-emerald-600'
+    }
+  },
+  grievances: {
+    title: 'Grievances',
+    description: 'Report and manage grievances',
+    icon: Users,
+    section: 'grievances',
+    colors: {
+      bg: 'bg-red-500/10',
+      border: 'border-red-500/20',
+      icon: 'text-red-600',
+      activeBg: 'bg-red-500/20',
+      activeBorder: 'border-red-500',
+      gradient: 'from-red-600 to-rose-600'
+    }
+  },
+  services: {
+    title: 'Services',
+    description: 'Access and manage services',
+    icon: Users,
+    section: 'services',
+    colors: {
+      bg: 'bg-teal-500/10',
+      border: 'border-teal-500/20',
+      icon: 'text-teal-600',
+      activeBg: 'bg-teal-500/20',
+      activeBorder: 'border-teal-500',
+      gradient: 'from-teal-600 to-emerald-600'
+    }
+  },
+  payments: {
+    title: 'Payments',
+    description: 'Manage and track payments',
+    icon: Users,
+    section: 'payments',
+    colors: {
+      bg: 'bg-teal-500/10',
+      border: 'border-teal-500/20',
+      icon: 'text-teal-600',
+      activeBg: 'bg-teal-500/20',
+      activeBorder: 'border-teal-500',
+      gradient: 'from-teal-600 to-emerald-600'
+    }
   }
-}
+} as Record<PartnerSection, SectionConfig>;

@@ -55,7 +55,7 @@ export default function MapPage() {
       const gvmcLayer = layersWithFeatures.find(layer => layer.id === 'GVMC')
       if (gvmcLayer && gvmcLayer.features) {
         const gvmcFeatureIds = gvmcLayer.features.map((_, index) => `GVMC_${index}`)
-        setSelectedLayers(prev => [...new Set([...prev, ...gvmcFeatureIds])])
+        setSelectedLayers(prev => Array.from(new Set([...prev, ...gvmcFeatureIds])))
       }
     }
 

@@ -75,7 +75,7 @@ const sections = [
     }))
   },
   {
-    title: 'Auction with:',
+    title: 'Project Partners:',
     organizations: auction_with.map(org => ({
       name: org.title,
       logo: org.logo
