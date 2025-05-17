@@ -73,7 +73,7 @@ const menuItems = [
 const quickLinks = [
   {
     title: 'Join V-PULL',
-    href: '/auth/login',
+    href: localStorage.getItem('gglUsrDtls') ? '/partners/ideaspace' : '/auth/login',
     icon: Users
   },
   {

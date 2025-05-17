@@ -123,7 +123,7 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
         ...formData,
         pst_ctgy: 1,
         file: fileBase64,
-        user_id: userData.user_id
+        user_id: userData.user_id ? userData.user_id : userData.insertId
       }
       console.log(payload, "payload")
       const res = await service.post('/public/web/vpull/idea/submit', payload)
