@@ -4,7 +4,11 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
-export default function LaunchScreen({ onComplete }) {
+interface LaunchScreenProps {
+  onComplete: () => void
+}
+
+export default function LaunchScreen({ onComplete }: LaunchScreenProps) {
   const [animationComplete, setAnimationComplete] = useState(false)
   
   // Track when animations are complete to show the launch button

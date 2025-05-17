@@ -19,8 +19,17 @@ export interface GeoLayerData {
 
 export async function loadGeoJsonFeatures(filePath: string): Promise<GeoFeature[]> {
   try {
-    const response = await fetch(`/${filePath}`)
-    const geoJson = await response.json()
+    const path = filePath.startsWith('/') ? filePath : `/${filePath}`;
+    
+    console.log('Fetching GeoJSON from:', path);
+    
+    const response = await fetch(path);
+    
+    if (!response.ok) {
+      throw new Error(`Failed to load GeoJSON: ${response.status} ${response.statusText}`);
+    }
+    
+    const geoJson = await response.json();
     
     return geoJson.features.map((feature: any) => ({
       id: feature.id || feature.properties.id || `feature-${Math.random()}`,
@@ -28,9 +37,9 @@ export async function loadGeoJsonFeatures(filePath: string): Promise<GeoFeature[
       nameTe: feature.properties.nameTe,
       properties: feature.properties,
       geometry: feature.geometry
-    }))
+    }));
   } catch (error) {
-    console.error('Error loading GeoJSON:', error)
-    return []
+    console.error('Error loading GeoJSON:', error);
+    return [];
   }
 }

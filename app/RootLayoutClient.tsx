@@ -6,6 +6,8 @@ import { Header } from '@/components/common/header'
 import { Footer } from '@/components/common/footer'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 
 export default function RootLayoutClient({
   children,
@@ -40,6 +42,17 @@ export default function RootLayoutClient({
 
         <Footer />
       </div>
+      <ToastContainer 
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </div>
   )
 }

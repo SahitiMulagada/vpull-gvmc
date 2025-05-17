@@ -3,6 +3,7 @@
 import { LucideIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 
 interface PageHeaderProps {
   title: string
@@ -52,6 +53,12 @@ const iconVariants = {
 }
 
 export function PageHeader({ title, subtitle, icon: Icon, videoSrc, breadcrumbItems, className }: PageHeaderProps) {
+  const [isBrowser, setIsBrowser] = useState(false)
+  
+  useEffect(() => {
+    setIsBrowser(true)
+  }, [])
+
   return (
     <motion.div 
       variants={containerVariants}
@@ -59,28 +66,22 @@ export function PageHeader({ title, subtitle, icon: Icon, videoSrc, breadcrumbIt
       animate="visible"
       className={`relative isolate overflow-hidden h-[300px] ${className || ''}`}
     >
-      {/* Background Video */}
-      {typeof window !== 'undefined' && (
-
-      <div className="absolute inset-0">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute w-full h-full object-cover"
-        >
-          {!videoSrc && <source src="/assets/03 Community_Garden.MP4" type="video/mp4" />}
-          {videoSrc && <source src={videoSrc} type="video/mp4" />}
-
-
-          {/* <source src={videoSrc || "/assets/03-Community_Garden.mp4"} type="video/mp4" /> */}
-          {/* Your browser does not support the video tag. */}
-        </video>
-        {/* Dark overlay for better text visibility */}
-        <div className="absolute inset-0 bg-gray-900/30" />
-      </div>
-      )}
+      {/* Background Video - only rendered on client */}
+      {/* {isBrowser && ( */}
+        <div className="absolute inset-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute w-full h-full object-cover"
+          >
+            {!videoSrc && <source src="/assets/03 Community_Garden.MP4" type="video/mp4" />}
+            {videoSrc && <source src={videoSrc} type="video/mp4" />}
+          </video>
+          <div className="absolute inset-0 bg-gray-900/30" />
+        </div>
+      {/* )} */}
       
       {/* Frosted Glass Effect Container */}
       <div className="absolute inset-0 flex flex-col items-center justify-center">

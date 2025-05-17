@@ -73,22 +73,22 @@ const menuItems = [
 const quickLinks = [
   {
     title: 'Join V-PULL',
-    href: '/how-to-join',
+    href: '/auth/login',
     icon: Users
   },
   {
     title: 'Key Initiatives',
-    href: '/projects/current-initiatives',
+    href: '/projects/focus-areas',
     icon: FileSpreadsheet
   },
   {
     title: 'Provide Feedback',
-    href: '/get-involved/feedback',
+    href: '/media/communication-engagement/event-list',
     icon: FileText
   },
   {
     title: 'Help',
-    href: '/contact/help',
+    href: '/contact',
     icon: Phone
   }
 ]

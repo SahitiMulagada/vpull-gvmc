@@ -6,6 +6,13 @@ import { LogIn, UserPlus, Building2, Users, Landmark, Heart, GraduationCap, User
 import { PageHeader } from '@/components/common/PageHeader'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
+import { FcGoogle } from 'react-icons/fc'
+import { GoogleLogin, googleLogout } from '@react-oauth/google'
+import { jwtDecode } from "jwt-decode"
+import { GoogleOAuthProvider } from '@react-oauth/google'
+import { toast } from 'react-toastify'
+import { useRouter } from 'next/navigation'
+import service from '@/app/store/baseapiservice';
 
 const categories = [
   {
@@ -102,12 +109,17 @@ const categories = [
   }
 ]
 
+
+
 export default function LoginPage() {
   const searchParams = useSearchParams()
   const [isLogin, setIsLogin] = useState(true)
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [showForgotPassword, setShowForgotPassword] = useState(false)
   const [formData, setFormData] = useState<Record<string, any>>({})
+  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
+
 
   useEffect(() => {
     // Check if we should show the registration tab
@@ -143,6 +155,70 @@ export default function LoginPage() {
     console.log('Reset password for:', formData.email)
   }
 
+  const handleGoogleLogin = () => {
+    // Handle Google login
+    toast.success('Google login successful')
+  }
+
+
+  const handleGoogleSuccess = (credentialResponse: any) => {
+    if (credentialResponse?.credential) {
+      const decoded: any = jwtDecode(credentialResponse.credential)
+      console.log('Google Response Decoded:', decoded)
+
+      const userData = {
+        user_name: decoded.name,
+        email: decoded.email,
+        gender: decoded.gender || 'Not Available',
+        picture: decoded.picture,
+        ggl_usr_id: decoded.sub,
+        isLoggedIn: true,
+        loginMethod: 'google',
+        ggl_res: decoded
+      }
+
+      localStorage.setItem('gglUsrDtls', btoa(JSON.stringify(userData)));
+      console.log(userData, "gglUsrDtls");
+
+
+    
+        setIsLoading(true)
+        
+        const rte = `auth2/ss/vpull/google/login`;
+    
+        service.post(rte, userData)
+          .then((response) => {
+            console.log(response, "responsemmmmmmmmmmm")
+    
+            if (response.status === 200 && response.data) {
+              toast.success('Google login successful')
+              router.push('/partners/ideaspace')
+            } else {
+              toast.error(response.data.message || 'Something went wrong')
+            }
+          })
+          .catch((error) => {
+            console.error('Goole Authentication Error:', error)
+            const errorMessage = error.message || 'Something went wrong'
+            toast.error(errorMessage)
+          })
+          .finally(() => {
+            setIsLoading(false)
+          })
+
+
+
+
+      
+    }
+  }
+
+
+  const handleGoogleFailure = () => {
+    toast.error('Google login failed')
+  }
+
+
   const selectedCategoryData = selectedCategory ? categories.find(c => c.id === selectedCategory) : null
 
   return (
@@ -174,11 +250,10 @@ export default function LoginPage() {
                   setIsLogin(true)
                   setShowForgotPassword(false)
                 }}
-                className={`flex-1 px-6 py-4 text-center font-medium ${
-                  isLogin && !showForgotPassword
-                    ? 'text-blue-600 border-b-2 border-blue-600'
-                    : 'text-gray-500 hover:text-gray-700'
-                }`}
+                className={`flex-1 px-6 py-4 text-center font-medium ${isLogin && !showForgotPassword
+                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+                  }`}
               >
                 Login
               </button>
@@ -187,11 +262,10 @@ export default function LoginPage() {
                   setIsLogin(false)
                   setShowForgotPassword(false)
                 }}
-                className={`flex-1 px-6 py-4 text-center font-medium ${
-                  !isLogin
-                    ? 'text-blue-600 border-b-2 border-blue-600'
-                    : 'text-gray-500 hover:text-gray-700'
-                }`}
+                className={`flex-1 px-6 py-4 text-center font-medium ${!isLogin
+                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+                  }`}
               >
                 Register
               </button>
@@ -277,6 +351,25 @@ export default function LoginPage() {
                         </button>
                       </div>
                     </form>
+
+
+                    {/* Divider */}
+                    <div className="relative flex items-center">
+                      <div className="flex-grow border-t border-gray-300"></div>
+                      <span className="flex-shrink mx-4 text-gray-400">or</span>
+                      <div className="flex-grow border-t border-gray-300"></div>
+                    </div>
+
+                    {/* Google Login Button */}
+
+                    <GoogleOAuthProvider clientId="1090149182451-8lbiqfad26oes5nekcde1n3kukghj2ug.apps.googleusercontent.com">
+
+                      <GoogleLogin
+                        onSuccess={handleGoogleSuccess}
+                        onError={handleGoogleFailure}
+                      />
+
+                    </GoogleOAuthProvider>
                   </div>
                 )
               ) : (
@@ -294,18 +387,16 @@ export default function LoginPage() {
                           onClick={() => setSelectedCategory(category.id)}
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
-                          className={`p-6 rounded-xl border-2 text-left transition-colors ${
-                            selectedCategory === category.id
-                              ? 'border-blue-600 bg-blue-50'
-                              : 'border-gray-200 hover:border-blue-200'
-                          }`}
+                          className={`p-6 rounded-xl border-2 text-left transition-colors ${selectedCategory === category.id
+                            ? 'border-blue-600 bg-blue-50'
+                            : 'border-gray-200 hover:border-blue-200'
+                            }`}
                         >
                           <div className="flex items-start space-x-4">
-                            <div className={`p-3 rounded-lg ${
-                              selectedCategory === category.id
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-gray-100 text-gray-600'
-                            }`}>
+                            <div className={`p-3 rounded-lg ${selectedCategory === category.id
+                              ? 'bg-blue-600 text-white'
+                              : 'bg-gray-100 text-gray-600'
+                              }`}>
                               <Icon className="w-6 h-6" />
                             </div>
                             <div>

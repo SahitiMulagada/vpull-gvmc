@@ -718,7 +718,7 @@ export default function Home() {
           Join us as we unveil climate milestones in Vishakhapatnam.
         </p>
 
-        <Link href="/media/media/communication-engagement/event-list">
+        <Link href="/media/communication-engagement/event-list">
         <motion.button
           whileHover={{ scale: 1.1 }}
           className="bg-yellow-300 text-black font-bold px-6 py-3 rounded-full shadow-xl hover:bg-white transition"

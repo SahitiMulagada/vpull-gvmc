@@ -8,8 +8,7 @@ import { ThemeProvider } from '../contexts/ThemeContext'
 import { FontSizeProvider } from '../contexts/FontSizeContext'
 import RootLayoutClient from './RootLayoutClient'
 import { ScrollToTop } from '../components/common/scroll-to-top'
-import { useState, useEffect } from 'react'
-import LaunchScreen from '../components/LaunchScreen'
+import 'react-toastify/dist/ReactToastify.css'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -23,39 +22,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [showLaunch, setShowLaunch] = useState(true)
-  
-  useEffect(() => {
-    // Only run this on client side
-    if (typeof window !== 'undefined') {
-      const hasVisited = localStorage.getItem('hasVisited')
-      if (hasVisited === 'true') {
-        setShowLaunch(false)
-      }
-    }
-  }, [])
-  
-  const handleLaunchComplete = () => {
-    setShowLaunch(false)
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('hasVisited', 'true')
-    }
-  }
-
   return (
     <html lang="en">
       <body suppressHydrationWarning={true} className={`${inter.className} antialiased`}>
         <LanguageProvider>
           <ThemeProvider>
             <FontSizeProvider>
-              {showLaunch ? (
-                <LaunchScreen onComplete={handleLaunchComplete} />
-              ) : (
-                <RootLayoutClient>
-                  {children}
-                  <ScrollToTop />
-                </RootLayoutClient>
-              )}
+              <RootLayoutClient>
+                {children}
+                <ScrollToTop />
+              </RootLayoutClient>
             </FontSizeProvider>
           </ThemeProvider>
         </LanguageProvider>

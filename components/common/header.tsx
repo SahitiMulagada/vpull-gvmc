@@ -123,12 +123,12 @@ const AccessibilityToolbar = ({ setTheme, language, setLanguage }) => {
         <Map size={20} />
       </Link>
 
-      <Link
+      {/* <Link
         href="/auth/login"
         className={`flex items-center space-x-1 px-3 py-1 rounded-md  bg-[#1e54c9] text-white hover:bg-[#0a348e]`}
       >
         <div className="rounded-md" style={{fontSize: '12px'}}>Engage with us</div>
-      </Link>
+      </Link> */}
 
 
     </div>
