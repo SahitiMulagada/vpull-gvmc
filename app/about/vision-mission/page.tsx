@@ -1,5 +1,4 @@
-// export const dynamic = 'force-dynamic'
-// export const revalidate = 3600 // Revalidate every hour
+'use client'
 
 import { Target } from 'lucide-react'
 import PageHeader from '../../../components/common/page-header'
@@ -12,8 +11,8 @@ export default function VisionMissionPage() {
           title="Vision & Mission"
           icon={Target}
           breadcrumbItems={[
-            { label: 'Home' },
-            { label: 'About' },
+            { label: 'Home', href: '/' },
+            { label: 'About', href: '/about' },
             { label: 'Vision & Mission' }
           ]}
         />
