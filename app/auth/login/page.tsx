@@ -191,6 +191,7 @@ export default function LoginPage() {
             console.log(response, "responsemmmmmmmmmmm")
     
             if (response.status === 200 && response.data) {
+              localStorage.setItem('userData', JSON.stringify(response.data))
               toast.success('Google login successful')
               router.push('/partners/ideaspace')
             } else {

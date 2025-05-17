@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { Plus, X, Upload, FileText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { sectionConfigs } from '@/lib/partner-sections'
+import { toast } from 'react-toastify'
+import service from '@/app/store/baseapiservice';
 
 interface Idea {
   id: string
@@ -78,7 +80,68 @@ const mockIdeas: Idea[] = [
   },
 ]
 
+
+
+
 function NewIdeaPanel({ onClose }: { onClose: () => void }) {
+
+
+
+
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    impact: '',
+    dependencies: '',
+  })
+  const [fileBase64, setFileBase64] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData(prev => ({
+      ...prev,
+      [e.target.name]: e.target.value
+    }))
+  }
+  
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setFileBase64(reader.result as string)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+  
+  const handleSubmit = async () => {
+    setIsSubmitting(true)
+    try {
+      const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+      const payload = {
+        ...formData,
+        pst_ctgy: 1,
+        file: fileBase64,
+        user_id: userData.user_id
+      }
+      console.log(payload, "payload")
+      const res = await service.post('/public/web/vpull/idea/submit', payload)
+      if (res.status === 200) {
+        toast.success('Idea submitted successfully!')
+        onClose()
+      } else {
+        toast.error(res.data?.message || 'Submission failed.')
+      }
+    } catch (err: any) {
+      console.error(err)
+      toast.error(err.message || 'Something went wrong.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+
   return (
     <div className="fixed inset-0 bg-gray-500 bg-opacity-75 z-50">
       <div className="fixed inset-0 overflow-hidden">
@@ -108,7 +171,9 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                         type="text"
                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="Enter idea title"
+                        value={formData.title} onChange={handleChange} 
                       />
+
                     </div>
 
                     <div>
@@ -119,6 +184,7 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                         rows={4}
                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="Describe your idea in detail"
+                        value={formData.description} onChange={handleChange} 
                       />
                     </div>
 
@@ -130,6 +196,7 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                         rows={3}
                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="What impact will this idea have?"
+                        value={formData.impact} onChange={handleChange} 
                       />
                     </div>
 
@@ -141,6 +208,7 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                         rows={3}
                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="List any dependencies or requirements"
+                        value={formData.dependencies} onChange={handleChange}  
                       />
                     </div>
 
@@ -157,7 +225,7 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                               className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500"
                             >
                               <span>Upload a file</span>
-                              <input id="file-upload" name="file-upload" type="file" className="sr-only" />
+                              <input id="file-upload" name="file-upload" type="file" className="sr-only" accept=".pdf,.doc,.docx" onChange={handleFileChange} />
                             </label>
                             <p className="pl-1">or drag and drop</p>
                           </div>
@@ -179,10 +247,10 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                     >
                       Cancel
                     </button>
-                    <button
+                    <button onClick={handleSubmit} disabled={isSubmitting}
                       className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
                     >
-                      Submit Idea
+                    {isSubmitting ? 'Submitting...' : 'Submit Idea'}
                     </button>
                   </div>
                 </div>
