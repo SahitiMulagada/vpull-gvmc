@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Comment these out until you find all server actions
-  output: 'export',
-  distDir: 'out',
+  // Enable static export
+  // output: 'export',
+  // distDir: 'out',
   
   images: {
     domains: ['via.placeholder.com', 'placehold.co', 'localhost'],
@@ -12,8 +12,8 @@ const nextConfig = {
         hostname: '**',
       },
     ],
-    // Comment this out too if removing static export
-    // unoptimized: true,
+    // Enable unoptimized for static export
+    unoptimized: true,
   },
  
   poweredByHeader: false,
