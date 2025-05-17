@@ -2,11 +2,11 @@
 
 import { useEffect } from 'react'
 import { usePartner } from '../../../contexts/PartnerContext'
-import { IdeaspaceContent } from '../../../components/partner/IdeaspaceContent'
-import { CampaignsContent } from '../../../components/partner/CampaignsContent'
-import { VolunteerContent } from '../../../components/partner/VolunteerContent'
-import { MyContributionsContent } from '../../../components/partner/MyContributionsContent'
+import { CampaignsContent } from '@/components/partner/CampaignsContent'
+import { VolunteerContent } from '@/components/partner/VolunteerContent'
+import { MyContributionsContent } from '@/components/partner/MyContributionsContent'
 import type { PartnerSection } from '../../../contexts/PartnerContext'
+import { IdeaspaceContent } from '@/components/partner/IdeaspaceContent'
 
 const SectionComponents = {
   'ideaspace': IdeaspaceContent,

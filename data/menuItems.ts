@@ -5,9 +5,19 @@ export function menuItems() {
   // Check if we're running on the browser before accessing localStorage
   const isBrowser = typeof window !== 'undefined';
   
+  let userDetails = null;
+  
   // Only try to access localStorage if we're in the browser
-  const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls')
-  const userDetails = usrDtls ? JSON.parse(atob(usrDtls)) : null;
+  if (isBrowser) {
+    try {
+      const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls');
+      if (usrDtls) {
+        userDetails = JSON.parse(atob(usrDtls));
+      }
+    } catch (error) {
+      console.error('Error accessing or parsing user details:', error);
+    }
+  }
 
   console.log(userDetails);
 
@@ -74,7 +84,7 @@ export function menuItems() {
   { 
     title: 'Engage with Vpull',
     titleTel: 'వ్యాప్తి సహకారం',
-    href: userDetails.user_name ? "/partners/ideaspace" : "/auth/login"
+    href: userDetails && userDetails.user_name ? "/partners/ideaspace" : "/auth/login"
   },
 
 

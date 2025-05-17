@@ -214,9 +214,9 @@ export function Header({
 
   const isActive = (href: string) => {
     if (href === '/') {
-      return pathname === href
+      return pathname === href;
     }
-    return pathname.startsWith(href)
+    return pathname.startsWith(href);
   }
 
   const isSubmenuActive = (submenu: { href: string }[]) => {
