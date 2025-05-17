@@ -5,7 +5,8 @@ import { Map } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { LayerTreeSelector } from '@/components/map/layer-tree-selector'
-import { geoLayers } from '@/data/geoLayers'
+// import { geoLayers } from '@/data/geoLayers'
+import { geoLayers } from '../../../data/geoLayers'
 import { loadGeoJsonFeatures, type GeoFeature } from '@/app/api/geo/actions'
 
 // Import map component with no SSR

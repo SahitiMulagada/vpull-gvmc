@@ -7,6 +7,7 @@ import { GeoFeature } from '@/app/api/geo/actions'
 interface LayerTreeItem {
   id: string
   name: string
+  expandable: boolean
   style: {
     color: string
   }
@@ -78,7 +79,7 @@ export const LayerTreeSelector = ({
               <button
                 onClick={() => {
                   handleLayerClick(layer.id, layer.features)
-                  if (layer.features.length > 1) {
+                  if (layer.features.length > 1 && (layer.expandable != false)) {
                     toggleExpand(layer.id)
                   }
                 }}
@@ -89,7 +90,7 @@ export const LayerTreeSelector = ({
                 }`}
               >
                 <div className="flex items-center">
-                  {layer.features.length > 1 && (
+                  {layer.features.length > 1 && (layer.expandable != false) && (
                     <span className="mr-1">
                       {expandedItems.includes(layer.id) ? (
                         <ChevronDown className="w-4 h-4" />
@@ -113,8 +114,8 @@ export const LayerTreeSelector = ({
                 )}
               </button>
 
-              {/* Features - Only show if there are multiple features */}
-              {expandedItems.includes(layer.id) && layer.features.length > 1 && (
+              {/* Features - Only show if layer is expandable and has multiple features */}
+              {expandedItems.includes(layer.id) && (layer.expandable == true) && layer.features.length > 1 && (
                 <div className="ml-6 pl-2 border-l border-gray-200 space-y-1">
                   {layer.features.map((feature, index) => {
                     const featureId = `${layer.id}_${feature.id}`
