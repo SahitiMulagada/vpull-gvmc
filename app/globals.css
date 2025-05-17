@@ -481,3 +481,68 @@ body {
   font-weight: 900;
   color: #2563eb;
 }
+
+
+
+.home_logo, .home_gvm_logo{
+  height: 75px;
+  width: 75px;
+}
+.pl-30{
+  padding-left: 30px;
+}
+.pr-30{
+  padding-right: 30px;
+}
+
+@media (max-width: 768px) {
+  .home_logo{
+    height: 55px;
+    width: 55px;
+  }
+  .home_gvm_logo{
+    height: 70px;
+    width: 85px;
+  }
+  .mblN{
+    display: none;
+  }
+  .hd_ttl{
+    font-size: 18px;
+    font-weight: 900;
+   color: #052b78;
+   text-align: center;
+  }
+  .pl-30{
+    padding-left: 15px;
+  }
+  .pr-30{
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home_logo{
+    height: 55px;
+    width: 55px;
+  }
+  .home_gvm_logo{
+    height: 70px;
+    width: 85px;
+  }
+  .mblN{
+    display: none;
+  }
+  .hd_ttl{
+    font-size: 18px;
+    font-weight: 900;
+   color: #052b78;
+   text-align: center;
+  }
+  .pl-30{
+    padding-left: 15px;
+  }
+  .pr-30{
+    padding-right: 15px;
+  }
+}

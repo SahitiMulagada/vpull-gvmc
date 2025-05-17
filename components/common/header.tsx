@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+// import Image from 'next/image'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useTheme, type ThemeId } from '../../contexts/ThemeContext'
 import { useFontSize } from '../../contexts/FontSizeContext'
@@ -291,26 +291,18 @@ export function Header({
           <div className="container mx-auto">
           <div className="flex justify-between items-center py-2">
             {/* Logo and Title */}
-            <div className="flex items-center"  style={{ paddingLeft: '30px'}}>
+            <div className="flex items-center pl-30">
             <Link href="/" className="flex items-center space-x-3">
-              <Image
+              <img
                 src="/assets/logos/vpull_logo.png"
                 alt="VPULL Logo"
-                width={75}
-                height={75}
-                className="object-contain"
+                className="object-contain home_logo"
               />
               <div>
-                <h1 className="text-xl font-bold tracking-wide leading-tight" style={{
-                  fontSize: '24px',
-                  fontWeight: '900',
-                  background: 'linear-gradient(to right, rgba(255, 215, 255, 0) 0%, rgba(225, 255, 255, 0.5) 20%, rgba(255, 255, 255, 0) 61%), linear-gradient(rgb(152 10 10) 52%, rgb(224, 246, 255) 60%, rgb(3 22 51) 61%)',
-                  WebkitBackgroundClip: 'text',
-
-                } as React.CSSProperties}>
+                <h1 className="text-xl font-bold tracking-wide leading-tight hd_ttl" >
                   Vizag Prajamukhi Urban Living Lab - VPULL
                 </h1>
-                <p className="text-xs tracking-wider font-bold" style={{ color: '#078003 !important' }}>
+                <p className="text-xs tracking-wider font-bold mblN" style={{ color: '#078003 !important' }}>
                   Transformative Climate Action Using Participatory<br></br>
                   Data Driven Decision Making Platforms (T-CAP)
                 </p>
@@ -319,14 +311,16 @@ export function Header({
             </div>
 
             {/* GVMC Logo (Right aligned) */}
-            <div className="flex items-center"  style={{  paddingRight: '30px' }}>
-              <Image
+            <div className="flex items-center pr-30">
+              <div className="flex items-center space-x-3">
+              <img
                 src="/assets/GVMC_logo.jpg.png"
                 alt="GVMC Logo"
-                width={75}  
+                className="object-contain home_gvm_logo"
+                width={75}
                 height={75}
-                className="object-contain"
               />
+              </div> 
             </div>
           </div>
 
