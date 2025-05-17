@@ -6,12 +6,12 @@ import Link from 'next/link'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useTheme, type ThemeId } from '../../contexts/ThemeContext'
 import { useFontSize } from '../../contexts/FontSizeContext'
-import { ChevronDown, Palette, Type, Menu, X, LogIn, Map, LayoutDashboard, Home, Building2, Construction, Recycle, Languages, Linkedin, Twitter, Youtube, Instagram, Facebook } from 'lucide-react'
+import { ChevronDown, Palette, Type, Menu, X, LogIn, Map, LayoutDashboard, Home, Building2, Construction, Recycle, Languages, Linkedin, Twitter, Youtube, Instagram, Facebook, User } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 import { Sitemap } from './../common/Sitemap'
-import { menuItems, socialLinks } from '../../data/menuItems'
+import {menuItems, socialLinks } from '@/data/menuItems'
 import '../../app/styles/menu-animations.css';
 import FontSizeChanger from '@/app/font-size-changer'
 import CustomCursor from '@/app/custom-cursor'
@@ -42,6 +42,8 @@ interface SocialLink {
 
 
 const AccessibilityToolbar = ({ setTheme, language, setLanguage }) => {
+
+ 
 
   return (
     <div className="accessibility-toolbar">
@@ -158,6 +160,8 @@ export function Header({
   const [showThemeColors, setShowThemeColors] = useState(false)
   const [showFontControls, setShowFontControls] = useState(false)
   // const { theme: currentTheme, setTheme } = useTheme();
+  const isBrowser = typeof window !== 'undefined';
+  const [userDetails, setUserDetails] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -169,6 +173,20 @@ export function Header({
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [lastScrollY])
+
+  useEffect(() => {
+    console.log('Header: Component mounted');
+    // Only access localStorage after component mounts on client
+    try {
+      const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls');
+      console.log(usrDtls);
+      if (usrDtls) {
+        setUserDetails(JSON.parse(atob(usrDtls)));
+      }
+    } catch (error) {
+      console.error('Error parsing user details:', error);
+    }
+  }, []);
 
   const themes = [
     //  { id: 'default', name: 'Default Theme', color: '#1a5fb4' },
@@ -223,6 +241,10 @@ export function Header({
     color: 'transparent'
   }
 
+  const handleMobileMenuToggle = () => {
+    onMobileMenuToggle(!isMobileMenuOpen);
+  };
+
   return (
     <header
       className="fixed w-full z-[60]"
@@ -275,7 +297,7 @@ export function Header({
           "shadow-lg transition-transform duration-300",
           isTopBarVisible ? 'transform translate-y-0' : 'transform -translate-y-[44px]',
           'relative z-10',
-          'mt-[-8px] bg-blue-50 text-blue-900',
+          'mt-[-8px] bg-white text-blue-900',
 
         )}
       // style={{ 
@@ -288,299 +310,207 @@ export function Header({
       >
         <div>
           {/* Logo and Title Section with Ministers */}
-          <div className="container mx-auto">
-          <div className="flex justify-between items-center py-2">
-            {/* Logo and Title */}
-            <div className="flex items-center pl-30">
-            <Link href="/" className="flex items-center space-x-3">
-              <img
-                src="/assets/logos/vpull_logo.png"
-                alt="VPULL Logo"
-                className="object-contain home_logo"
-              />
-              <div>
-                <h1 className="text-xl font-bold tracking-wide leading-tight hd_ttl" >
-                  Vizag Prajamukhi Urban Living Lab - VPULL
-                </h1>
-                <p className="text-xs tracking-wider font-bold mblN" style={{ color: '#078003 !important' }}>
-                  Transformative Climate Action Using Participatory<br></br>
-                  Data Driven Decision Making Platforms (T-CAP)
-                </p>
+         {isTopBarVisible && <div className="container mx-auto mblB_bg">
+
+
+            <div className='mblB'>
+            <div className="flex justify-between items-center py-2 ">
+                {/* Logo and Title */}
+                <div className="flex items-center pl-30">
+                <Link href="/" className="flex items-center space-x-3">
+                  <img
+                    src="/assets/logos/vpull_logo.png"
+                    alt="VPULL Logo"
+                    className="object-contain home_logo"
+                  />
+                  <div>
+                    <h1 className="text-xl font-bold tracking-wide leading-tight hd_ttl" >
+                      Vizag Prajamukhi 
+                    </h1>
+                    <h1 className="text-xl font-bold tracking-wide leading-tight hd_ttl" >
+                      Urban Living Lab - VPULL
+                    </h1>
+                    <p className="text-xs tracking-wider font-bold mblN" style={{ color: '#078003 !important' }}>
+                      Transformative Climate Action Using Participatory<br></br>
+                      Data Driven Decision Making Platforms (T-CAP)
+                    </p>
+                  </div>
+                </Link>
+                </div>
+
+                {/* GVMC Logo (Right aligned) */}
+                <div className="flex items-center pr-30">
+                  <div className="flex items-center space-x-3">
+                  <img
+                    src="/assets/GVMC_logo.jpg.png"
+                    alt="GVMC Logo"
+                    className="object-contain home_gvm_logo"
+                    width={75}
+                    height={75}
+                  />
+                  </div> 
+                </div>
               </div>
-            </Link>
             </div>
+             
 
-            {/* GVMC Logo (Right aligned) */}
-            <div className="flex items-center pr-30">
-              <div className="flex items-center space-x-3">
-              <img
-                src="/assets/GVMC_logo.jpg.png"
-                alt="GVMC Logo"
-                className="object-contain home_gvm_logo"
-                width={75}
-                height={75}
-              />
-              </div> 
-            </div>
-          </div>
-
-          </div>
+          </div> }
 
           {/* Full-width line */}
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          {/* <div className="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div> */}
 
-          {/* Navigation Container - Step Up Effect */}
-          <div className={cn(
-            "backdrop-blur-md transition-all duration-200",
-            'relative z-20',
-            'mt-2',
-            'shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] bg-blue-100/80',
+          {/* Navigation Container */}
+          <div className="relative z-20 py-1 mt-2 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] bg-blue-100/80" style={{justifyContent: isMobileMenuOpen ? 'end' : 'center', display: 'grid'}}>
+            <div className="container mx-auto">
+              <div className="flex justify-between items-center muPdng">
+                {/* Desktop Navigation */}
+                <nav className="hidden md:flex space-x-1">
+                  {menuItems().map((item, index) => (
+                    <div key={index} className="relative group h-full flex items-center">
+                      {item.submenu ? (
+                        <div className="h-full flex items-center">
+                          <button
+                            className={cn(
+                              "px-3 py-2 text-sm font-medium h-full flex items-center relative transition-all duration-200",
+                              "before:absolute before:bottom-0 before:left-0 before:w-full before:h-0.5",
+                              "before:transition-all before:duration-200 before:transform before:scale-x-0",
+                              "hover:before:scale-x-100 before:bg-blue-600",
 
-          )}>
-            <div className="container mx-auto px-4">
-              {/* Desktop Navigation */}
-              <nav className="hidden lg:flex items-center h-12">
-                {menuItems.map((item, index) => (
-                  <div key={index} className="relative group h-full flex items-center">
-                    {item.submenu ? (
-                      <div className="h-full flex items-center">
-                        <button
-                          className={cn(
-                            "px-6 text-sm font-medium h-full flex items-center relative transition-all duration-200",
-                            "before:absolute before:bottom-0 before:left-0 before:w-full before:h-0.5",
-                            "before:transition-all before:duration-200 before:transform before:scale-x-0",
-                            "hover:before:scale-x-100 before:bg-blue-600",
+                              isSubmenuActive(item.submenu) && {
+                                'bg-amber-200/60 text-amber-900': theme === 'default',
+                                'bg-white text-blue-700 shadow-md': theme === 'lighter',
+                                'bg-emerald-100 text-emerald-600': theme === 'nature',
+                                'bg-blue-800 text-white': theme === 'ocean'
+                              }
+                            )}
+                          >
+                            {item.title}
+                          </button>
 
-                            isSubmenuActive(item.submenu) && {
-                              'bg-amber-200/60 text-amber-900': theme === 'default',
-                              'bg-white text-blue-700 shadow-md': theme === 'lighter',
-                              'bg-emerald-100 text-emerald-600': theme === 'nature',
-                              'bg-blue-100 text-blue-600': theme === 'ocean'
-                            }
+                          {/* Vertical Separator */}
+                          {index < menuItems().length - 1 && (
+                            <div className={cn(
+                              "h-5 w-px mx-1",
+                              {
+                                'bg-amber-200/40': theme === 'default',
+                                'bg-gray-300': theme === 'lighter',
+                                'bg-emerald-200': theme === 'nature',
+                                'bg-blue-200': theme === 'ocean'
+                              }
+                            )} />
                           )}
-                        >
-                          {item.title}
-                        </button>
 
-                        {/* Vertical Separator */}
-                        {index < menuItems.length - 1 && (
+                          {/* Dropdown Menu */}
                           <div className={cn(
-                            "h-5 w-px mx-1",
+                            "absolute left-0 mt-0 w-48 rounded-md shadow-lg py-1 z-50",
+                            "invisible group-hover:visible opacity-0 group-hover:opacity-100",
+                            "transition-all duration-200 ease-in-out top-full",
                             {
-                              'bg-amber-200/40': theme === 'default',
-                              'bg-gray-300': theme === 'lighter',
-                              'bg-emerald-200': theme === 'nature',
-                              'bg-blue-200': theme === 'ocean'
+                              'bg-white': theme === 'default',
+                              'bg-white border border-gray-300 shadow-lg': theme === 'lighter',
+                              'bg-emerald-50': theme === 'nature',
+                              'bg-blue-50': theme === 'ocean'
                             }
-                          )} />
-                        )}
-
-                        {/* Dropdown Menu */}
-                        <div className={cn(
-                          "absolute left-0 mt-0 w-48 rounded-md shadow-lg py-1 z-50",
-                          "invisible group-hover:visible opacity-0 group-hover:opacity-100",
-                          "transition-all duration-200 ease-in-out top-full",
-                          {
-                            'bg-white': theme === 'default',
-                            'bg-white border border-gray-300 shadow-lg': theme === 'lighter',
-                            'bg-emerald-50': theme === 'nature',
-                            'bg-blue-50': theme === 'ocean'
-                          }
-                        )}>
-                          {item.submenu.map((subItem, subIndex) => (
-                            <Link
-                              key={subIndex}
-                              href={subItem.href}
-                              className={cn(
-                                "block px-4 py-2 text-sm",
-                                {
-                                  'hover:bg-blue-50 hover:text-blue-600': theme === 'default',
-                                  'hover:bg-gray-50 hover:text-blue-600': theme === 'lighter',
-                                  'hover:bg-emerald-100': theme === 'nature',
-                                  'hover:bg-blue-100': theme === 'ocean'
-                                },
-                                isActive(subItem.href) && {
-                                  'bg-blue-50 text-blue-600': theme === 'default',
-                                  'bg-gray-50 text-blue-600': theme === 'lighter',
-                                  'bg-emerald-100 text-emerald-600': theme === 'nature',
-                                  'bg-blue-100 text-blue-600': theme === 'ocean'
-                                }
-                              )}
-                            >
-                              {subItem.title}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <>
-                        <Link
-                          href={item.href}
-                          className={cn(
-                            "px-6 text-sm font-medium h-full flex items-center relative transition-all duration-200",
-                            "before:absolute before:bottom-0 before:left-0 before:w-full before:h-0.5",
-                            "before:transition-all before:duration-200 before:transform before:scale-x-0",
-                            "hover:before:scale-x-100",
-                            {
-                              'hover:bg-amber-200/50': theme === 'default',
-                              'hover:bg-white hover:text-blue-700 hover:shadow-sm': theme === 'lighter',
-                              'hover:bg-emerald-100': theme === 'nature',
-                              'hover:bg-blue-100': theme === 'ocean',
-                              'before:bg-blue-600': theme === 'default',
-                              'before:bg-blue-700-lighter': theme === 'lighter',
-                              'before:bg-emerald-600-nature': theme === 'nature',
-                              'before:bg-blue-600-ocean': theme === 'ocean'
-                            },
-                            isActive(item.href) && {
-                              'bg-amber-200/60 text-amber-900': theme === 'default',
-                              'bg-white text-blue-700 shadow-md': theme === 'lighter',
-                              'bg-emerald-100 text-emerald-600': theme === 'nature',
-                              'bg-blue-100 text-blue-600': theme === 'ocean'
-                            }
-                          )}
-                        >
-                          {item.title}
-                        </Link>
-
-                        {/* Vertical Separator */}
-                        {index < menuItems.length - 1 && (
-                          <div className={cn(
-                            "h-5 w-px mx-1",
-                            {
-                              'bg-amber-200/40': theme === 'default',
-                              'bg-gray-300': theme === 'lighter',
-                              'bg-emerald-200': theme === 'nature',
-                              'bg-blue-200': theme === 'ocean'
-                            }
-                          )} />
-                        )}
-                      </>
-                    )}
-                  </div>
-                ))}
-              </nav>
-
-              {/* Mobile Navigation */}
-              <div className="relative">
-                {/* Overlay */}
-                {isMobileMenuOpen && (
-                  <div
-                    className="fixed inset-0 bg-black/50 z-[998] lg:hidden"
-                    onClick={() => onMobileMenuToggle(false)}
-                  />
-                )}
-
-                {/* Mobile Menu */}
-                <div
-                  className={cn(
-                    'lg:hidden',
-                    {
-                      'bg-white': theme === 'default',
-                      'bg-gray-50': theme === 'lighter',
-                      'bg-emerald-50': theme === 'nature',
-                      'bg-blue-50': theme === 'ocean'
-                    },
-                    isMobileMenuOpen ? 'block' : 'hidden'
-                  )}
-                >
-                  <div className="flex flex-col h-full">
-                    {/* Mobile Menu Header */}
-                    <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
-                      <div className="flex items-center justify-between">
-                        <div className="text-lg font-semibold text-gray-800">Menu</div>
-                        <button
-                          onClick={() => onMobileMenuToggle(false)}
-                          className="p-2 rounded-md text-gray-500 hover:text-gray-600 hover:bg-gray-100"
-                        >
-                          <X className="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Mobile Menu Items */}
-                    <div className="flex-1 overflow-y-auto">
-                      <nav className="py-2">
-                        {menuItems.map((item, index) => (
-                          <div key={index}>
-                            {item.submenu ? (
-                              <div>
-                                <button
-                                  onClick={() => {
-                                    if (item.title === 'About Us') setIsAboutOpen(!isAboutOpen);
-                                    if (item.title === 'Schemes') setIsSchemesOpen(!isSchemesOpen);
-                                    if (item.title === 'Initiatives') setIsInitiativesOpen(!isInitiativesOpen);
-                                    if (item.title === 'Resources') setIsResourcesOpen(!isResourcesOpen);
-                                    if (item.title === 'Media') setIsMediaOpen(!isMediaOpen);
-                                  }}
-                                  className="w-full flex items-center justify-between px-4 py-2 text-sm font-medium"
-                                >
-                                  <span>{item.title}</span>
-                                  <ChevronDown
-                                    className={cn(
-                                      "w-4 h-4 transition-transform duration-200",
-                                      (item.title === 'About Us' && isAboutOpen) ||
-                                        (item.title === 'Schemes' && isSchemesOpen) ||
-                                        (item.title === 'Initiatives' && isInitiativesOpen) ||
-                                        (item.title === 'Resources' && isResourcesOpen) ||
-                                        (item.title === 'Media' && isMediaOpen)
-                                        ? 'rotate-180'
-                                        : ''
-                                    )}
-                                  />
-                                </button>
-
-                                {/* Submenu */}
-                                <div
-                                  className={cn(
-                                    "space-y-1 px-2",
-                                    (item.title === 'About Us' && isAboutOpen) ||
-                                      (item.title === 'Schemes' && isSchemesOpen) ||
-                                      (item.title === 'Initiatives' && isInitiativesOpen) ||
-                                      (item.title === 'Resources' && isResourcesOpen) ||
-                                      (item.title === 'Media' && isMediaOpen)
-                                      ? 'block'
-                                      : 'hidden'
-                                  )}
-                                >
-                                  {item.submenu.map((subItem, subIndex) => (
-                                    <Link
-                                      key={subIndex}
-                                      href={subItem.href}
-                                      onClick={() => onMobileMenuToggle(false)}
-                                      className={cn(
-                                        "block px-4 py-2 text-sm rounded-md",
-                                        "hover:bg-gray-50 hover:text-blue-600",
-                                        "transition-all duration-200 ease-in-out",
-                                        isActive(subItem.href)
-                                          ? 'border border-solid border-[#eff6ff] h-[35px] rounded-[7px] bg-[#006bff] text-white flex items-center justify-center'
-                                          : 'text-gray-700 hover:bg-gray-50 hover:text-blue-600'
-                                      )}
-                                    >
-                                      {subItem.title}
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
-                            ) : (
+                          )}>
+                            {item.submenu.map((subItem, subIndex) => (
                               <Link
-                                href={item.href}
-                                onClick={() => onMobileMenuToggle(false)}
+                                key={subIndex}
+                                href={subItem.href}
                                 className={cn(
-                                  "block px-4 py-2 text-sm font-medium",
-                                  isActive(item.href)
-                                    ? 'border border-solid border-[#eff6ff] h-[35px] rounded-[7px] bg-[#006bff] text-white flex items-center justify-center'
-                                    : 'text-gray-600 hover:text-blue-600 hover:bg-gray-100 rounded-md'
+                                  "block px-4 py-2 text-sm",
+                                  {
+                                    'hover:bg-blue-50 hover:text-blue-600': theme === 'default',
+                                    'hover:bg-gray-50 hover:text-blue-600': theme === 'lighter',
+                                    'hover:bg-emerald-100': theme === 'nature',
+                                    'hover:bg-blue-500 hover:text-white': theme === 'ocean'
+                                  },
+                                  isActive(subItem.href) && {
+                                    'bg-blue-50 text-blue-600': theme === 'default',
+                                    'bg-gray-50 text-blue-600': theme === 'lighter',
+                                    'bg-emerald-100 text-emerald-600': theme === 'nature',
+                                    'bg-blue-800 text-white': theme === 'ocean'
+                                  }
                                 )}
                               >
-                                {item.title}
+                                {subItem.title}
                               </Link>
-                            )}
+                            ))}
                           </div>
-                        ))}
-                      </nav>
+                        </div>
+                      ) : (
+                        <>
+                          <Link
+                            href={item.href}
+                            className={cn(
+                              "px-3 py-2 text-sm font-medium h-full flex items-center relative transition-all duration-200",
+                              "before:absolute before:bottom-0 before:left-0 before:w-full before:h-0.5",
+                              "before:transition-all before:duration-200 before:transform before:scale-x-0",
+                              "hover:before:scale-x-100",
+                              {
+                                'hover:bg-amber-200/50': theme === 'default',
+                                'hover:bg-white hover:text-blue-700 hover:shadow-sm': theme === 'lighter',
+                                'hover:bg-emerald-100': theme === 'nature',
+                                'hover:bg-blue-500 hover:text-white': theme === 'ocean',
+                                'before:bg-blue-600': theme === 'default',
+                                'before:bg-blue-700-lighter': theme === 'lighter',
+                                'before:bg-emerald-600-nature': theme === 'nature',
+                                'before:bg-blue-600-ocean': theme === 'ocean'
+                              },
+                              isActive(item.href) && {
+                                'bg-amber-200/60 text-amber-900': theme === 'default',
+                                'bg-white text-blue-700 shadow-md': theme === 'lighter',
+                                'bg-emerald-100 text-emerald-600': theme === 'nature',
+                                'bg-blue-800 text-white': theme === 'ocean'
+                              }
+                            )}
+                          >
+                            {item.title}
+                          </Link>
+
+                          {/* Vertical Separator */}
+                          {index < menuItems().length - 1 && (
+                            <div className={cn(
+                              "h-5 w-px mx-1",
+                              {
+                                'bg-amber-200/40': theme === 'default',
+                                'bg-gray-300': theme === 'lighter',
+                                'bg-emerald-200': theme === 'nature',
+                                'bg-blue-200': theme === 'ocean'
+                              }
+                            )} />
+                          )}
+                        </>
+                      )}
                     </div>
+                  ))}
+
+
+                {userDetails && (
+                  <div className="flex items-center space-x-4">
+                     
+                    <Link href={userDetails.user_name ? "/auth/login" : "/partners/ideaspace"} className="text-sm usrNm">
+                      <p className="text-sm usrNm flex items-center gap-2 hover:text-blue-600">
+                        <User size={16} className="flex-shrink-0" />
+                        <span>{userDetails.user_name}</span>
+                      </p>
+                    </Link>
+                    {/* <p className="text-sm">{userDetails.email}</p> */}
                   </div>
-                </div>
+                )}
+
+                </nav>
+
+                {/* Mobile Menu Button - Make sure this is visible on mobile */}
+                <button 
+                  onClick={handleMobileMenuToggle}
+                  className="md:hidden block p-3 text-blue-900 focus:outline-none"
+                  aria-label="Toggle menu"
+                >
+                  {isMobileMenuOpen ? 
+                    <X className="w-6 h-6" /> : 
+                    <Menu className="w-6 h-6" />
+                  }
+                </button>
               </div>
             </div>
           </div>
@@ -592,7 +522,38 @@ export function Header({
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
         </div>
       </div> */}
-      <Sitemap isOpen={false} onClose={() => { }} menuItems={menuItems} />
+      <Sitemap isOpen={false} onClose={() => {}} menuItems={menuItems()} />
+
+      {/* Mobile Menu Panel */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="fixed inset-0 bg-black/50" onClick={() => onMobileMenuToggle(false)} />
+          <div className="fixed top-0 right-0 w-[75%] h-screen bg-white shadow-xl">
+            <div className="flex justify-between items-center p-4 border-b">
+              <h2 className="font-bold">Menu</h2>
+              <button 
+                onClick={() => onMobileMenuToggle(false)}
+                className="p-2"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <nav className="p-4">
+              {/* Mobile menu items */}
+              {menuItems().map((item) => (
+                <Link 
+                  key={item.href} 
+                  href={item.href}
+                  className="block py-2 px-4 hover:bg-blue-50 rounded"
+                  onClick={() => onMobileMenuToggle(false)}
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

@@ -133,7 +133,7 @@ export function HomeFace() {
 
       {/* Content */}
       <div className="container mx-auto px-4 relative z-10 transform-none">
-        <div className="max-w-4xl">
+        <div className="max-w-4xl  pt-10">
           <h1 className="text-3xl md:text-54xl lg:text-5xl font-bold text-white mb-6">
             Collaborative Urban Innovation in Visakhapatnam
           </h1>

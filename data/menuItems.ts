@@ -1,4 +1,17 @@
-export const menuItems = [
+import { useState } from "react"
+
+
+export function menuItems() {
+  // Check if we're running on the browser before accessing localStorage
+  const isBrowser = typeof window !== 'undefined';
+  
+  // Only try to access localStorage if we're in the browser
+  const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls')
+  const userDetails = usrDtls ? JSON.parse(atob(usrDtls)) : null;
+
+  console.log(userDetails);
+
+  return [
   { title: 'Home', href: '/' },
   {
     title: 'About VPULL',
@@ -43,19 +56,32 @@ export const menuItems = [
       { title: 'Existing Partners', href: '/get-involved/partners' },
     ],
   },
-  {
-    title: 'Contact Us',
-    submenu: [
-      { title: 'Contact Information', href: '/contact' },
-      { title: 'FAQ', href: '/contact/faq' },
-    ],
-  },
   { 
     title: 'Gallery',
     titleTel: 'గ్యాలరీ',
     href: '/gallery' 
   },
-];
+  {
+    title: 'Contact Us',
+    titleTel: 'సంప్రదించండి',
+    submenu: [
+      { title: 'Contact Information', href: '/contact' },
+      { title: 'FAQ', href: '/contact/faq' },
+    ],
+  },
+
+
+  { 
+    title: 'Engage with Vpull',
+    titleTel: 'వ్యాప్తి సహకారం',
+    href: userDetails.user_name ? "/partners/ideaspace" : "/auth/login"
+  },
+
+
+  
+  
+]
+}
 
 
 export const socialLinks = [

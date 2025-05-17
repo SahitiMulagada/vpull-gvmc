@@ -94,6 +94,7 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
   const [isMinimized, setIsMinimized] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const [isOpen, setIsOpen] = useState(true)
+  const [userDetails, setUserDetails] = useState(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -105,6 +106,20 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
     window.addEventListener('resize', checkMobile)
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
+
+  useEffect(() => {
+    console.log('Header: Component mounted');
+    // Only access localStorage after component mounts on client
+    try {
+      const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls');
+      console.log(usrDtls);
+      if (usrDtls) {
+        setUserDetails(JSON.parse(atob(usrDtls)));
+      }
+    } catch (error) {
+      console.error('Error parsing user details:', error);
+    }
+  }, []);
 
   const isActive = (item: NavItem) => {
     if (item.isDirectory) {
@@ -133,7 +148,7 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
   return (
     <div 
       className={cn(
-        "fixed left-0 top-0 h-full bg-white shadow-lg flex flex-col transition-all duration-300 pt-52",
+        "fixed left-0 top-0 h-full bg-white shadow-lg flex flex-col transition-all duration-300 pt-64",
         isMinimized ? "w-20" : "w-64",
         isMobile ? "z-50" : "z-30",
         className
@@ -224,13 +239,17 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
             >
                        <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
             <span className="text-sm font-medium text-white">
-              {userInfo.name?.[0] || 'P'}
+              {userDetails && userDetails.user_name?.[0] || 'P'}
             </span>
           </div>
               Profile
             </Link>
             <button
-              onClick={() => {/* Add logout handler */}}
+              onClick={() => {
+                localStorage.removeItem('gglUsrDtls');
+                localStorage.removeItem('UsrDtls');
+                window.location.href = '/auth/login';
+              }}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"
             >
               <LogOut className="h-5 w-5" />

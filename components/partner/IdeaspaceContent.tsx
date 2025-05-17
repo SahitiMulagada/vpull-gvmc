@@ -169,11 +169,12 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                       </label>
                       <input
                         type="text"
+                        name="title"
                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="Enter idea title"
-                        value={formData.title} onChange={handleChange} 
+                        value={formData.title}
+                        onChange={handleChange}
                       />
-
                     </div>
 
                     <div>
@@ -181,36 +182,16 @@ function NewIdeaPanel({ onClose }: { onClose: () => void }) {
                         Description
                       </label>
                       <textarea
+                        name="description"
                         rows={4}
                         className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         placeholder="Describe your idea in detail"
-                        value={formData.description} onChange={handleChange} 
+                        value={formData.description}
+                        onChange={handleChange}
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Expected Impact
-                      </label>
-                      <textarea
-                        rows={3}
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="What impact will this idea have?"
-                        value={formData.impact} onChange={handleChange} 
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Dependencies
-                      </label>
-                      <textarea
-                        rows={3}
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="List any dependencies or requirements"
-                        value={formData.dependencies} onChange={handleChange}  
-                      />
-                    </div>
+                   
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">

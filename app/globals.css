@@ -495,6 +495,30 @@ body {
   padding-right: 30px;
 }
 
+.mblB{
+  display: none;
+}
+
+.mblB_bg{
+  background-image: url('/assets/b.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 150px;
+  width: 100%;
+}
+
+
+.usrNm{
+  font-weight: 600;
+    color: #121928;
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-left: 10px;
+}
+
 @media (max-width: 768px) {
   .home_logo{
     height: 55px;
@@ -508,16 +532,23 @@ body {
     display: none;
   }
   .hd_ttl{
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
    color: #052b78;
    text-align: center;
   }
   .pl-30{
-    padding-left: 15px;
+    padding-left: 5px;
   }
   .pr-30{
-    padding-right: 15px;
+    padding-right: 5px;
+  }
+  .mblB{
+    display: block;
+  }
+  .mblB_bg{
+    height: auto;
+    background-image: none;
   }
 }
 
@@ -534,15 +565,22 @@ body {
     display: none;
   }
   .hd_ttl{
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
    color: #052b78;
    text-align: center;
   }
   .pl-30{
-    padding-left: 15px;
+    padding-left: 5px;
   }
   .pr-30{
-    padding-right: 15px;
+    padding-right: 5px;
+  }
+  .mblB{
+    display: block;
+  }
+  .mblB_bg{
+    height: auto;
+    background-image: none;
   }
 }

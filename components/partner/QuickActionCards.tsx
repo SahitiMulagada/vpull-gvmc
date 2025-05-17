@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { usePartner } from '../../contexts/PartnerContext'
 import { cn } from '@/lib/utils'
 import { 
@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import type { PartnerSection } from '@/contexts/PartnerContext'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { DirectoryContent } from './DirectoryContent'
 
 interface DirectoryState {
@@ -24,12 +24,16 @@ interface DirectoryState {
 }
 
 export function QuickActionCards() {
+  const pathname = usePathname();
   const [activeDirectories, setActiveDirectories] = useState<DirectoryState>({
     volunteer: false,
     partner: false,
     data: false
   });
   const [selectedDirectory, setSelectedDirectory] = useState<keyof DirectoryState | null>(null);
+
+  // Determine active card based on current path
+  const isActive = (path: string) => pathname.includes(path);
 
   const toggleDirectory = (key: keyof DirectoryState) => {
     // If clicking the same directory, toggle it off
@@ -57,46 +61,106 @@ export function QuickActionCards() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href="/partners/contributions"
-          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700"
+          className={cn(
+            "group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1",
+            isActive('contributions') 
+              ? "bg-white border-2 border-blue-500 shadow-blue-100"
+              : "bg-gradient-to-br from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700"
+          )}
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-white">My Contributions</h3>
-            <Award className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+            <h3 className={cn(
+              "text-lg font-semibold",
+              isActive('contributions') ? "text-blue-500" : "text-white"
+            )}>
+              My Contributions
+            </h3>
+            <Award className={cn(
+              "h-6 w-6 transform group-hover:scale-110 transition-transform",
+              isActive('contributions') ? "text-blue-500" : "text-white"
+            )} />
           </div>
-          <p className="text-blue-100">Track and manage your contributions to the community</p>
+          <p className={isActive('contributions') ? "text-blue-600/70" : "text-blue-100"}>
+            Track and manage your contributions to the community
+          </p>
         </Link>
 
         <Link
           href="/partners/ideaspace"
-          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600"
+          className={cn(
+            "group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1",
+            isActive('ideaspace') 
+              ? "bg-white border-2 border-yellow-500 shadow-yellow-100"
+              : "bg-gradient-to-br from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600"
+          )}
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-white">Ideaspace</h3>
-            <Lightbulb className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+            <h3 className={cn(
+              "text-lg font-semibold",
+              isActive('ideaspace') ? "text-yellow-500" : "text-white"
+            )}>
+              Ideaspace
+            </h3>
+            <Lightbulb className={cn(
+              "h-6 w-6 transform group-hover:scale-110 transition-transform",
+              isActive('ideaspace') ? "text-yellow-500" : "text-white"
+            )} />
           </div>
-          <p className="text-yellow-100">Share and explore innovative ideas for urban development</p>
+          <p className={isActive('ideaspace') ? "text-yellow-600/70" : "text-yellow-100"}>
+            Share and explore innovative ideas for urban development
+          </p>
         </Link>
 
         <Link
           href="/partners/campaigns"
-          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-purple-400 to-pink-500 hover:from-purple-500 hover:to-pink-600"
+          className={cn(
+            "group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1",
+            isActive('campaigns') 
+              ? "bg-white border-2 border-purple-500 shadow-purple-100"
+              : "bg-gradient-to-br from-purple-400 to-pink-500 hover:from-purple-500 hover:to-pink-600"
+          )}
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-white">Campaigns</h3>
-            <Megaphone className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+            <h3 className={cn(
+              "text-lg font-semibold",
+              isActive('campaigns') ? "text-purple-500" : "text-white"
+            )}>
+              Campaigns
+            </h3>
+            <Megaphone className={cn(
+              "h-6 w-6 transform group-hover:scale-110 transition-transform",
+              isActive('campaigns') ? "text-purple-500" : "text-white"
+            )} />
           </div>
-          <p className="text-purple-100">View and participate in ongoing community campaigns</p>
+          <p className={isActive('campaigns') ? "text-purple-600/70" : "text-purple-100"}>
+            View and participate in ongoing community campaigns
+          </p>
         </Link>
 
         <Link
           href="/partners/volunteer-options"
-          className="group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-gradient-to-br from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600"
+          className={cn(
+            "group block p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1",
+            isActive('volunteer-options') 
+              ? "bg-white border-2 border-green-500 shadow-green-100"
+              : "bg-gradient-to-br from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600"
+          )}
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-white">Volunteer Options</h3>
-            <Users className="h-6 w-6 text-white transform group-hover:scale-110 transition-transform" />
+            <h3 className={cn(
+              "text-lg font-semibold",
+              isActive('volunteer-options') ? "text-green-500" : "text-white"
+            )}>
+              Volunteer Options
+            </h3>
+            <Users className={cn(
+              "h-6 w-6 transform group-hover:scale-110 transition-transform",
+              isActive('volunteer-options') ? "text-green-500" : "text-white"
+            )} />
           </div>
-          <p className="text-green-100">Find opportunities to volunteer and make a difference</p>
+          <p className={isActive('volunteer-options') ? "text-green-600/70" : "text-green-100"}>
+            Find opportunities to volunteer and make a difference
+          </p>
         </Link>
       </div>
 

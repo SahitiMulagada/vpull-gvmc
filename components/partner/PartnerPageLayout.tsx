@@ -31,7 +31,7 @@ export function PartnerPageLayout({
         <header className="fixed top-0 left-0 right-0 bg-white border-b z-40">
           <div className="px-6">
             <div className="mb-8 py-4">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text">
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text">
                 Partner Dashboard
               </h1>
             </div>
@@ -47,7 +47,7 @@ export function PartnerPageLayout({
 
         {/* Main Content - cream background */}
         <main className={cn(
-          'pt-10 min-h-screen bg-[#fdf6e7]',
+          'pt-20 min-h-screen bg-[#fdf6e7]',
           isMobile ? 'pl-0' : (
             isSidebarMinimized
               ? 'pl-20'
