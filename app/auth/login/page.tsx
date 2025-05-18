@@ -14,7 +14,7 @@ import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
 import service from '@/app/store/baseapiservice';
 
-import '../../app/globals.css';
+// import '../../app/globals.css';
 
 const categories = [
   {
