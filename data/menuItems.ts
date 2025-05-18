@@ -91,7 +91,7 @@ export function menuItems() {
 
 
   { 
-    title: 'Engage with Vpull',
+    title: 'Engage with V-PULL',
     titleTel: 'వ్యాప్తి సహకారం',
     href: userDetails && userDetails.user_name ? "/partners/ideaspace" : "/auth/login"
   },
