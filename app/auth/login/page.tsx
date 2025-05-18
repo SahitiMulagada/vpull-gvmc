@@ -132,6 +132,17 @@ export default function LoginPage() {
     }
   }, [searchParams])
 
+  useEffect(() => {
+    // Check if user is already logged in
+    const userData = localStorage.getItem('userData');
+    const gglUsrDtls = localStorage.getItem('gglUsrDtls');
+    
+    if (userData || gglUsrDtls) {
+      // User is already logged in, redirect to ideaspace or dashboard
+      router.push('/partners/ideaspace');
+    }
+  }, [router]); // Only run on component mount and when router changes
+
   const handleInputChange = (fieldId: string, value: string) => {
     setFormData(prev => ({
       ...prev,
@@ -171,12 +182,10 @@ export default function LoginPage() {
       const userData = {
         user_name: decoded.name,
         email: decoded.email,
-        gender: decoded.gender || 'Not Available',
         picture: decoded.picture,
         ggl_usr_id: decoded.sub,
-        isLoggedIn: true,
-        loginMethod: 'google',
-        ggl_res: decoded
+        // ggl_res: decoded,
+        app: 'web'
       }
 
       localStorage.setItem('gglUsrDtls', btoa(JSON.stringify(userData)));
@@ -361,9 +370,9 @@ export default function LoginPage() {
                     </div> */}
 
 
-<div className="flex h-[400px]">
+<div className="flex h-[400px] mbl_lgn">
       {/* Left Section - Illustration */}
-      <div className="w-1/2 bg-gray-100 flex items-center justify-center p-10 mblN">
+      <div className="w-1/2 bg-gray-100 flex items-center justify-center p-10 mbl_mb_10 mbl_lgn_wdt mbl_ht_180">
         <img
           src="/assets/login.svg" // replace with your actual image path
           alt="Login Illustration"
@@ -372,9 +381,9 @@ export default function LoginPage() {
       </div>
 
       {/* Right Section - Sign In */}
-      <div className="w-1/2 flex items-center justify-center bg-white">
+      <div className="w-1/2 flex items-center justify-center bg-white mbl_lgn_wdt">
         <div className="text-center space-y-6">
-          <h2 className="text-3xl font-bold">Welcome Back</h2>
+          <h2 className="text-3xl font-bold mbl_tl">Welcome, Login to V-PULL</h2>
           <p className="text-gray-600">Sign in using your Google account</p>
           <GoogleOAuthProvider clientId="1090149182451-8lbiqfad26oes5nekcde1n3kukghj2ug.apps.googleusercontent.com">
 

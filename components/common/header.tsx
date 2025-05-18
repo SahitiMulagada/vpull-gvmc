@@ -162,6 +162,8 @@ export function Header({
   // const { theme: currentTheme, setTheme } = useTheme();
   const isBrowser = typeof window !== 'undefined';
   const [userDetails, setUserDetails] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expandedMobileMenus, setExpandedMobileMenus] = useState({});
 
   useEffect(() => {
     const handleScroll = () => {
@@ -241,9 +243,19 @@ export function Header({
     color: 'transparent'
   }
 
-  const handleMobileMenuToggle = () => {
-    onMobileMenuToggle(!isMobileMenuOpen);
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(prevState => !prevState);
+    console.log("Mobile menu toggled:", !mobileMenuOpen);
   };
+
+  const safeMenuItems = menuItems().map(item => ({
+    ...item,
+    href: item.href || '#',
+    submenu: item.submenu ? item.submenu.map(subItem => ({
+      ...subItem,
+      href: subItem.href || '#'
+    })) : undefined
+  }));
 
   return (
     <header
@@ -360,12 +372,12 @@ export function Header({
           {/* <div className="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div> */}
 
           {/* Navigation Container */}
-          <div className="relative z-20 py-1 mt-2 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] bg-blue-100/80" style={{justifyContent: isMobileMenuOpen ? 'end' : 'center', display: 'grid'}}>
+          <div className="relative z-20 py-1 mt-2 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] bg-blue-100/80  mnu_icn_pstn">
             <div className="container mx-auto">
               <div className="flex justify-between items-center muPdng">
                 {/* Desktop Navigation */}
                 <nav className="hidden md:flex space-x-1">
-                  {menuItems().map((item, index) => (
+                  {safeMenuItems.map((item, index) => (
                     <div key={index} className="relative group h-full flex items-center">
                       {item.submenu ? (
                         <div className="h-full flex items-center">
@@ -384,11 +396,15 @@ export function Header({
                               }
                             )}
                           >
-                            {item.title}
+                            <span>{item.title}</span>
+                            <ChevronDown 
+                              className="ml-1 h-4 w-4 transition-transform group-hover:rotate-180" 
+                              aria-hidden="true" 
+                            />
                           </button>
 
                           {/* Vertical Separator */}
-                          {index < menuItems().length - 1 && (
+                          {index < safeMenuItems.length - 1 && (
                             <div className={cn(
                               "h-5 w-px mx-1",
                               {
@@ -468,7 +484,7 @@ export function Header({
                           </Link>
 
                           {/* Vertical Separator */}
-                          {index < menuItems().length - 1 && (
+                          {index < safeMenuItems.length - 1 && (
                             <div className={cn(
                               "h-5 w-px mx-1",
                               {
@@ -502,14 +518,11 @@ export function Header({
 
                 {/* Mobile Menu Button - Make sure this is visible on mobile */}
                 <button 
-                  onClick={handleMobileMenuToggle}
-                  className="md:hidden block p-3 text-blue-900 focus:outline-none"
+                  onClick={toggleMobileMenu}
+                  className="block md:hidden p-2"
                   aria-label="Toggle menu"
                 >
-                  {isMobileMenuOpen ? 
-                    <X className="w-6 h-6" /> : 
-                    <Menu className="w-6 h-6" />
-                  }
+                  {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
               </div>
             </div>
@@ -522,38 +535,94 @@ export function Header({
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
         </div>
       </div> */}
-      <Sitemap isOpen={false} onClose={() => {}} menuItems={menuItems()} />
+      <Sitemap isOpen={false} onClose={() => {}} menuItems={safeMenuItems} />
 
       {/* Mobile Menu Panel */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
-          <div className="fixed inset-0 bg-black/50" onClick={() => onMobileMenuToggle(false)} />
-          <div className="fixed top-0 right-0 w-[75%] h-screen bg-white shadow-xl">
-            <div className="flex justify-between items-center p-4 border-b">
-              <h2 className="font-bold">Menu</h2>
-              <button 
-                onClick={() => onMobileMenuToggle(false)}
-                className="p-2"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <nav className="p-4">
-              {/* Mobile menu items */}
-              {menuItems().map((item) => (
-                <Link 
-                  key={item.href} 
+      <div 
+        className={`
+          fixed inset-0 z-50 bg-white flex flex-col
+          transform transition-transform duration-300 ease-in-out
+          ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}
+          md:hidden
+        `}
+      >
+        {/* Mobile menu header */}
+        <div className="flex items-center justify-between p-4 border-b">
+          <div className="flex items-center space-x-2">
+            <img src="/assets/logos/vpull_logo.png" alt="VPULL Logo" className="h-8 w-8 rounded-full" />
+            <span className="font-semibold text-blue-800">VPULL</span>
+          </div>
+          <button onClick={toggleMobileMenu} className="p-2 text-gray-500 hover:text-gray-700">
+            <X size={24} />
+          </button>
+        </div>
+        
+        {/* Mobile menu content */}
+        <nav className="flex-1 overflow-y-auto p-4">
+          {safeMenuItems.map((item, index) => (
+            <div key={index} className="mb-2">
+              {item.submenu ? (
+                <div className="mb-3">
+                  {/* Parent menu item as a button that can expand/collapse */}
+                  <button 
+                    onClick={() => {
+                      const newExpandedMenus = { ...expandedMobileMenus };
+                      newExpandedMenus[index] = !expandedMobileMenus[index];
+                      setExpandedMobileMenus(newExpandedMenus);
+                    }}
+                    className="flex justify-between items-center w-full py-3 px-4 bg-blue-50 hover:bg-blue-100 rounded-md font-medium text-blue-800"
+                  >
+                    <span>{item.title}</span>
+                    <ChevronDown 
+                      className={`transition-transform duration-200 ${expandedMobileMenus[index] ? 'transform rotate-180' : ''}`}
+                      size={18} 
+                    />
+                  </button>
+                  
+                  {/* Submenu items */}
+                  {expandedMobileMenus[index] && (
+                    <div className="mt-1 ml-4 pl-2 border-l-2 border-blue-200 space-y-1">
+                      {item.submenu.map((subItem, subIndex) => (
+                        <Link
+                          key={subIndex}
+                          href={subItem.href}
+                          className="block py-2 px-4 hover:bg-blue-50 rounded-md text-gray-700 hover:text-blue-700"
+                          onClick={() => toggleMobileMenu()}
+                        >
+                          {subItem.title}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
                   href={item.href}
-                  className="block py-2 px-4 hover:bg-blue-50 rounded"
-                  onClick={() => onMobileMenuToggle(false)}
+                  className="block py-3 px-4 hover:bg-blue-50 rounded-md text-gray-700 hover:text-blue-700 font-medium"
+                  onClick={() => toggleMobileMenu()}
                 >
                   {item.title}
                 </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-      )}
+              )}
+            </div>
+          ))}
+
+          {/* User profile section if logged in */}
+          {userDetails && (
+            <div className="mt-6 pt-6 border-t border-gray-200">
+              <div className="flex items-center gap-3 px-4 py-3 bg-blue-50 rounded-md">
+                <div className="w-10 h-10 rounded-full bg-blue-200 flex items-center justify-center">
+                  <User size={20} className="text-blue-700" />
+                </div>
+                <div>
+                  <p className="font-medium text-blue-800">{userDetails.user_name}</p>
+                  <p className="text-sm text-gray-600">{userDetails.email}</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </nav>
+      </div>
     </header>
   )
 }

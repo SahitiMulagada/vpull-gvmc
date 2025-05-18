@@ -519,6 +519,11 @@ body {
     margin-left: 10px;
 }
 
+.mnu_icn_pstn{
+  justify-content: center;
+  display: grid;
+}
+
 @media (max-width: 768px) {
   .home_logo{
     height: 55px;
@@ -527,6 +532,7 @@ body {
   .home_gvm_logo{
     height: 70px;
     width: 85px;
+    padding: 6px;
   }
   .mblN{
     display: none;
@@ -549,6 +555,33 @@ body {
   .mblB_bg{
     height: auto;
     background-image: none;
+  }
+  .mnu_icn_pstn{
+    justify-content: end;
+    display: grid;
+  }
+  .mbl_lgn{
+    display: block;
+  }
+  .mbl_lgn_wdt{
+    width: 100%;
+  }
+  .mbl_mb_10{
+    margin-bottom: 10px;
+  }
+  .mbl_ht_180{
+    height: 180px;
+  }
+ 
+   .mbl_tl{
+    font-size: 22px;
+    margin-top: 30px;
+    margin-bottom: 0px;
+  }
+  .mbl_sbtl{
+    font-size: 18px;
+    margin-top: 10px;
+    margin-bottom: 0px;
   }
 }
 
@@ -560,6 +593,7 @@ body {
   .home_gvm_logo{
     height: 70px;
     width: 85px;
+    padding: 6px;
   }
   .mblN{
     display: none;
@@ -582,5 +616,32 @@ body {
   .mblB_bg{
     height: auto;
     background-image: none;
+  }
+  .mnu_icn_pstn{
+    justify-content: end;
+    display: grid;
+  }
+  .mbl_lgn{
+    display: block;
+  }
+  .mbl_lgn_wdt{
+    width: 100%;
+  }
+  .mbl_mb_10{
+    margin-bottom: 10px;
+  }
+  .mbl_ht_180{
+    height: 180px;
+  }
+ 
+   .mbl_tl{
+    font-size: 22px;
+    margin-top: 30px;
+    margin-bottom: 0px;
+  }
+  .mbl_sbtl{
+    font-size: 18px;
+    margin-top: 10px;
+    margin-bottom: 0px;
   }
 }

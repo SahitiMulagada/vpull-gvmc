@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import confetti from 'canvas-confetti'
 
 interface LaunchScreenProps {
   onComplete: () => void
@@ -20,8 +21,59 @@ export default function LaunchScreen({ onComplete }: LaunchScreenProps) {
     return () => clearTimeout(timer)
   }, [])
   
+  // Function to trigger confetti and balloons
+  const handleLaunchClick = () => {
+    // Create confetti burst
+    const duration = 3000;
+    const end = Date.now() + duration;
+    
+    // Blast confetti from the middle
+    confetti({
+      particleCount: 100,
+      spread: 160,
+      origin: { y: 0.6 }
+    });
+    
+    // Create balloon effect from bottom of screen
+    const balloonColors = ['#ff0000', '#0099ff', '#00ff00', '#ffff00', '#ff00ff'];
+    
+    // Launch balloons from different positions
+    const interval = setInterval(() => {
+      if (Date.now() > end) {
+        clearInterval(interval);
+        onComplete(); // Proceed to main app after animation
+        return;
+      }
+      
+      // Launch from random horizontal positions
+      const x = Math.random();
+      
+      // Create balloon-like confetti (large, slow-moving particles)
+      confetti({
+        particleCount: 2,
+        angle: 270,
+        spread: 10,
+        origin: { x, y: 1 },
+        colors: [balloonColors[Math.floor(Math.random() * balloonColors.length)]],
+        gravity: 0.2,
+        scalar: 2, // Larger particles
+        drift: Math.random() - 0.5, // Slight horizontal drift
+        ticks: 300
+      });
+    }, 150);
+    
+    // Add finale blast after 2 seconds
+    setTimeout(() => {
+      confetti({
+        particleCount: 200,
+        spread: 180,
+        origin: { y: 0.5, x: 0.5 }
+      });
+    }, 2000);
+  };
+  
   return (
-    <div className="fixed inset-0 bg-gradient-to-b from-blue-600 to-blue-900 flex flex-col items-center justify-center z-50">
+    <div className="fixed inset-0 bg-gradient-to-b from-blue-600 to-blue-900 flex flex-col items-center justify-center z-50" style={{zIndex: 70}}>
       <div className="max-w-md text-center">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -83,7 +135,7 @@ export default function LaunchScreen({ onComplete }: LaunchScreenProps) {
         {/* Launch Button - appears after animations complete */}
         {animationComplete && (
           <motion.button
-            onClick={onComplete}
+            onClick={handleLaunchClick}
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             whileHover={{ scale: 1.05 }}
