@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { DashboardLayout } from '../../../components/partner/DashboardLayout'
-import { MyContributionsContent } from '../../../components/partner/MyContributionsContent'
+import MyContributionsContent from '../../../components/partner/MyContributionsContent'
 import { usePartner } from '../../../contexts/PartnerContext'
 
 export default function ContributionsPage() {
