@@ -71,15 +71,7 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
     <div className="p-6 bg-white rounded-lg shadow-sm" style={{ background: '#fffde9', border: 'solid 1px grey' }}>
       {/* Author Header */}
       <div className="flex items-center gap-3 mb-4">
-        {idea.author.avatar ? (
-          <Image
-            src={idea.author.avatar}
-            alt={idea.author.name}
-            width={40}
-            height={40}
-            className="rounded-full"
-          />
-        ) : (
+        { (
           <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
             <span className="text-blue-600 font-medium">
               {idea.author.name.charAt(0)}
@@ -178,10 +170,10 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
             <MessageCircle size={20} />
             <span>{idea.comments}</span>
           </button>
-          <button className="flex items-center gap-2 text-gray-600 hover:text-blue-600 ml-auto">
+          {/* <button className="flex items-center gap-2 text-gray-600 hover:text-blue-600 ml-auto">
             <Share2 size={20} />
             <span>Share</span>
-          </button>
+          </button> */}
         </div>
 
         {/* Comments Section */}

@@ -1,13 +1,11 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { Image as ImageIcon, MapPin, Paperclip, X } from 'lucide-react'
+import { Image as ImageIcon, MapPin, Paperclip, Lightbulb } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { sectionConfigs } from '@/lib/partner-sections'
 import { toast } from 'react-toastify'
 import service from '@/app/store/baseapiservice'
-import Image from 'next/image'
 import { IdeaPost } from './IdeaPost'
 
 interface Idea {
@@ -259,18 +257,12 @@ const NewIdeaInput = () => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export const IdeaspaceContent = () => {
+const IdeaspaceContent = () => {
   const router = useRouter()
-  const [showMyIdeas, setShowMyIdeas] = useState(false)
-  const config = sectionConfigs.ideaspace
-  const Icon = config.icon
-
-  const filteredIdeas = showMyIdeas
-    ? mockIdeas.filter(idea => idea.isMyIdea && ['under_review', 'published'].includes(idea.status))
-    : mockIdeas.filter(idea => idea.status === 'published')
+  const [filter, setFilter] = useState<'all' | 'my'>('all')
 
   const handleIdeaClick = (id: string) => {
     router.push(`/partners/ideaspace/${id}`)
@@ -278,65 +270,57 @@ export const IdeaspaceContent = () => {
 
   return (
     <div>
-      {/* Header */}
-      <div className="flex items-center space-x-4 mb-6">
-        <div className={cn(
-          'p-3 rounded-lg',
-          config.colors.bg,
-          config.colors.border,
-          'border-2'
-        )}>
-          <Icon className={cn('w-6 h-6', config.colors.icon)} />
-        </div>
-        <div>
-          <h2 className={cn(
-            'text-2xl font-bold',
-            { 'text-blue-700': config.colors.bg.includes('blue'),
-              'text-green-700': config.colors.bg.includes('green'),
-              'text-yellow-700': config.colors.bg.includes('yellow'),
-              'text-purple-700': config.colors.bg.includes('purple') }
-          )}>
-            {config.title}
-          </h2>
-          <p className="text-gray-600">
-            {config.description}
-          </p>
+      <div className="w-full bg-white border-b mb-8">
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-blue-50 border-2 border-blue-100 rounded-lg">
+                <Lightbulb className="w-6 h-6 text-blue-600" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-blue-700">Idea Space</h2>
+                <p className="text-gray-600">Share and explore innovative ideas for our city</p>
+              </div>
+            </div>
+            <div className="inline-flex rounded-lg border border-blue-600 p-1">
+              <button
+                onClick={() => setFilter('all')}
+                className={cn(
+                  'px-4 py-2 text-sm font-medium rounded-md transition-colors',
+                  filter === 'all'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-blue-600 hover:bg-blue-50'
+                )}
+              >
+                All Ideas
+              </button>
+              <button
+                onClick={() => setFilter('my')}
+                className={cn(
+                  'px-4 py-2 text-sm font-medium rounded-md transition-colors',
+                  filter === 'my'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-blue-600 hover:bg-blue-50'
+                )}
+              >
+                My Ideas
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* Content */}
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex justify-end">
-          <button
-            onClick={() => setShowMyIdeas(!showMyIdeas)}
-            className={cn(
-              "px-4 py-2 text-sm font-medium rounded-md",
-              showMyIdeas
-                ? "bg-blue-50 text-blue-600"
-                : "text-gray-600 hover:bg-gray-50"
-            )}
-          >
-            {showMyIdeas ? 'Show All Ideas' : 'My Ideas'}
-          </button>
-        </div>
-
-        {/* New Idea Input */}
+      <div className="max-w-4xl mx-auto px-4">
         <NewIdeaInput />
-
-        {/* Ideas Feed */}
         <div className="space-y-6">
-          {filteredIdeas.map((idea) => (
-            <IdeaPost
-              key={idea.id}
-              idea={idea}
-              onIdeaClick={handleIdeaClick}
-            />
-          ))}
+          {mockIdeas
+            .filter((idea) => (filter === 'all' ? true : idea.isMyIdea))
+            .map((idea) => (
+              <IdeaPost key={idea.id} idea={idea} onIdeaClick={handleIdeaClick} />
+            ))}
         </div>
-
-
       </div>
     </div>
   )
 }
+
+export default IdeaspaceContent

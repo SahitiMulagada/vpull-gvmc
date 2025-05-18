@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { DashboardLayout } from '../../../components/partner/DashboardLayout'
-import { IdeaspaceContent } from '../../../components/partner/IdeaspaceContent'
+import IdeaspaceContent from '../../../components/partner/IdeaspaceContent'
 import { usePartner } from '../../../contexts/PartnerContext'
 
 export default function IdeaspacePage() {

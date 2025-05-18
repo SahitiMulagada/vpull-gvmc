@@ -1,172 +1,32 @@
 'use client'
 
-import { useState } from 'react'
-import { Users, Calendar, MapPin } from 'lucide-react'
-import { sectionConfigs } from '@/lib/partner-sections'
-import { cn } from '@/lib/utils'
+import { Megaphone } from 'lucide-react'
 
-interface Campaign {
-  id: string
-  title: string
-  description: string
-  location: string
-  date: string
-  participants: number
-  status: 'active' | 'upcoming'
-}
-
-const mockCampaigns: Campaign[] = [
-  {
-    id: '1',
-    title: 'Beach Cleanup Drive',
-    description: 'Join us in cleaning up RK Beach and promoting environmental awareness.',
-    location: 'RK Beach',
-    date: 'Feb 15, 2025',
-    participants: 45,
-    status: 'active'
-  },
-  {
-    id: '2',
-    title: 'Tree Plantation Initiative',
-    description: 'Help us make Vizag greener by planting trees in urban areas.',
-    location: 'GVMC Park',
-    date: 'Feb 20, 2025',
-    participants: 30,
-    status: 'upcoming'
-  },
-  {
-    id: '3',
-    title: 'Smart City Awareness Program',
-    description: 'Educate citizens about smart city initiatives and digital services.',
-    location: 'Various Locations',
-    date: 'Feb 25, 2025',
-    participants: 25,
-    status: 'upcoming'
-  }
-]
-
-export function CampaignsContent() {
-  const config = sectionConfigs.campaigns
-  const Icon = config.icon
-  const [selectedStatus, setSelectedStatus] = useState<'all' | 'active' | 'upcoming'>('all')
-
-  const filteredCampaigns = selectedStatus === 'all' 
-    ? mockCampaigns 
-    : mockCampaigns.filter(campaign => campaign.status === selectedStatus)
-
+export const CampaignsContent = () => {
   return (
-    <div>
-      {/* Header */}
-      <div className="flex items-center space-x-4 mb-6">
-        <div className={cn(
-          'p-3 rounded-lg',
-          config.colors.bg,
-          config.colors.border,
-          'border-2'
-        )}>
-          <Icon className={cn('w-6 h-6', config.colors.icon)} />
-        </div>
-        <div>
-          <h2 className={cn(
-            'text-2xl font-bold',
-            { 'text-blue-700': config.colors.bg.includes('blue'),
-              'text-green-700': config.colors.bg.includes('green'),
-              'text-purple-700': config.colors.bg.includes('purple') }
-          )}>
-            {config.title}
-          </h2>
-          <p className="text-gray-600">
-            {config.description}
-          </p>
+    <div className="max-w-4xl mx-auto py-8 px-4">
+      <div className="flex justify-between items-center mb-6">
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-blue-50 border-2 border-blue-100 rounded-lg">
+            <Megaphone className="w-6 h-6 text-blue-600" />
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-blue-700">Campaigns</h2>
+            <p className="text-gray-600">Join and support our community campaigns</p>
+          </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <div className="flex gap-2">
-            <button
-              onClick={() => setSelectedStatus('all')}
-              className={`px-4 py-2 text-sm font-medium rounded-md ${
-                selectedStatus === 'all'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              All
-            </button>
-            <button
-              onClick={() => setSelectedStatus('active')}
-              className={`px-4 py-2 text-sm font-medium rounded-md ${
-                selectedStatus === 'active'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              Active
-            </button>
-            <button
-              onClick={() => setSelectedStatus('upcoming')}
-              className={`px-4 py-2 text-sm font-medium rounded-md ${
-                selectedStatus === 'upcoming'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              Upcoming
-            </button>
-          </div>
+      <div className="mt-12 flex flex-col items-center justify-center text-center p-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+        <div className="w-16 h-16 mb-4">
+          <svg className="w-full h-full text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+          </svg>
         </div>
-
-        <div className="space-y-4">
-          {filteredCampaigns.map((campaign) => (
-            <div
-              key={campaign.id}
-              className="p-6 bg-white border border-gray-200 rounded-lg hover:shadow-md transition-shadow"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                    {campaign.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4">{campaign.description}</p>
-                </div>
-                <span
-                  className={`px-3 py-1 text-sm font-medium rounded-full ${
-                    campaign.status === 'active'
-                      ? 'bg-green-100 text-green-800'
-                      : 'bg-yellow-100 text-yellow-800'
-                  }`}
-                >
-                  {campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-6 text-sm text-gray-600">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
-                  {campaign.location}
-                </div>
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4" />
-                  {campaign.date}
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4" />
-                  {campaign.participants} participants
-                </div>
-              </div>
-
-              <div className="mt-4 flex justify-end">
-                <button
-                  className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700"
-                >
-                  Join Campaign
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+        <h3 className="text-xl font-semibold text-gray-700 mb-2">No Active Campaigns</h3>
+        <p className="text-gray-500 max-w-sm">
+          There are currently no active campaigns. Check back later for opportunities to participate in community initiatives.
+        </p>
       </div>
     </div>
   )
