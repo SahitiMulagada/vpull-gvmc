@@ -41,7 +41,7 @@ export function menuItems() {
       { title: 'Success Stories', href: '/projects/success-stories' },
       { title: 'Reports & Publications', href: '/resources/reports' },
       // { title: 'Data & Tools', href: '/resources/data-tools' },
-      { title: 'Events', href: '/resources/events' },
+      // { title: 'Events', href: '/resources/events' },
     ],
   },
   {
