@@ -10,7 +10,7 @@ export function menuItems() {
   // Only try to access localStorage if we're in the browser
   if (isBrowser) {
     try {
-      const usrDtls = localStorage.getItem('userData');
+      const usrDtls = localStorage.getItem('gglUsrDtls');
       if (usrDtls) {
         try {
           // First try to decode as base64
@@ -18,7 +18,7 @@ export function menuItems() {
         } catch (decodeError) {
           // If that fails, try parsing it directly
           try {
-            userDetails = JSON.parse(usrDtls);
+            userDetails = JSON.parse(atob(usrDtls));
           } catch (parseError) {
             console.error('Error parsing user details:', parseError);
           }
@@ -50,7 +50,7 @@ export function menuItems() {
       { title: 'Success Stories', href: '/projects/success-stories' },
       { title: 'Reports & Publications', href: '/resources/reports' },
       // { title: 'Data & Tools', href: '/resources/data-tools' },
-      { title: 'Events', href: '/resources/events' },
+      // { title: 'Events', href: '/resources/events' },
     ],
   },
   {

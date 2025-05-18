@@ -56,20 +56,76 @@ const DEFAULT_IMAGE = '/images/placeholder.jpg'; // Create this placeholder imag
 const events = [
   {
     id: 1,
-    title: "T-CAP Orientation Workshop",
-    date: "2025-04-18",
+    title: "V-PULL Empowers Community-Led Climate Resilience in Visakhapatnam through JanMela and Social Cartography",
+    date: "14 Feb, 2025",
     time: "10:00 AM",
-    location: "Commissionerate, Vijayawada",
-    description: "Introductory workshop to orient ULB officials about T-CAP objectives and implementation.",
-    fullDescription: `This orientation workshop is designed for Municipal Commissioners and ULB staff involved in T-CAP.
-    The session will introduce the T-CAP framework, its goals, performance indicators, and expected outcomes.
+    location: "Gnanapuram, ward 41, zone 5",
+    description: `"V-PULL Empowers Community-Led Climate Resilience in Visakhapatnam through JanMela and Social Cartography.`,
+    fullDescription: `Initiative:
 
-    Topics Covered:
-    - What is T-CAP and why it matters
-    - Institutional performance indicators
-    - Tools for digital monitoring
-    - Best practices from top-performing ULBs
-    - Q&A with the state-level monitoring team`,
+Vizag-Prajamukhi Urban Living Lab (V-PULL) is working to advance climate resilience in Visakhapatnam.
+
+Leadership & Coordination:
+
+Led by Greater Visakhapatnam Municipal Corporation (GVMC) through its SRU Cell.
+
+Events organized by The Energy and Resources Institute (TERI) and the T-CAP consortium.
+
+Stakeholder Collaboration:
+
+Includes institutions like GITAM University, Andhra University, Resident Welfare Associations (RWAs), NGOs, community representatives, and businesses.
+
+Aims to collaboratively address urban climate challenges.
+
+Community Engagement:
+
+Conducted a social cartography exercise in Gnanapuram Gedda Veedhi.
+
+Residents identified frequent flooding hotspots and water inundation challenges.
+
+JanMela Event (February 14):
+
+Featured Infographic Wall Arts to raise awareness about flood risks and preparedness.
+
+Promoted practical, community-driven solutions:
+
+Plantation drives to mitigate waterlogging
+
+Cleanliness campaigns to prevent drain blockages
+
+Avoiding littering in open drains to reduce flooding
+
+Rainwater harvesting for water conservation
+
+Knowledge Sharing:
+
+RWAs and NGOs shared best practices from other areas.
+
+Encouraged peer learning on climate adaptation strategies.
+
+Youth Involvement:
+
+Digital participation activity with students.
+
+Focused on climate hazard vulnerability analysis, in collaboration with tech company RAI.
+
+Participants:
+
+Active participation from Self-Help Groups (SHGs), community members, RWAs, NGOs, and Andhra University representatives.
+
+Address by GVMC Official:
+
+Sri R. Somanarayana, Additional Commissioner of Public Health and Revenue, GVMC:
+
+Highlighted the critical role of SHGs in waste management and flood mitigation.
+
+Emphasized their grassroots influence as vital to making Vizag climate-resilient.
+
+Ongoing Efforts:
+
+With GVMC, TERI, and the T-CAP consortium driving efforts,
+
+V-PULL continues to support collaborative, community-led solutions for sustainable urban resilience in Visakhapatnam.`,
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRrBjExePecQMdQjHcQS1PqGtpMiT5usgtNL9aECGBfrpaPhVOOXkbAkNzYn-WmHIcLds&usqp=CAU",
     fallbackImage: "https://via.placeholder.com/400x250?text=Image+Unavailable",
     category: "Workshop",

@@ -28,7 +28,7 @@ export function PartnerPageLayout({
     <PartnerProvider>
       <div className="min-h-screen">
         {/* Header - white background */}
-        <header className="fixed top-0 left-0 right-0 bg-white border-b z-40">
+        {/* <header className="fixed top-0 left-0 right-0 bg-white border-b z-40">
           <div className="px-6">
             <div className="mb-8 py-4">
               <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-transparent bg-clip-text">
@@ -36,7 +36,7 @@ export function PartnerPageLayout({
               </h1>
             </div>
           </div>
-        </header>
+        </header> */}
 
         {/* Sidebar - white background */}
         <PartnerSidebar 

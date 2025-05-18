@@ -11,11 +11,11 @@ export default function Page() {
   const events = [
     {
       id: 1,
-      title: "T-CAP Community Engagement Drive",
-      date: "2024-03-25",
+      title: "V-PULL Empowers Community-Led Climate Resilience in Visakhapatnam through JanMela and Social Cartography",
+      date: "14 Feb, 2025",
       time: "10:00 AM",
-      location: "T-CAP HQ, Hyderabad",
-      description: "Interactive session with local citizens to gather feedback on urban services and digital initiatives under T-CAP.",
+      location: "Gnanapuram, ward 41, zone 5",
+      description: `"V-PULL Empowers Community-Led Climate Resilience in Visakhapatnam through JanMela and Social Cartography.`,
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRrBjExePecQMdQjHcQS1PqGtpMiT5usgtNL9aECGBfrpaPhVOOXkbAkNzYn-WmHIcLds&usqp=CAU",
       fallbackImage: "https://via.placeholder.com/400x250?text=Image+Unavailable",
       category: "Engagement",
