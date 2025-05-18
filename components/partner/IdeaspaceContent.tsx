@@ -1,12 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plus, X, Upload, FileText } from 'lucide-react'
+import { Image as ImageIcon, MapPin, Paperclip, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { sectionConfigs } from '@/lib/partner-sections'
 import { toast } from 'react-toastify'
-import service from '@/app/store/baseapiservice';
+import service from '@/app/store/baseapiservice'
+import Image from 'next/image'
+import { IdeaPost } from './IdeaPost'
 
 interface Idea {
   id: string
@@ -19,8 +21,18 @@ interface Idea {
   author: {
     name: string
     role: string
+    avatar?: string
   }
   isMyIdea?: boolean
+  likes: number
+  comments: number
+  hasLiked?: boolean
+  location?: string
+  attachments?: Array<{
+    name: string
+    url: string
+    type: 'image' | 'document'
+  }>
 }
 
 const mockIdeas: Idea[] = [
@@ -34,8 +46,25 @@ const mockIdeas: Idea[] = [
     submittedDate: '2024-01-15',
     author: {
       name: 'Priya Sharma',
-      role: 'Urban Planning Expert'
-    }
+      role: 'Urban Planning Expert',
+      avatar: '/assets/avatars/avatar1.jpg'
+    },
+    likes: 24,
+    comments: 5,
+    hasLiked: false,
+    location: 'Visakhapatnam, Zone 1',
+    attachments: [
+      {
+        name: 'Project Diagram',
+        url: '/assets/ideas/smart-lighting-diagram.jpg',
+        type: 'image'
+      },
+      {
+        name: 'Proposal Document',
+        url: '/assets/ideas/smart-lighting-proposal.pdf',
+        type: 'document'
+      }
+    ]
   },
   {
     id: '2',
@@ -80,173 +109,161 @@ const mockIdeas: Idea[] = [
   },
 ]
 
+const NewIdeaInput = () => {
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [newIdeaDescription, setNewIdeaDescription] = useState('')
+  const [newIdeaTitle, setNewIdeaTitle] = useState('')
+  const [isInputFocused, setIsInputFocused] = useState(false)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [selectedLocation, setSelectedLocation] = useState('')
+  const [errors, setErrors] = useState<{title?: string; description?: string}>({})
 
+  const validateForm = () => {
+    const newErrors: {title?: string; description?: string} = {}
 
-
-function NewIdeaPanel({ onClose }: { onClose: () => void }) {
-
-
-
-
-  const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    impact: '',
-    dependencies: '',
-  })
-  const [fileBase64, setFileBase64] = useState<string | null>(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }))
-  }
-  
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (file) {
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setFileBase64(reader.result as string)
-      }
-      reader.readAsDataURL(file)
+    if (!newIdeaTitle.trim()) {
+      newErrors.title = 'Title is required'
     }
+
+    if (newIdeaDescription.trim().length < 20) {
+      newErrors.description = 'Description must be at least 20 characters long'
+    }
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
   }
-  
-  const handleSubmit = async () => {
-    setIsSubmitting(true)
+
+  const handleSubmitIdea = async () => {
+    if (!validateForm()) return
+
     try {
       const userData = JSON.parse(localStorage.getItem('userData') || '{}');
       const payload = {
-        ...formData,
+        title: newIdeaTitle,
+        description: newIdeaDescription,
         pst_ctgy: 1,
-        file: fileBase64,
+        file: selectedFile,
+        location: selectedLocation,
         user_id: userData.user_id ? userData.user_id : userData.insertId
       }
       console.log(payload, "payload")
       const res = await service.post('/public/web/vpull/idea/submit', payload)
       if (res.status === 200) {
         toast.success('Idea submitted successfully!')
-        onClose()
+        setNewIdeaTitle('')
+        setNewIdeaDescription('')
+        setSelectedFile(null)
+        setSelectedLocation('')
+        setIsInputFocused(false)
+        setErrors({})
       } else {
         toast.error(res.data?.message || 'Submission failed.')
       }
-    } catch (err: any) {
-      console.error(err)
-      toast.error(err.message || 'Something went wrong.')
-    } finally {
-      setIsSubmitting(false)
+    } catch (error) {
+      toast.error('Failed to submit idea')
     }
   }
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setSelectedFile(file)
+    }
+  }
 
   return (
-    <div className="fixed inset-0 bg-gray-500 bg-opacity-75 z-50">
-      <div className="fixed inset-0 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="fixed inset-y-0 right-0 flex max-w-full">
-            <div className="w-screen">
-              <div className="flex h-full flex-col bg-white shadow-xl">
-                {/* Panel Header */}
-                <div className="flex items-center justify-between p-6 border-b">
-                  <h3 className="text-xl font-semibold text-gray-900">Submit New Idea</h3>
-                  <button
-                    onClick={onClose}
-                    className="p-2 rounded-lg hover:bg-gray-100"
-                  >
-                    <X className="w-5 h-5 text-gray-500" />
-                  </button>
-                </div>
-
-                {/* Panel Content */}
-                <div className="flex-1 overflow-y-auto p-6">
-                  <form className="max-w-3xl mx-auto space-y-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Title
-                      </label>
-                      <input
-                        type="text"
-                        name="title"
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Enter idea title"
-                        value={formData.title}
-                        onChange={handleChange}
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Description
-                      </label>
-                      <textarea
-                        name="description"
-                        rows={4}
-                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Describe your idea in detail"
-                        value={formData.description}
-                        onChange={handleChange}
-                      />
-                    </div>
-
-                   
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Supporting Documents
-                      </label>
-                      <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg">
-                        <div className="space-y-1 text-center">
-                          <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                          <div className="flex text-sm text-gray-600">
-                            <label
-                              htmlFor="file-upload"
-                              className="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500"
-                            >
-                              <span>Upload a file</span>
-                              <input id="file-upload" name="file-upload" type="file" className="sr-only" accept=".pdf,.doc,.docx" onChange={handleFileChange} />
-                            </label>
-                            <p className="pl-1">or drag and drop</p>
-                          </div>
-                          <p className="text-xs text-gray-500">
-                            PDF, DOC up to 10MB
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </form>
-                </div>
-
-                {/* Panel Footer */}
-                <div className="border-t p-6">
-                  <div className="flex gap-4 justify-end max-w-3xl mx-auto">
-                    <button
-                      onClick={onClose}
-                      className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
-                    >
-                      Cancel
-                    </button>
-                    <button onClick={handleSubmit} disabled={isSubmitting}
-                      className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700"
-                    >
-                    {isSubmitting ? 'Submitting...' : 'Submit Idea'}
-                    </button>
-                  </div>
-                </div>
-              </div>
+    <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
+      <div 
+        className={cn(
+          "border rounded-lg transition-all duration-200",
+          isInputFocused ? "border-blue-500" : "border-gray-200 hover:border-gray-300"
+        )}
+      >
+        <textarea
+          placeholder="Share your idea with the community... (minimum 20 characters)"
+          className={cn(
+            "w-full p-4 resize-none border-none focus:ring-0 focus:outline-none",
+            errors.description && "border-red-500"
+          )}
+          rows={isInputFocused ? 4 : 2}
+          value={newIdeaDescription}
+          onChange={(e) => {
+            setNewIdeaDescription(e.target.value)
+            setErrors(prev => ({ ...prev, description: undefined }))
+          }}
+          onFocus={() => setIsInputFocused(true)}
+        />
+        {errors.description && (
+          <p className="text-red-500 text-sm px-4">{errors.description}</p>
+        )}
+        {isInputFocused && (
+          <div>
+            <div className="px-4 pt-2">
+              <input
+                type="text"
+                value={newIdeaTitle}
+                onChange={(e) => {
+                  setNewIdeaTitle(e.target.value)
+                  setErrors(prev => ({ ...prev, title: undefined }))
+                }}
+                placeholder="Give your idea a title"
+                className={cn(
+                  "w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500",
+                  errors.title && "border-red-500"
+                )}
+              />
+              {errors.title && (
+                <p className="text-red-500 text-sm mt-1">{errors.title}</p>
+              )}
             </div>
+            <div className="flex items-center justify-between p-4 border-t mt-2">
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600"
+                >
+                  <ImageIcon size={20} />
+                  <span>Photo</span>
+                </button>
+                <button
+                  type="button"
+                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600"
+                >
+                  <Paperclip size={20} />
+                  <span>Attachment</span>
+                </button>
+                <button
+                  type="button"
+                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600"
+                >
+                  <MapPin size={20} />
+                  <span>Location</span>
+                </button>
+              </div>
+              <button
+                onClick={handleSubmitIdea}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              >
+                Submit
+              </button>
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              className="hidden"
+            />
           </div>
-        </div>
+        )}
       </div>
     </div>
   )
 }
 
-export function IdeaspaceContent() {
+export const IdeaspaceContent = () => {
   const router = useRouter()
-  const [showNewIdeaPanel, setShowNewIdeaPanel] = useState(false)
   const [showMyIdeas, setShowMyIdeas] = useState(false)
   const config = sectionConfigs.ideaspace
   const Icon = config.icon
@@ -290,64 +307,35 @@ export function IdeaspaceContent() {
       {/* Content */}
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex justify-between items-center">
-          <div className="flex gap-4">
-            <button
-              onClick={() => setShowMyIdeas(!showMyIdeas)}
-              className={cn(
-                "px-4 py-2 text-sm font-medium rounded-md",
-                showMyIdeas
-                  ? "bg-blue-50 text-blue-600"
-                  : "text-gray-600 hover:bg-gray-50"
-              )}
-            >
-              My Ideas
-            </button>
-            <button
-              onClick={() => setShowNewIdeaPanel(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-            >
-              <Plus className="w-4 h-4" />
-              Submit New Idea
-            </button>
-          </div>
+        <div className="flex justify-end">
+          <button
+            onClick={() => setShowMyIdeas(!showMyIdeas)}
+            className={cn(
+              "px-4 py-2 text-sm font-medium rounded-md",
+              showMyIdeas
+                ? "bg-blue-50 text-blue-600"
+                : "text-gray-600 hover:bg-gray-50"
+            )}
+          >
+            {showMyIdeas ? 'Show All Ideas' : 'My Ideas'}
+          </button>
         </div>
 
-        {/* Ideas Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* New Idea Input */}
+        <NewIdeaInput />
+
+        {/* Ideas Feed */}
+        <div className="space-y-6">
           {filteredIdeas.map((idea) => (
-            <div
+            <IdeaPost
               key={idea.id}
-              onClick={() => handleIdeaClick(idea.id)}
-              className="p-6 bg-white rounded-lg border border-gray-200 hover:border-blue-200 transition-colors cursor-pointer"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="text-lg font-medium text-gray-900">{idea.title}</h3>
-                <span className={cn(
-                  "px-2 py-1 text-xs font-medium rounded-full",
-                  idea.status === 'published' ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800"
-                )}>
-                  {idea.status.replace('_', ' ')}
-                </span>
-              </div>
-              <p className="text-gray-600 mb-4">{idea.description}</p>
-              <div className="flex justify-between items-end">
-                <div className="space-y-1 text-sm text-gray-500">
-                  <p><strong>By:</strong> {idea.author.name}</p>
-                  <p><strong>Submitted:</strong> {idea.submittedDate}</p>
-                </div>
-                {idea.isMyIdea && (
-                  <span className="text-sm text-blue-600">Your idea</span>
-                )}
-              </div>
-            </div>
+              idea={idea}
+              onIdeaClick={handleIdeaClick}
+            />
           ))}
         </div>
 
-        {/* Render panel only when showNewIdeaPanel is true */}
-        {showNewIdeaPanel && (
-          <NewIdeaPanel onClose={() => setShowNewIdeaPanel(false)} />
-        )}
+
       </div>
     </div>
   )
