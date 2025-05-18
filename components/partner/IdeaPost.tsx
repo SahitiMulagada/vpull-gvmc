@@ -4,6 +4,7 @@ import { MessageCircle, Share2, ThumbsUp, MapPin, FileText, Send } from 'lucide-
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 
 interface Comment {
   id: string
@@ -68,7 +69,7 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
     }
   }
   return (
-    <div className="p-6 bg-white rounded-lg shadow-sm" style={{ background: '#fffde9', border: 'solid 1px grey' }}>
+    <div className="p-6 bg-white rounded-lg shadow-sm" style={{ background: '#fffde9', border: '1px solid #e9e29d' }}>
       {/* Author Header */}
       <div className="flex items-center gap-3 mb-4">
         { (
@@ -119,7 +120,7 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
                   <div key={index} className="relative aspect-video">
                     <Image
                       src={attachment.url}
-                      alt={attachment.name}
+                      alt= {attachment.type}
                       fill
                       className="rounded-lg object-cover"
                     />
@@ -146,7 +147,7 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
       </div>
 
       {/* Actions */}
-      <div className="space-y-4">
+      {/* <div className="space-y-4">
         <div className="flex items-center gap-6 pt-4 border-t">
           <button
             className={cn(
@@ -170,16 +171,11 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
             <MessageCircle size={20} />
             <span>{idea.comments}</span>
           </button>
-          {/* <button className="flex items-center gap-2 text-gray-600 hover:text-blue-600 ml-auto">
-            <Share2 size={20} />
-            <span>Share</span>
-          </button> */}
+        
         </div>
 
-        {/* Comments Section */}
         {showComments && (
           <div className="pt-4 border-t space-y-4" onClick={(e) => e.stopPropagation()}>
-            {/* Existing Comments */}
             <div className="space-y-4">
               {idea.commentsList?.map((comment) => (
                 <div key={comment.id} className="flex gap-3">
@@ -209,7 +205,6 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
               ))}
             </div>
 
-            {/* New Comment Input */}
             <div className="flex gap-3 items-center">
               <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
                 <span className="text-blue-600 font-medium text-sm">U</span>
@@ -233,7 +228,7 @@ export const IdeaPost = ({ idea, onIdeaClick }: IdeaPostProps) => {
             </div>
           </div>
         )}
-      </div>
+      </div> */}
     </div>
   )
 }

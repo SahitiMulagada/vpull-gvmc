@@ -1,13 +1,14 @@
 'use client'
 
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Image as ImageIcon, MapPin, Paperclip, Lightbulb } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { toast } from 'react-toastify'
 import service from '@/app/store/baseapiservice'
 import { IdeaPost } from './IdeaPost'
-
+import Picker from '@emoji-mart/react';
+import data from '@emoji-mart/data';
 interface Idea {
   id: string
   title: string
@@ -113,7 +114,7 @@ const mockIdeas: Idea[] = [
   },
 ]
 
-const NewIdeaInput = () => {
+const NewIdeaInput = ({ fetchPosts }) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [newIdeaDescription, setNewIdeaDescription] = useState('')
   const [newIdeaTitle, setNewIdeaTitle] = useState('')
@@ -121,6 +122,16 @@ const NewIdeaInput = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [selectedLocation, setSelectedLocation] = useState('')
   const [errors, setErrors] = useState<{title?: string; description?: string}>({})
+  const [attachments, setAttachments] = useState([]);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+  const [fileBase64, setFileBase64] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [userDetails, setUserDetails] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [posts, setPosts] = useState([]);
+
 
   const validateForm = () => {
     const newErrors: {title?: string; description?: string} = {}
@@ -168,21 +179,174 @@ const NewIdeaInput = () => {
     }
   }
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (file) {
-      setSelectedFile(file)
+  // const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   const file = e.target.files?.[0]
+  //   if (file) {
+  //     setSelectedFile(file)
+  //   }
+  // }
+
+  const handleFileChange = (e) => {
+    setAttachments([...attachments, ...Array.from(e.target.files)]);
+  };
+
+  const handleEmojiSelect = (emoji) => {
+    setContent(content + emoji.native);
+    setShowEmojiPicker(false);
+  };
+
+  useEffect(() => {
+    try {
+      const usrDtls = localStorage.getItem('userData');
+      console.log('Raw userData from localStorage:', usrDtls);
+      if (usrDtls) {
+        setUserDetails(JSON.parse(usrDtls));
+      }
+    } catch (error) {
+      console.error('Error parsing user details:', error);
     }
-  }
+  }, []);
+
+
+
+  useEffect(() => {
+    
+    
+    const fetchPosts = async () => {
+      if (!userDetails) {
+        console.log('Skipping fetchPosts: No userData available');
+        return;
+      }
+      
+      const userId = userDetails.usr_id;
+      if (!userId) {
+        console.log('Skipping fetchPosts: No user ID found in userData', userDetails);
+        return;
+      }
+      
+      try {
+        console.log(`Fetching posts for user ID: ${userId}`);
+        setIsLoading(true);
+        const response = await service.get(`public/web/vpull/get/posts/${userId}`);
+        console.log('API response:', response);
+        
+        if (response && response.data) {
+          setPosts(response.data);
+          console.log('Posts updated with:', response.data);
+        } else {
+          console.log('No data in response');
+        }
+      } catch (err) {
+        console.error('Error fetching posts:', err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPosts();
+  }, []);
+
+
+
+  const handlePublish = async () => {
+    if (!content) return;
+    
+    setIsSubmitting(true);
+    
+    try {
+      // Get user data from localStorage with error handling
+      let userData = null;
+      const userDataStr = localStorage.getItem('userData');
+
+      if (userDataStr) {
+        try {
+          // First try to decode as base64
+          userData = JSON.parse(atob(userDataStr));
+        } catch (decodeError) {
+          // If that fails, try parsing it directly
+          try {
+            userData = JSON.parse(userDataStr);
+          } catch (parseError) {
+            console.error('Error parsing user details:', parseError);
+            toast.error('Failed to retrieve user data');
+            setIsSubmitting(false);
+            return;
+          }
+        }
+      }
+
+      if (!userData) {
+        toast.error('User authentication required.');
+        setIsSubmitting(false);
+        return;
+      }
+      
+      // Convert attachments to base64 if needed
+      const filePromises = attachments.map(file => {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve({
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            data: reader.result
+          });
+          reader.readAsDataURL(file);
+        });
+      });
+      
+      const processedAttachments = await Promise.all(filePromises);
+      
+      // Prepare payload
+
+        // gifs: selectedGifs.map(gif => ({
+        //   id: gif.id,
+        //   url: gif.images.original.url,
+        //   title: gif.title
+        // })),
+      const payload = {
+        title: title || 'Untitled Post',
+        content: content,
+        attachments: processedAttachments,
+        timestamp: new Date().toISOString(),
+        post_type: 'idea',
+        pst_ctgry_id: 1,
+        pst_usr_id: userData.usr_id
+      };
+      
+      console.log('Submitting post:', payload);
+      
+      // Send to API
+      const response = await service.post('/public/web/vpull/post/submit', payload);
+      
+      if (response.status === 200) {
+        toast.success('Post published successfully!');
+        setIsInputFocused(false);
+        fetchPosts();
+        setTitle('')
+        setContent('')
+        setAttachments([])  
+      } else {
+        toast.error(response.data?.message || 'Failed to publish post');
+      }
+    } catch (error) {
+      console.error('Error publishing post:', error);
+      toast.error(error.message || 'Something went wrong');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
+    <div className="bg-white rounded-lg shadow-sm  mb-6">
       <div 
         className={cn(
           "border rounded-lg transition-all duration-200",
           isInputFocused ? "border-blue-500" : "border-gray-200 hover:border-gray-300"
         )}
       >
+        {!isInputFocused && (
         <textarea
           placeholder="Share your idea with the community... (minimum 20 characters)"
           className={cn(
@@ -197,68 +361,71 @@ const NewIdeaInput = () => {
           }}
           onFocus={() => setIsInputFocused(true)}
         />
-        {errors.description && (
-          <p className="text-red-500 text-sm px-4">{errors.description}</p>
         )}
         {isInputFocused && (
-          <div>
-            <div className="px-4 pt-2">
-              <input
-                type="text"
-                value={newIdeaTitle}
-                onChange={(e) => {
-                  setNewIdeaTitle(e.target.value)
-                  setErrors(prev => ({ ...prev, title: undefined }))
-                }}
-                placeholder="Give your idea a title"
-                className={cn(
-                  "w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500",
-                  errors.title && "border-red-500"
-                )}
-              />
-              {errors.title && (
-                <p className="text-red-500 text-sm mt-1">{errors.title}</p>
-              )}
-            </div>
-            <div className="flex items-center justify-between p-4 border-t mt-2">
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600"
-                >
-                  <ImageIcon size={20} />
-                  <span>Photo</span>
-                </button>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600"
-                >
-                  <Paperclip size={20} />
-                  <span>Attachment</span>
-                </button>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600"
-                >
-                  <MapPin size={20} />
-                  <span>Location</span>
-                </button>
-              </div>
-              <button
-                onClick={handleSubmitIdea}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-              >
-                Submit
+          <div className="bg-white rounded-xl w-full p-6 shadow-sm">
+            <input
+              type="text"
+              placeholder="Title (optional)"
+              className="w-full p-2 border border-gray-300 rounded mb-3"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+    
+            <textarea
+              rows={5}
+              placeholder="What's on your mind?"
+              className="w-full p-2 border border-gray-300 rounded mb-3"
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+            />
+    
+            <div className="flex gap-4 items-center mb-3">
+              <label className="cursor-pointer">
+                📎
+                <input type="file" hidden onChange={handleFileChange} multiple />
+              </label>
+              <label className="cursor-pointer">
+                🖼️
+                <input type="file" accept="image/*" hidden onChange={handleFileChange} multiple />
+              </label>
+              <label className="cursor-pointer">
+                🎥
+                <input type="file" accept="video/*" hidden onChange={handleFileChange} multiple />
+              </label>
+            
+              <button onClick={() => setShowEmojiPicker(!showEmojiPicker)}>
+                😊
               </button>
             </div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-            />
+    
+            {showEmojiPicker && (
+              <div className="mb-3">
+                <Picker data={data} onEmojiSelect={handleEmojiSelect} />
+              </div>
+            )}
+    
+    
+            {attachments.length > 0 && (
+              <div className="mb-3">
+                <h4 className="font-medium">Attachments:</h4>
+                <ul className="list-disc list-inside text-sm">
+                  {attachments.map((file, i) => (
+                    <li key={i}>{file.name}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+    
+            <div className="flex justify-end mt-4">
+              <button
+                className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+                disabled={!content || isSubmitting}
+                onClick={handlePublish}
+              >
+                {isSubmitting ? 'Publishing...' : 'Publish'}
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -269,10 +436,124 @@ const NewIdeaInput = () => {
 const IdeaspaceContent = () => {
   const router = useRouter()
   const [filter, setFilter] = useState<'all' | 'my'>('all')
-
-  const handleIdeaClick = (id: string) => {
-    router.push(`/partners/ideaspace/${id}`)
+  const [userData, setUserData] = useState(null)
+  const [posts, setPosts] = useState([])
+  const [showMyIdeas, setShowMyIdeas] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  
+  useEffect(() => {
+    // Get user data from localStorage
+    try {
+      const userDataStr = localStorage.getItem('userData')
+      if (userDataStr) {
+        try {
+          const parsedUserData = JSON.parse(userDataStr)
+          setUserData(parsedUserData)
+          
+          // Fetch posts with the user ID
+          fetchPosts(parsedUserData.usr_id)
+        } catch (err) {
+          console.error('Error parsing userData:', err)
+        }
+      }
+    } catch (err) {
+      console.error('Error accessing localStorage:', err)
+    }
+  }, [])
+  
+  // Function to fetch posts
+  const fetchPosts = async (providedUserId) => {
+    const userId = providedUserId || (userData && userData.usr_id)
+    if (!userId) {
+      console.error('No user ID available')
+      return
+    }
+    
+    try {
+      setIsLoading(true)
+      console.log(`Fetching posts for user ID: ${userId}`)
+      const response = await service.get(`public/web/vpull/get/posts/${userId}`)
+      
+      if (response && response.data) {
+        console.log('Posts data:', response.data)
+        setPosts(response.data)
+      }
+    } catch (err) {
+      console.error('Error fetching posts:', err)
+      setError('Failed to load posts')
+    } finally {
+      setIsLoading(false)
+    }
   }
+  
+  useEffect(() => {
+    setShowMyIdeas(filter === 'my')
+  }, [filter])
+  
+  // First, update your posts mapping to include all required Idea properties
+  const postsAsIdeas = posts.map((post, index) => ({
+    id: `real-${post.id || post.pst_id || `post-${index}`}`,
+    originalId: post.id || post.pst_id,
+    title: post.pstNm || 'Untitled Post',
+    description: post.pstCnt || '',
+    status: 'published' as const,
+    impact: 'Community engagement and development',
+    dependencies: 'Local community participation',
+    submittedDate: post.pstDttm || new Date().toISOString(),
+    attachments: post.attachments || [],
+    author: {
+      name: post.pstUsrNm || 'Anonymous',
+      role: 'Community Member', // Add required role field
+    },
+    isMyIdea: true,
+    likes: 0,
+    comments: 0,
+    isRealPost: true
+  }));
+
+  // Then use the combined data in your render
+  const combinedIdeas = [...postsAsIdeas, ...mockIdeas];
+  const filteredIdeas = filter === 'my' 
+    ? combinedIdeas.filter(idea => idea.isMyIdea)
+    : combinedIdeas;
+
+  const handleIdeaClick = (idea) => {
+    // Strip the prefix for the URL but keep it for the ideaData
+    const urlId = idea.originalId || idea.id.replace(/^(real-|mock-)/, '');
+    
+    try {
+      const ideaData = idea.isRealPost ? {
+        id: idea.id,
+        originalId: idea.originalId,
+        title: idea.title || '',
+        description: idea.description || '',
+        status: idea.status || 'published',
+        submittedDate: idea.submittedDate || '',
+        author: {
+          name: idea.author?.name || '',
+          role: idea.author?.email || ''
+        },
+        isMyIdea: !!idea.isMyIdea,
+        pstNm: idea.title || '',
+        pstCnt: idea.description || '',
+        pstDttm: idea.submittedDate || '',
+        pstUsrNm: idea.author?.name || '',
+        pstUsrEml: idea.author?.email || '',
+        attachments: idea.attachments || [],
+        coverImage: idea.coverImage || ''
+      } : idea;
+
+      
+      // Use encodeURIComponent to safely encode the JSON string
+      router.push(`/partners/ideaspace/${urlId}?ideaData=${encodeURIComponent(JSON.stringify(ideaData))}`);
+    } catch (err) {
+      console.error('Error navigating to idea details:', err);
+      // Fallback navigation without data
+      router.push(`/partners/ideaspace/${urlId}`);
+    }
+  }
+
 
   return (
     <div>
@@ -316,13 +597,13 @@ const IdeaspaceContent = () => {
         </div>
       </div>
       <div className="max-w-4xl mx-auto px-4">
-        <NewIdeaInput />
+        <NewIdeaInput fetchPosts={fetchPosts} />
         <div className="space-y-6">
-          {mockIdeas
-            .filter((idea) => (filter === 'all' ? true : idea.isMyIdea))
-            .map((idea) => (
-              <IdeaPost key={idea.id} idea={idea} onIdeaClick={handleIdeaClick} />
-            ))}
+        {filteredIdeas
+    .filter((idea) => (filter === 'all' ? true : idea.isMyIdea))
+    .map((idea) => (
+      <IdeaPost key={idea.id} idea={idea} onIdeaClick={handleIdeaClick} />
+    ))}
         </div>
       </div>
     </div>
