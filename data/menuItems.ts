@@ -10,16 +10,25 @@ export function menuItems() {
   // Only try to access localStorage if we're in the browser
   if (isBrowser) {
     try {
-      const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls');
+      const usrDtls = localStorage.getItem('userData');
       if (usrDtls) {
-        userDetails = JSON.parse(atob(usrDtls));
+        try {
+          // First try to decode as base64
+          userDetails = JSON.parse(atob(usrDtls));
+        } catch (decodeError) {
+          // If that fails, try parsing it directly
+          try {
+            userDetails = JSON.parse(usrDtls);
+          } catch (parseError) {
+            console.error('Error parsing user details:', parseError);
+          }
+        }
       }
     } catch (error) {
-      console.error('Error accessing or parsing user details:', error);
+      console.error('Error accessing user details:', error);
     }
   }
 
-  console.log(userDetails);
 
   return [
   { title: 'Home', href: '/' },

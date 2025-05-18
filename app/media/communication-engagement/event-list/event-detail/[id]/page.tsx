@@ -663,12 +663,11 @@ export default function EventDetailsPage() {
                 </div>
 
                 {/* Discussion Section */}
-                <div className="bg-white rounded-lg shadow-md p-6 mt-8">
+                {/* <div className="bg-white rounded-lg shadow-md p-6 mt-8">
                   <h2 className="text-2xl font-bold text-gray-900 mb-1">
                     {language === 'en' ? 'Discussion Forum' : 'చర్చా వేదిక'}
                   </h2>
 
-                  {/* Discussion Type Selector */}
                   <div className="flex justify-center space-x-6 mb-8">
                     {discussionTypes.map((type) => (
                       <button
@@ -696,12 +695,10 @@ export default function EventDetailsPage() {
                     ))}
                   </div>
 
-                  {/* Discussion Type Tagline */}
                   <p className="text-center text-gray-600 italic mb-6">
                     {discussionTypes.find(t => t.id === selectedDiscussionType)?.tagline[language]}
                   </p>
 
-                  {/* Comment Form */}
                   <div className="mb-8 space-y-4">
                     <div className="flex gap-4">
                       <div className="flex-1">
@@ -782,7 +779,6 @@ export default function EventDetailsPage() {
                     </button>
                   </div>
 
-                  {/* Comments List */}
                   <div className="space-y-6">
                     {comments.map(comment => (
                       <div key={comment.id} className="border-b border-gray-200 pb-6">
@@ -812,7 +808,6 @@ export default function EventDetailsPage() {
                           </button>
                         </div>
 
-                        {/* Reply Form */}
                         {replyTo === comment.id && (
                           <div className="mt-4 ml-8 space-y-4">
                             <div className="flex gap-4">
@@ -902,7 +897,6 @@ export default function EventDetailsPage() {
                           </div>
                         )}
 
-                        {/* Replies List */}
                         {comment.replies.length > 0 && (
                           <div className="mt-4 ml-8 space-y-4">
                             {comment.replies.map(reply => (
@@ -932,10 +926,10 @@ export default function EventDetailsPage() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </div> */}
 
                 {/* OTP Modal */}
-                <OTPModal
+                {/* <OTPModal
                   isOpen={showOTPModal}
                   onClose={() => {
                     setShowOTPModal(false);
@@ -943,7 +937,7 @@ export default function EventDetailsPage() {
                   }}
                   phone={phone}
                   onVerificationSuccess={handleVerificationSuccess}
-                />
+                /> */}
 
               </div>
 

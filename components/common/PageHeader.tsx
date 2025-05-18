@@ -76,7 +76,7 @@ export function PageHeader({ title, subtitle, icon: Icon, videoSrc, breadcrumbIt
             playsInline
             className="absolute w-full h-full object-cover"
           >
-            {!videoSrc && <source src="/assets/03 Community_Garden.MP4" type="video/mp4" />}
+            {!videoSrc && <source src="/assets/02 Use case_Gnanapuram area (Janmela).MP4" type="video/mp4" />}
             {videoSrc && <source src={videoSrc} type="video/mp4" />}
           </video>
           <div className="absolute inset-0 bg-gray-900/30" />

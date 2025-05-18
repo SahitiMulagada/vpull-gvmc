@@ -65,7 +65,7 @@ export default function SitemapPage() {
 
       <div className="container mx-auto px-4 py-8">
         <div className="grid gap-8 fade-in-up">
-          {menuItems.map((item, index) => (
+          {menuItems().map((item, index) => (
             <div
               key={index}
               className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 objective-card"

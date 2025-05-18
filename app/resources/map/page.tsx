@@ -29,6 +29,7 @@ interface LayerWithFeatures {
     color: string
   }
   features: GeoFeature[]
+  expandable: boolean
 }
 
 export default function MapPage() {
@@ -45,7 +46,8 @@ export default function MapPage() {
           name: layer.name,
           style: layer.style,
           color: layer.style.color,
-          features
+          features,
+          expandable: features.length > 0
         }
       })
       
@@ -72,13 +74,13 @@ export default function MapPage() {
   }
 
   return (
-    <div className="flex flex-col h-screen">
-      <PageHeader 
+    <div className="flex flex-col h-screen" style={{marginTop: '8rem'}}>
+      {/* <PageHeader 
         title="Map Visualization" 
         icon={Map}
         subtitle="Explore Vizag's urban landscape through interactive map layers"
         videoSrc="/assets/01 Municipal Corporation.MP4" 
-      />
+      /> */}
       
       <div className="flex flex-1 overflow-hidden">
         <div className="w-80 p-4 bg-white border-r overflow-y-auto">

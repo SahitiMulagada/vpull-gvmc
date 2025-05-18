@@ -45,7 +45,7 @@ export function Sitemap({ isOpen, onClose, menuItems }: SitemapProps) {
                     onClick={onClose}
                   >
                     {item.title}
-                  </Link>
+                  </Link> 
                 ) : (
                   <h3 className="text-lg font-semibold">{item.title}</h3>
                 )}

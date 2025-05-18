@@ -136,10 +136,10 @@ export const LayerTreeSelector = ({
                             className="w-2 h-2 rounded-full mr-2"
                             style={{ backgroundColor: featureColor }}
                           />
-                          <span>{feature.name}</span>
-                          {feature.nameTe && (
+                          <span>({feature.properties?.name || feature.name || `Hotspot ${index+1}`})</span>
+                          {feature.properties?.nameTe && (
                             <span className="ml-2 text-sm text-gray-500">
-                              ({feature.nameTe})
+                              ({feature.properties.nameTe})
                             </span>
                           )}
                         </div>

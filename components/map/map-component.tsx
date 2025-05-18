@@ -518,7 +518,8 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
   return (
     <>
       {/* Dashboard Cards - Make them sticky with higher z-index */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4 p-4 sticky top-20 z-10">
+      <div className="h-screen z-10">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4 p-4 absolute w-full z-10" style={{width: '96%'}}>
         <div className="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl p-4 shadow-lg relative overflow-hidden">
           <div className="absolute top-2 right-2 bg-white bg-opacity-20 rounded-full p-2">
             <Layers className="w-6 h-6 text-white" />
@@ -581,6 +582,8 @@ const MapComponent = ({ layers, selectedLayers }: MapComponentProps) => {
         id="map" 
         className="w-full h-full relative rounded-lg shadow-lg z-0" 
       />
+      </div>
+      
     </>
   )
 }

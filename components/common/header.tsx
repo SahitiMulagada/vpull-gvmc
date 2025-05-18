@@ -175,11 +175,11 @@ export function Header({
   }, [lastScrollY])
 
   useEffect(() => {
-    console.log('Header: Component mounted');
+    // console.log('Header: Component mounted');
     // Only access localStorage after component mounts on client
     try {
       const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls');
-      console.log(usrDtls);
+      // console.log(usrDtls);
       if (usrDtls) {
         setUserDetails(JSON.parse(atob(usrDtls)));
       }

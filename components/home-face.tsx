@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -19,6 +19,27 @@ import {
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 
+
+export function HomeFace() {
+  const [isOpen, setIsOpen] = useState(false)
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [userDetails, setUserDetails] = useState(null)
+
+  useEffect(() => {
+    // Check if we're in the browser and get user details
+    if (typeof window !== 'undefined') {
+      const usrDtls = localStorage.getItem('userData')
+      if (usrDtls) {
+        try {
+          setUserDetails(JSON.parse(atob(usrDtls)))
+        } catch (e) {
+          console.error('Error parsing user details:', e)
+        }
+      }
+    }
+  }, [])
+
+ 
 const menuItems = [
   {
     icon: Building2,
@@ -73,7 +94,7 @@ const menuItems = [
 const quickLinks = [
   {
     title: 'Join V-PULL',
-    href: localStorage.getItem('gglUsrDtls') ? '/partners/ideaspace' : '/auth/login',
+    href: userDetails && userDetails.usr_id ? '/partners/ideaspace' : '/auth/login',
     icon: Users
   },
   {
@@ -92,10 +113,6 @@ const quickLinks = [
     icon: Phone
   }
 ]
-
-export function HomeFace() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
     <section 

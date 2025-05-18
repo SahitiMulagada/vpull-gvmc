@@ -108,13 +108,12 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
   }, [])
 
   useEffect(() => {
-    console.log('Header: Component mounted');
-    // Only access localStorage after component mounts on client
     try {
-      const usrDtls = localStorage.getItem('gglUsrDtls') ? localStorage.getItem('gglUsrDtls') : localStorage.getItem('UsrDtls');
-      console.log(usrDtls);
-      if (usrDtls) {
-        setUserDetails(JSON.parse(atob(usrDtls)));
+      const usrDtls = localStorage.getItem('userData');
+      const gglUsrDtls = localStorage.getItem('gglUsrDtls');
+      // console.log('Raw userData from localStorage:', gglUsrDtls);
+      if (gglUsrDtls) {
+        setUserDetails(JSON.parse(atob(gglUsrDtls)));
       }
     } catch (error) {
       console.error('Error parsing user details:', error);
@@ -248,6 +247,7 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
               onClick={() => {
                 localStorage.removeItem('gglUsrDtls');
                 localStorage.removeItem('UsrDtls');
+                localStorage.removeItem('userData');
                 window.location.href = '/auth/login';
               }}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"

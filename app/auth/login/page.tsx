@@ -14,6 +14,8 @@ import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
 import service from '@/app/store/baseapiservice';
 
+import '../../app/globals.css';
+
 const categories = [
   {
     id: 'business',
@@ -275,7 +277,6 @@ export default function LoginPage() {
             <div className="p-8">
               {isLogin ? (
                 showForgotPassword ? (
-                  // Forgot Password Form
                   <form onSubmit={handleForgotPassword} className="max-w-md mx-auto">
                     <h3 className="text-lg font-medium text-gray-900 mb-6">
                       Reset Password
@@ -310,9 +311,8 @@ export default function LoginPage() {
                     </div>
                   </form>
                 ) : (
-                  // Login Form
-                  <div className="max-w-md mx-auto">
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className=" mx-auto">
+                    {/* <form onSubmit={handleSubmit} className="space-y-6">
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                           Email
@@ -351,30 +351,47 @@ export default function LoginPage() {
                           Sign In
                         </button>
                       </div>
-                    </form>
+                    </form> */}
 
 
-                    {/* Divider */}
-                    <div className="relative flex items-center">
+                    {/* <div className="relative flex items-center">
                       <div className="flex-grow border-t border-gray-300"></div>
                       <span className="flex-shrink mx-4 text-gray-400">or</span>
                       <div className="flex-grow border-t border-gray-300"></div>
-                    </div>
+                    </div> */}
 
-                    {/* Google Login Button */}
 
-                    <GoogleOAuthProvider clientId="1090149182451-8lbiqfad26oes5nekcde1n3kukghj2ug.apps.googleusercontent.com">
+<div className="flex h-[400px]">
+      {/* Left Section - Illustration */}
+      <div className="w-1/2 bg-gray-100 flex items-center justify-center p-10 mblN">
+        <img
+          src="/assets/login.svg" // replace with your actual image path
+          alt="Login Illustration"
+          className="max-w-full h-auto"
+        />
+      </div>
 
-                      <GoogleLogin
-                        onSuccess={handleGoogleSuccess}
-                        onError={handleGoogleFailure}
-                      />
+      {/* Right Section - Sign In */}
+      <div className="w-1/2 flex items-center justify-center bg-white">
+        <div className="text-center space-y-6">
+          <h2 className="text-3xl font-bold">Welcome Back</h2>
+          <p className="text-gray-600">Sign in using your Google account</p>
+          <GoogleOAuthProvider clientId="1090149182451-8lbiqfad26oes5nekcde1n3kukghj2ug.apps.googleusercontent.com">
 
-                    </GoogleOAuthProvider>
+<GoogleLogin
+  onSuccess={handleGoogleSuccess}
+  onError={handleGoogleFailure}
+/>
+
+</GoogleOAuthProvider>
+        </div>
+      </div>
+    </div>
+
+                   
                   </div>
                 )
               ) : (
-                // Registration Form
                 <div className="max-w-4xl mx-auto">
                   <h3 className="text-lg font-medium text-gray-900 mb-6">
                     Select your category to register
