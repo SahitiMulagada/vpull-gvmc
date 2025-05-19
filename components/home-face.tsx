@@ -134,7 +134,7 @@ const quickLinks = [
           playsInline
           className="absolute w-full h-full object-cover"
         >
-          <source src="/assets/04 Vizag_city.MP4" type="video/mp4" />
+          <source src="/assets/04Vizag_City.mp4" type="video/mp4" />
           {/* Your browser does not support the video tag. */}
         </video>
       </div>
