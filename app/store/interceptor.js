@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const axiosInstance = axios.create({
   baseURL: 'http://localhost:4901/apiv1/', 
@@ -44,6 +45,12 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   (error) => {
+    // Handle 404 errors gracefully
+    if (error.response && error.response.status === 404) {
+      console.warn('Resource not found:', error.config.url);
+      toast.error('Service unavailable. Please try again later.');
+    }
+    
     // Check if error.response exists before destructuring
     if (error.response) {
       const { status } = error.response;

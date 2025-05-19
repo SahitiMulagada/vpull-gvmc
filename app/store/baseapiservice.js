@@ -1,6 +1,10 @@
 import axiosInstance from '../store/interceptor.js'
 
-const apiBaseUrl = 'http://localhost:4901/apiv1/'
+// Update baseURL to match your actual API endpoint
+const baseURL = typeof window !== 'undefined' 
+  ? (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4901/apiv1/') 
+  : 'http://localhost:4901/apiv1/';
+
 const apiUrl = 'http://localhost:4901/'
 
 // Global loading state management
@@ -18,13 +22,13 @@ const loadingState = {
 }
 
 const post = (route, data) => new Promise((resolve, reject) => {
-  console.log('API Request:', apiBaseUrl + route, data);
+  console.log('API Request:', baseURL + route, data);
   
   // Set loading state before request
   loadingState.setLoading(true)
   
   axiosInstance
-    .post(apiBaseUrl + route, data)
+    .post(baseURL + route, data)
     .then((response) => {
       loadingState.setLoading(false)
       resolve(response.data)
@@ -38,7 +42,7 @@ const post = (route, data) => new Promise((resolve, reject) => {
 })
 
 const get = (route) => new Promise((resolve, reject) => {
-  axiosInstance.get(apiBaseUrl + route).then(
+  axiosInstance.get(baseURL + route).then(
     function (response) {
       resolve(response.data)
     }
@@ -51,13 +55,13 @@ const get = (route) => new Promise((resolve, reject) => {
 });
 
 const put = (route, data) => new Promise((resolve, reject) => {
-  console.log('API Request:', apiBaseUrl + route, data);
+  console.log('API Request:', baseURL + route, data);
   
   // Set loading state before request
   loadingState.setLoading(true)
   
   axiosInstance
-    .put(apiBaseUrl + route, data)
+    .put(baseURL + route, data)
     .then((response) => {
       loadingState.setLoading(false)
       resolve(response.data)
@@ -71,12 +75,12 @@ const put = (route, data) => new Promise((resolve, reject) => {
 })
 
 const deleteApi = (route) => new Promise((resolve, reject) => {
-  console.log('API Request:', apiBaseUrl + route);
+  console.log('API Request:', baseURL + route);
   
   // Set loading state before request
   loadingState.setLoading(true)
   
-  axiosInstance.delete(apiBaseUrl + route).then(
+  axiosInstance.delete(baseURL + route).then(
     function (response) {
       loadingState.setLoading(false)
       resolve(response.data)
@@ -91,7 +95,7 @@ const deleteApi = (route) => new Promise((resolve, reject) => {
 })
 
 const downloadFile = (route, filename) => {
-  return axiosInstance.get(apiBaseUrl + route, {
+  return axiosInstance.get(baseURL + route, {
     responseType: 'blob',
   }).then(response => {
     const url = window.URL.createObjectURL(new Blob([response.data]))
