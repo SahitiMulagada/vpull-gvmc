@@ -18,6 +18,8 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { usePartner, UserInfo } from '@/contexts/PartnerContext'
+import service from '@/app/store/baseapiservice'
+import { useRouter } from 'next/navigation'
 
 interface NavItem {
   name: string
@@ -91,6 +93,7 @@ interface Props {
 
 export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
   const pathname = usePathname()
+  const router = useRouter()
   const [isMinimized, setIsMinimized] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const [isOpen, setIsOpen] = useState(true)
@@ -131,6 +134,22 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
     const newMinimizedState = !isMinimized
     setIsMinimized(newMinimizedState)
     onMinimize(newMinimizedState)
+  }
+
+  const logout = async () => {
+    try {
+      await service.get('auth2/ss/logout')
+      console.log('Logout API call successful')
+    } catch (error) {
+      console.error('Error calling logout API:', error)
+    } finally {
+      localStorage.removeItem('gglUsrDtls')
+      localStorage.removeItem('UsrDtls')
+      localStorage.removeItem('userData')
+      localStorage.removeItem('x-access-token')
+      
+      router.push('/auth/login')
+    }
   }
 
   if (!isOpen && isMobile) {
@@ -244,12 +263,7 @@ export function PartnerSidebar({ className, onMinimize, userInfo }: Props) {
               Profile
             </Link>
             <button
-              onClick={() => {
-                localStorage.removeItem('gglUsrDtls');
-                localStorage.removeItem('UsrDtls');
-                localStorage.removeItem('userData');
-                window.location.href = '/auth/login';
-              }}
+              onClick={logout}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-700 rounded-md hover:text-blue-700 hover:bg-gray-50"
             >
               <LogOut className="h-5 w-5" />

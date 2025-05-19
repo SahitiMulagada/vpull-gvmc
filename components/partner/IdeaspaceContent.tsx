@@ -213,21 +213,10 @@ const NewIdeaInput = ({ fetchPosts }) => {
     
     
     const fetchPosts = async () => {
-      if (!userDetails) {
-        console.log('Skipping fetchPosts: No userData available');
-        return;
-      }
-      
-      const userId = userDetails.usr_id;
-      if (!userId) {
-        console.log('Skipping fetchPosts: No user ID found in userData', userDetails);
-        return;
-      }
       
       try {
-        console.log(`Fetching posts for user ID: ${userId}`);
         setIsLoading(true);
-        const response = await service.get(`public/web/vpull/get/posts/${userId}`);
+        const response = await service.get(`public/web/vpull/get/posts`);
         console.log('API response:', response);
         
         if (response && response.data) {
@@ -441,6 +430,20 @@ const IdeaspaceContent = () => {
   const [showMyIdeas, setShowMyIdeas] = useState(false)
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+
+  useEffect(() => {
+    // This runs only on the client
+    if (typeof window !== "undefined") {
+      const user = localStorage.getItem("userData");
+      const token = localStorage.getItem("x-access-token");
+      if (user && token) {
+        setIsLoggedIn(true);
+      }
+    }
+  }, []);
   
   useEffect(() => {
     // Get user data from localStorage
@@ -452,7 +455,7 @@ const IdeaspaceContent = () => {
           setUserData(parsedUserData)
           
           // Fetch posts with the user ID
-          fetchPosts(parsedUserData.usr_id)
+          fetchPosts()
         } catch (err) {
           console.error('Error parsing userData:', err)
         }
@@ -463,17 +466,11 @@ const IdeaspaceContent = () => {
   }, [])
   
   // Function to fetch posts
-  const fetchPosts = async (providedUserId) => {
-    const userId = providedUserId || (userData && userData.usr_id)
-    if (!userId) {
-      console.error('No user ID available')
-      return
-    }
+  const fetchPosts = async () => {
     
     try {
       setIsLoading(true)
-      console.log(`Fetching posts for user ID: ${userId}`)
-      const response = await service.get(`public/web/vpull/get/posts/${userId}`)
+      const response = await service.get(`public/web/vpull/get/posts`)
       
       if (response && response.data) {
         console.log('Posts data:', response.data)
@@ -556,57 +553,80 @@ const IdeaspaceContent = () => {
 
 
   return (
-    <div>
-      <div className="w-full bg-white border-b mb-8">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-3">
-              <div className="p-3 bg-blue-50 border-2 border-blue-100 rounded-lg">
-                <Lightbulb className="w-6 h-6 text-blue-600" />
+    isLoggedIn ? (
+      <div>
+        <div className="w-full bg-white border-b mb-8">
+          <div className="max-w-7xl mx-auto px-4 py-6">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-3">
+                <div className="p-3 bg-blue-50 border-2 border-blue-100 rounded-lg">
+                  <Lightbulb className="w-6 h-6 text-blue-600" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-blue-700">Idea Space</h2>
+                  <p className="text-gray-600">Share and explore innovative ideas for our city</p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-2xl font-bold text-blue-700">Idea Space</h2>
-                <p className="text-gray-600">Share and explore innovative ideas for our city</p>
+              <div className="inline-flex rounded-lg border border-blue-600 p-1">
+                <button
+                  onClick={() => setFilter('all')}
+                  className={cn(
+                    'px-4 py-2 text-sm font-medium rounded-md transition-colors',
+                    filter === 'all'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-blue-600 hover:bg-blue-50'
+                  )}
+                >
+                  All Ideas
+                </button>
+                <button
+                  onClick={() => setFilter('my')}
+                  className={cn(
+                    'px-4 py-2 text-sm font-medium rounded-md transition-colors',
+                    filter === 'my'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-blue-600 hover:bg-blue-50'
+                  )}
+                >
+                  My Ideas
+                </button>
               </div>
-            </div>
-            <div className="inline-flex rounded-lg border border-blue-600 p-1">
-              <button
-                onClick={() => setFilter('all')}
-                className={cn(
-                  'px-4 py-2 text-sm font-medium rounded-md transition-colors',
-                  filter === 'all'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-blue-600 hover:bg-blue-50'
-                )}
-              >
-                All Ideas
-              </button>
-              <button
-                onClick={() => setFilter('my')}
-                className={cn(
-                  'px-4 py-2 text-sm font-medium rounded-md transition-colors',
-                  filter === 'my'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-blue-600 hover:bg-blue-50'
-                )}
-              >
-                My Ideas
-              </button>
             </div>
           </div>
         </div>
-      </div>
-      <div className="max-w-4xl mx-auto px-4">
-        <NewIdeaInput fetchPosts={fetchPosts} />
-        <div className="space-y-6">
-        {filteredIdeas
-    .filter((idea) => (filter === 'all' ? true : idea.isMyIdea))
-    .map((idea) => (
-      <IdeaPost key={idea.id} idea={idea} onIdeaClick={handleIdeaClick} />
-    ))}
+  
+        <div className="max-w-4xl mx-auto px-4">
+          <NewIdeaInput fetchPosts={fetchPosts} />
+          <div className="space-y-6">
+            {filteredIdeas
+              .filter((idea) => (filter === 'all' ? true : idea.isMyIdea))
+              .map((idea) => (
+                <IdeaPost key={idea.id} idea={idea} onIdeaClick={handleIdeaClick} />
+              ))}
+          </div>
         </div>
       </div>
-    </div>
+    ) : (
+      <div className="mt-12 flex flex-col items-center justify-center text-center p-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+        <div className="w-16 h-16 mb-4">
+          <svg
+            className="w-full h-full text-gray-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"
+            />
+          </svg>
+        </div>
+        <h3 className="text-xl font-semibold text-gray-700 mb-2">Login to view ideas</h3>
+        <p className="text-gray-500 max-w-sm">User access required to add Ideas</p>
+      </div>
+    )
   )
 }
 
