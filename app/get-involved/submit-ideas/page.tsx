@@ -11,7 +11,7 @@ export default function SubmitIdeasPage() {
           title="Submit Your Ideas"
           icon={Lightbulb}
           breadcrumbItems={[
-            { label: 'Home', href: '/' },
+            { label: 'Home', href: ' https://forms.gle/mZ9KCYB2ePsa699M8' },
             { label: 'Get Involved' },
             { label: 'Submit Ideas' }
           ]}

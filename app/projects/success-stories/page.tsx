@@ -43,7 +43,7 @@ export default function SuccessStoriesPage() {
       <main className="relative pt-20">
         <PageHeader
           title="Success Stories"
-          subtitle="Showcasing VPULL's Impact on Urban Development"
+          subtitle="Showcasing V-PULL's Impact on Urban Development"
           icon={Library}
         />
 

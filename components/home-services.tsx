@@ -6,6 +6,11 @@ import * as Icons from 'lucide-react'
 import { cn } from '../lib/utils'
 import { LucideIcon } from 'lucide-react'
 
+// Custom Indian Rupee Icon
+const CustomRupee = ({ className }: { className?: string }) => (
+ <img src="/assets/rupee.png" className={className}  style={{opacity: 0.6}}/>
+)
+
 const innovationFlow = [
   {
     title: 'Open Call for Ideas',
@@ -16,14 +21,14 @@ const innovationFlow = [
     borderColor: 'border-indigo-200',
     iconBg: 'bg-indigo-100',
     items: [
-      { label: 'Submit Ideas', icon: 'PenTool', href: '/ideas/submit' },
+      { label: 'Submit Ideas', icon: 'PenTool', href: 'https://forms.gle/mZ9KCYB2ePsa699M8' },
       { label: 'Provide Feedback', icon: 'MessageSquare', href: '/ideas/feedback' },
       { label: 'Join Discussion', icon: 'Users', href: '/ideas/discuss' }
     ]
   },
   {
     title: 'Screening Ideas',
-    description: 'Selection Matrix Alignment with VPULL scope',
+    description: 'Selection Matrix Alignment with V-PULL scope',
     icon: 'Filter',
     color: 'text-cyan-600',
     bgColor: 'bg-cyan-50',
@@ -59,7 +64,7 @@ const innovationFlow = [
     iconBg: 'bg-rose-100',
     items: [
       { label: 'Implementation Plan', icon: 'FileText', href: '/scale/plan' },
-      { label: 'Resource Allocation', icon: 'DollarSign', href: '/scale/resources' },
+      { label: 'Resource Allocation', icon: 'CustomRupee', href: '/scale/resources' },
       { label: 'City-wide Rollout', icon: 'Globe', href: '/scale/rollout' }
     ]
   }
@@ -148,7 +153,9 @@ export default function HomeServices() {
                   
                   <div className="space-y-3">
                     {section.items.map((item, itemIndex) => {
-                      const ItemIcon = item.icon ? Icons[item.icon as keyof typeof Icons] as React.ComponentType<any> || null : null
+                      const ItemIcon = item.icon === 'CustomRupee' 
+                        ? CustomRupee 
+                        : item.icon ? Icons[item.icon as keyof typeof Icons] as React.ComponentType<any> || null : null
                       return (
                         <Link
                           key={itemIndex}

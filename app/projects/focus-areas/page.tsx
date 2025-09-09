@@ -20,7 +20,8 @@ import {
   Cpu,
   BarChart3,
   ListChecks,
-  Workflow
+  Workflow,
+  Trash
 } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 
@@ -47,6 +48,10 @@ const pillars = [
       {
         title: 'Energy Transition',
         icon: Lightbulb
+      },
+      {
+        title: 'Waste Management',
+        icon: Trash
       }
     ]
   },

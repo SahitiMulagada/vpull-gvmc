@@ -322,7 +322,7 @@ export function Header({
       >
         <div>
           {/* Logo and Title Section with Ministers */}
-         {isTopBarVisible && <div className="container mx-auto mblB_bg">
+         {isTopBarVisible && <div className="mblB_bg">
 
 
             <div className='mblB'>
@@ -332,7 +332,7 @@ export function Header({
                 <Link href="/" className="flex items-center space-x-3">
                   <img
                     src="/assets/logos/vpull_logo.png"
-                    alt="VPULL Logo"
+                    alt="V-PULL Logo"
                     className="object-contain home_logo"
                   />
                   <div>
@@ -340,7 +340,7 @@ export function Header({
                       Vizag Prajamukhi 
                     </h1>
                     <h1 className="text-xl font-bold tracking-wide leading-tight hd_ttl" >
-                      Urban Living Lab - VPULL
+                      Urban Living Lab - V-PULL
                     </h1>
                     <p className="text-xs tracking-wider font-bold mblN" style={{ color: '#078003 !important' }}>
                       Transformative Climate Action Using Participatory<br></br>
@@ -549,8 +549,8 @@ export function Header({
         {/* Mobile menu header */}
         <div className="flex items-center justify-between p-4 border-b">
           <div className="flex items-center space-x-2">
-            <img src="/assets/logos/vpull_logo.png" alt="VPULL Logo" className="h-8 w-8 rounded-full" />
-            <span className="font-semibold text-blue-800">VPULL</span>
+            <img src="/assets/logos/vpull_logo.png" alt="V-PULL Logo" className="h-8 w-8 rounded-full" />
+            <span className="font-semibold text-blue-800">V-PULL</span>
           </div>
           <button onClick={toggleMobileMenu} className="p-2 text-gray-500 hover:text-gray-700">
             <X size={24} />

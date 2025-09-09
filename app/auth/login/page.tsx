@@ -240,7 +240,7 @@ export default function LoginPage() {
         <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
           <Image
             src="/assets/logos/vpull_logo.png"
-            alt="VPULL Logo"
+            alt="V-PULL Logo"
             width={120}
             height={120}
             className="rounded-full shadow-lg"
