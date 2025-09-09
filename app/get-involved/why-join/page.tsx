@@ -75,7 +75,7 @@ export default function WhyJoinPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="relative">
         <PageHeader
-          title="Why Join VPULL?"
+          title="Why Join V-PULL?"
           subtitle="Be part of Visakhapatnam's urban development journey"
           icon={Users}
         />

@@ -108,7 +108,7 @@ const quickLinks = [
     icon: FileText
   },
   {
-    title: 'Help',
+    title: 'Contact Us',
     href: '/contact',
     icon: Phone
   }
@@ -152,10 +152,10 @@ const quickLinks = [
       <div className="container mx-auto px-4 relative z-10 transform-none">
         <div className="max-w-4xl  pt-10">
           <h1 className="text-3xl md:text-54xl lg:text-5xl font-bold text-white mb-6">
-            Collaborative Urban Innovation in Visakhapatnam
+               Co-Creating climate solutions with Visakhapatnam citizens
           </h1>
           <p className="text-xl text-gray-200 mb-8 max-w-2xl">
-            Vizag Prajamukhi Urban Living Lab (V-PULL) brings together diverse stakeholders to co-create sustainable solutions for urban challenges.
+          Vizag Prajamukhi Urban Living Lab (V-PULL) brings together diverse stakeholders to co-create sustainable solutions for urban climate challenges.
           </p>
 
           {/* Quick Links */}
@@ -170,6 +170,18 @@ const quickLinks = [
                 <span className="text-sm text-white text-center">{link.title}</span>
               </Link>
             ))}
+          </div>
+        </div>
+        
+        {/* submit your idea - positioned in right corner */}
+        <div className="absolute bottom-0 right-0 z-20">
+          <div className="relative">
+            <img src="/assets/idea.gif" alt="Submit Your Idea" className="w-44 h-44" />
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+              <div className="font-bold text-lg text-white bg-black/50 px-3 py-1 rounded-lg backdrop-blur-sm">
+                Submit Your Idea
+              </div>
+            </div>
           </div>
         </div>
       </div>

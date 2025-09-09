@@ -2,19 +2,19 @@
 
 import { useLanguage } from '../contexts/LanguageContext'
 // import { AnimatedBanner } from '../components/animated-banner'
-import { 
-  Leaf, 
-  Droplet, 
-  Recycle, 
-  Factory, 
-  Trash, 
-  Users, 
-  Lightbulb, 
-  Filter, 
-  Check, 
-  Puzzle, 
-  Rocket, 
-  BookOpen, 
+import {
+  Leaf,
+  Droplet,
+  Recycle,
+  Factory,
+  Trash,
+  Users,
+  Lightbulb,
+  Filter,
+  Check,
+  Puzzle,
+  Rocket,
+  BookOpen,
   TrendingUp,
   Waves,
   CloudSunRain,
@@ -64,17 +64,19 @@ const useScrollAnimation = () => {
     }
   }, [controls, inView]);
 
-  return { ref, controls, variants: {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: [0.4, 0, 0.2, 1],
+  return {
+    ref, controls, variants: {
+      hidden: { opacity: 0, y: 50 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: 0.6,
+          ease: [0.4, 0, 0.2, 1],
+        },
       },
-    },
-  }};
+    }
+  };
 };
 
 const keyPeople = [
@@ -135,7 +137,7 @@ const keyPeople = [
     },
     image: '/assets/profile-pics/k_kanna-babu.jpg'
   },
-  
+
   {
     name: {
       en: "Sri P. Rammohan Rao",
@@ -146,7 +148,7 @@ const keyPeople = [
       te: "పంచాయత్ రాజ్ ఆంధ్ర రాజ్యం మరియు రుచి విభాగం సేకరణ శాఖ మంత్రి"
     },
     image: '/assets/profile-pics/pattabhi_ram2.jpg'
-  },{
+  }, {
     name: {
       en: "Sri B. Anil Kumar Reddy, IAS",
       te: "శ్రీ బె. అనిల్ కుమార్ రెడ్డి, ఐఎఎస్"
@@ -272,11 +274,11 @@ const vpullProcessSteps = [
     title: 'Open Call for Ideas',
     description: 'Hybrid Mode Call for Ideas/Feedback',
     icon: Lightbulb,
-    subtext: 'Selection Matrix Alignment with VPULL scope'
+    subtext: 'Selection Matrix Alignment with V-PULL scope'
   },
   {
     title: 'Screening Ideas',
-    description: 'Selection Matrix Alignment with VPULL scope',
+    description: 'Selection Matrix Alignment with V-PULL scope',
     icon: Filter,
     subtext: 'Multi-stakeholder consultation'
   },
@@ -333,22 +335,22 @@ function VPULLProcessFlow() {
 
             <div className="prose prose-lg max-w-none space-y-6 animate-slideUp">
               <p className="text-gray-600 leading-relaxed">
-                Vizag Prajamukhi Living Lab (V-PULL) emerged through extensive stakeholder consultations, 
-                including the Greater Visakhapatnam Municipal Corporation (GVMC), local NGOs, academic 
+                Vizag Prajamukhi Living Lab (V-PULL) emerged through extensive stakeholder consultations,
+                including the Greater Visakhapatnam Municipal Corporation (GVMC), local NGOs, academic
                 institutions, and community leaders.
               </p>
-              
+
               <p className="text-gray-600 leading-relaxed">
-                The name "Prajamukhi - Face of the People" was chosen through a city-wide competition, 
-                with its logo symbolizing citizen participation. The lab was officially launched in the 
+                The name "Prajamukhi - Face of the People" was chosen through a city-wide competition,
+                with its logo symbolizing citizen participation. The lab was officially launched in the
                 presence of the Mayor of Visakhapatnam and the GVMC Commissioner.
               </p>
 
               <p className="text-gray-600 leading-relaxed">
-                Prajamukhi unites diverse stakeholders to address urban challenges and climate risks 
-                in Visakhapatnam, focusing on informed, collaborative actions tailored to the city's needs. 
-                It provides a new avenue for urban actors to collaborate and develop solutions that effectively 
-                address the city's unique climate risks, transforming the business-as-usual approach into 
+                Prajamukhi unites diverse stakeholders to address urban challenges and climate risks
+                in Visakhapatnam, focusing on informed, collaborative actions tailored to the city's needs.
+                It provides a new avenue for urban actors to collaborate and develop solutions that effectively
+                address the city's unique climate risks, transforming the business-as-usual approach into
                 transformative action.
               </p>
             </div>
@@ -356,68 +358,68 @@ function VPULLProcessFlow() {
 
           {/* Right side - Animated Diagram */}
           <div className="relative flex justify-center items-center">
-  <div className="w-[400px] h-[400px] relative">
-    {/* Spinning Borders */}
-    <div className="aspect-square rounded-full border-4 border-blue-100 p-8 animate-spin-slow">
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-3/4 h-3/4 rounded-full border-4 border-blue-200 animate-reverse-spin">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-2/3 h-2/3 rounded-full border-4 border-blue-300 animate-spin-slow">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-1/2 h-1/2 rounded-full bg-blue-400/10 animate-pulse flex items-center justify-center p-2">
-                  {/* Empty Center, logo will be placed separately */}
+            <div className="w-[400px] h-[400px] relative">
+              {/* Spinning Borders */}
+              <div className="aspect-square rounded-full border-4 border-blue-100 p-8 animate-spin-slow">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-3/4 h-3/4 rounded-full border-4 border-blue-200 animate-reverse-spin">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-2/3 h-2/3 rounded-full border-4 border-blue-300 animate-spin-slow">
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-1/2 h-1/2 rounded-full bg-blue-400/10 animate-pulse flex items-center justify-center p-2">
+                            {/* Empty Center, logo will be placed separately */}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Stakeholder Nodes */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-bounce-slow">
+                  <div className="bg-green-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+                    Government
+                  </div>
+                </div>
+                <div className="absolute top-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-100">
+                  <div className="bg-yellow-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+                    NGOs
+                  </div>
+                </div>
+                <div className="absolute bottom-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-200">
+                  <div className="bg-purple-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+                    Academia
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 animate-bounce-slow delay-300">
+                  <div className="bg-blue-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+                    Business Sector
+                  </div>
+                </div>
+                <div className="absolute bottom-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-400">
+                  <div className="bg-orange-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+                    Civil Society
+                  </div>
+                </div>
+                <div className="absolute top-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-500">
+                  <div className="bg-red-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
+                    Private Sector
+                  </div>
+                </div>
+              </div>
+
+              {/* ✅ Static Center Logo */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-1/2 h-1/2 p-2">
+                  <img
+                    src="/assets/logos/vpull_logo.png"
+                    alt="V-PULL Logo"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Stakeholder Nodes */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-bounce-slow">
-        <div className="bg-green-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-          Government
-        </div>
-      </div>
-      <div className="absolute top-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-100">
-        <div className="bg-yellow-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-          NGOs
-        </div>
-      </div>
-      <div className="absolute bottom-[15%] right-0 translate-x-1/2 animate-bounce-slow delay-200">
-        <div className="bg-purple-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-          Academia
-        </div>
-      </div>
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 animate-bounce-slow delay-300">
-        <div className="bg-blue-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-          Business Sector
-        </div>
-      </div>
-      <div className="absolute bottom-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-400">
-        <div className="bg-orange-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-          Civil Society
-        </div>
-      </div>
-      <div className="absolute top-[15%] left-0 -translate-x-1/2 animate-bounce-slow delay-500">
-        <div className="bg-red-500 text-white px-3 py-2 rounded-full shadow-lg text-sm whitespace-nowrap">
-          Private Sector
-        </div>
-      </div>
-    </div>
-
-    {/* ✅ Static Center Logo */}
-    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-      <div className="w-1/2 h-1/2 p-2">
-        <img
-          src="/assets/logos/vpull_logo.png"
-          alt="VPULL Logo"
-          className="w-full h-full object-contain"
-        />
-      </div>
-    </div>
-  </div>
-</div>
 
         </div>
       </div>
@@ -427,8 +429,8 @@ function VPULLProcessFlow() {
 
 const images = [
   { src: "/assets/VPULL1.jpg", alt: "Image 1", gridClass: "grid-item-large" },
-  { src: "/assets/VPULL2.JPG", alt: "Image 2",gridClass: "grid-item" },
-  { src: "/assets/VPULL3.png", alt: "Image 3",gridClass: "grid-item-tall" },
+  { src: "/assets/VPULL2.JPG", alt: "Image 2", gridClass: "grid-item" },
+  { src: "/assets/VPULL3.png", alt: "Image 3", gridClass: "grid-item-tall" },
   { src: "/assets/VPULL4.jpg", alt: "Image 4", gridClass: "grid-item-wide" },
   { src: "/assets/VPULL5.jpg", alt: "Image 5", gridClass: "grid-item-wide" },
   { src: "/assets/VPULL6.jpg", alt: "Image 6", gridClass: "grid-item" },
@@ -532,14 +534,14 @@ export default function Home() {
             <div className="inline-block">
               <div className="relative inline-flex flex-col items-center">
                 <span className="text-sm font-medium text-blue-600 mb-2">
-                  {language === 'en' 
-                    ? 'MAKING A DIFFERENCE' 
+                  {language === 'en'
+                    ? 'MAKING A DIFFERENCE'
                     : 'మార్పు తీసుకురావడం'}
                 </span>
                 <h2 className="text-4xl font-bold relative">
                   <span className="relative z-10">
-                    {language === 'en' 
-                      ? 'Our Focus Areas' 
+                    {language === 'en'
+                      ? 'Our Focus Areas'
                       : 'మా ముఖ్య కార్యక్రమాలు'}
                   </span>
                   <div className="absolute -bottom-3 left-0 w-full h-3 bg-yellow-200 -skew-x-3 opacity-50"></div>
@@ -555,19 +557,19 @@ export default function Home() {
               //   href={initiative.href}
               //   className="block group"
               // >
-                <motion.div
-                  key={index}
-                  className="initiative-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 h-full flex flex-col"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <div className="text-green-600 mb-4">
-                    {initiative.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{initiative.title}</h3>
-                  <p className="text-gray-600 mb-4 flex-grow">{initiative.description}</p>
-                  {/* <div 
+              <motion.div
+                key={index}
+                className="initiative-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 h-full flex flex-col"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <div className="text-green-600 mb-4">
+                  {initiative.icon}
+                </div>
+                <h3 className="text-xl font-semibold mb-2">{initiative.title}</h3>
+                <p className="text-gray-600 mb-4 flex-grow">{initiative.description}</p>
+                {/* <div 
                     className="inline-flex items-center text-blue-600 group-hover:text-blue-700 font-medium transition-colors duration-200"
                   >
                     Get more details
@@ -585,7 +587,7 @@ export default function Home() {
                       />
                     </svg>
                   </div> */}
-                </motion.div>
+              </motion.div>
               // </Link>
             ))}
           </div>
@@ -596,7 +598,7 @@ export default function Home() {
       <section className="relative py-20 overflow-hidden" style={{ background: '#f2f0e5' }}>
         <AnimatedShapes />
         {/* V-PULL Backdrop */}
-        <div 
+        <div
           className="absolute pointer-events-none"
           style={{
             backgroundImage: 'url(/assets/logos/vpull_logo.png)',
@@ -617,15 +619,15 @@ export default function Home() {
           <div className="text-center mb-16">
             <div className="inline-block">
               <div className="relative inline-flex flex-col items-center">
-                <span className="text-sm font-medium text-blue-600 mb-2">
+                {/* <span className="text-sm font-medium text-blue-600 mb-2">
                   {language === 'en' 
                     ? 'STAY INFORMED' 
                     : 'తాజా సమాచారం'}
-                </span>
+                </span> */}
                 <h2 className="text-4xl font-bold relative">
                   <span className="relative z-10">
-                    {language === 'en' 
-                      ? 'Latest Updates' 
+                    {language === 'en'
+                      ? 'Latest Updates'
                       : 'తాజా విశేషాలు'}
                   </span>
                   <div className="absolute -bottom-3 left-0 w-full h-3 bg-yellow-200 -skew-x-3 opacity-50"></div>
@@ -633,8 +635,8 @@ export default function Home() {
                 <div className="w-20 h-1 bg-blue-600 mt-6 rounded-full"></div>
               </div>
               <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
-                {language === 'en' 
-                  ? 'Stay updated with the latest news and developments from TERI-AP' 
+                {language === 'en'
+                  ? 'Stay updated with the latest news and developments from TERI-AP'
                   : 'TERI-AP నుండి తాజా వార్తలు మరియు పరిణామాలతో అప్‌డేట్‌గా ఉండండి'}
               </p>
             </div>

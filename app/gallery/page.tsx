@@ -17,19 +17,19 @@ export default function GalleryPage() {
   const [activeTab, setActiveTab] = useState('photos')
 
   const galleryImages = [
-    { src: "/assets/VPULL1.jpg", alt: "VPULL Event 1", gridClass: "grid-item-large" },
-    { src: "/assets/VPULL2.JPG", alt: "VPULL Event 2", gridClass: "grid-item-tall" },
-    { src: "/assets/VPULL3.png", alt: "VPULL Event 3", gridClass: "grid-item-tall" },
-    { src: "/assets/VPULL4.jpg", alt: "VPULL Event 4", gridClass: "grid-item-wide" },
-    { src: "/assets/VPULL5.jpg", alt: "VPULL Event 5", gridClass: "grid-item-wide" },
-    { src: "/assets/VPULL6.jpg", alt: "VPULL Event 6", gridClass: "grid-item" },
-    { src: "/assets/VPULL7.JPG", alt: "VPULL Event 7", gridClass: "grid-item-large" },
-    { src: "/assets/VPULL8.jpg", alt: "VPULL Event 8", gridClass: "grid-item-tall" },
-    { src: "/assets/VPULL9.jpg", alt: "VPULL Event 9", gridClass: "grid-item-wide" },
-    { src: "/assets/VPULL10.jpg", alt: "VPULL Event 10", gridClass: "grid-item-wide" },
-    { src: "/assets/VPULL11.jpg", alt: "VPULL Event 11", gridClass: "grid-item" },
-    { src: "/assets/VPULL12.jpg", alt: "VPULL Event 12", gridClass: "grid-item-wide" },
-    { src: "/assets/VPULL13.jpg", alt: "VPULL Event 13", gridClass: "grid-item" },
+    { src: "/assets/VPULL1.jpg", alt: "V-PULL Event 1", gridClass: "grid-item-large" },
+    { src: "/assets/VPULL2.JPG", alt: "V-PULL Event 2", gridClass: "grid-item-tall" },
+    { src: "/assets/VPULL3.png", alt: "V-PULL Event 3", gridClass: "grid-item-tall" },
+    { src: "/assets/VPULL4.jpg", alt: "V-PULL Event 4", gridClass: "grid-item-wide" },
+    { src: "/assets/VPULL5.jpg", alt: "V-PULL Event 5", gridClass: "grid-item-wide" },
+    { src: "/assets/VPULL6.jpg", alt: "V-PULL Event 6", gridClass: "grid-item" },
+    { src: "/assets/VPULL7.JPG", alt: "V-PULL Event 7", gridClass: "grid-item-large" },
+    { src: "/assets/VPULL8.jpg", alt: "V-PULL Event 8", gridClass: "grid-item-tall" },
+    { src: "/assets/VPULL9.jpg", alt: "V-PULL Event 9", gridClass: "grid-item-wide" },
+    { src: "/assets/VPULL10.jpg", alt: "V-PULL Event 10", gridClass: "grid-item-wide" },
+    { src: "/assets/VPULL11.jpg", alt: "V-PULL Event 11", gridClass: "grid-item" },
+    { src: "/assets/VPULL12.jpg", alt: "V-PULL Event 12", gridClass: "grid-item-wide" },
+    { src: "/assets/VPULL13.jpg", alt: "V-PULL Event 13", gridClass: "grid-item" },
   ]
 
   const galleryVideos = [
@@ -93,8 +93,8 @@ export default function GalleryPage() {
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
             {language === 'en'
-              ? 'Browse through our collection of photos and videos showcasing VPULL activities and initiatives across Visakhapatnam.'
-              : 'విశాఖపట్నం అంతటా VPULL కార్యకలాపాలు మరియు చొరవలను ప్రదర్శించే మా ఫోటోలు మరియు వీడియోల సేకరణను బ్రౌజ్ చేయండి.'}
+              ? 'Browse through our collection of photos and videos showcasing V-PULL activities and initiatives across Visakhapatnam.'
+              : 'విశాఖపట్నం అంతటా V-PULL కార్యకలాపాలు మరియు చొరవలను ప్రదర్శించే మా ఫోటోలు మరియు వీడియోల సేకరణను బ్రౌజ్ చేయండి.'}
           </p>
         </div>
 

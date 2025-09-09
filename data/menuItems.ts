@@ -33,10 +33,10 @@ export function menuItems() {
   return [
   { title: 'Home', href: '/' },
   {
-    title: 'About VPULL',
+    title: 'About V-PULL',
     submenu: [
       { title: 'Organizational Structure', href: '/about/organization-structure' },
-      { title: 'About VPULL', href: '/about/about-vpull' },
+      { title: 'About V-PULL', href: '/about/about-vpull' },
       // { title: 'About Us', href: '/about/about-us' },
     ],
   },
@@ -69,7 +69,7 @@ export function menuItems() {
   {
     title: 'Get Involved',
     submenu: [
-      { title: 'Why Join VPULL', href: '/get-involved/why-join' },
+      { title: 'Why Join V-PULL', href: '/get-involved/why-join' },
       // { title: 'Roles of Stakeholders', href: '/get-involved/stakeholder-roles' },
       // { title: 'Submit Your Ideas', href: '/get-involved/submit-ideas' },
       { title: 'Existing Partners', href: '/get-involved/partners' },

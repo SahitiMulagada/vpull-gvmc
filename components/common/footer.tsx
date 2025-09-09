@@ -27,12 +27,12 @@ export function Footer() {
       </div>
 
       <div className="container mx-auto px-4 py-12 relative">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* About Section */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">About VIPULL</h3>
+            <h3 className="text-lg font-semibold mb-4">About V-PULL</h3>
             <p className="text-gray-300 text-sm mb-4">
-              Vizag Prajamukhi Urban Living Lab (VIPULL) is dedicated to making Visakhapatnam better through collaborative efforts and innovative solutions.
+              Vizag Prajamukhi Urban Living Lab (V-PULL) is dedicated to making Visakhapatnam better through collaborative efforts and innovative solutions.
             </p>
             <div className="flex items-center space-x-2 text-sm">
               <Mail size={16} className="text-blue-400" />
@@ -43,7 +43,7 @@ export function Footer() {
           </div>
 
           {/* Partners */}
-          <div>
+          {/* <div>
             <h3 className="text-lg font-semibold mb-4">In Collaboration With</h3>
             <div className="flex items-center mb-4">
               <div className="relative w-32 h-16">
@@ -56,7 +56,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-gray-300">Greater Visakhapatnam Municipal Corporation</p>
-          </div>
+          </div> */}
 
           {/* Implementation Partner */}
           <div>
