@@ -119,10 +119,11 @@ const quickLinks = [
       className={cn(
         "relative",
         "h-[calc((100vh-var(--header-height))*0.67)]",
-        "min-h-[400px]",
+        "min-h-[500px]",
         "flex items-center",
         "transform-none",
-        "-mt-[1px]"
+        "-mt-[1px]",
+        "mb-0"
       )}
     >
       {/* Background Video */}
@@ -149,7 +150,7 @@ const quickLinks = [
       />
 
       {/* Content */}
-      <div className="container mx-auto px-4 relative z-10 transform-none">
+      <div className="container max-w-7xl mx-auto px-4 relative z-10 transform-none">
         <div className="max-w-4xl  pt-10">
           <h1 className="text-3xl md:text-54xl lg:text-5xl font-bold text-white mb-6">
                Co-Creating climate solutions with Visakhapatnam citizens
@@ -173,15 +174,36 @@ const quickLinks = [
           </div>
         </div>
         
-        {/* submit your idea - positioned in right corner */}
-        <div className="absolute bottom-0 right-0 z-20">
-          <div className="relative">
-            <img src="/assets/idea.gif" alt="Submit Your Idea" className="w-44 h-44" />
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
-              <div className="font-bold text-lg text-white bg-black/50 px-3 py-1 rounded-lg backdrop-blur-sm">
-                Submit Your Idea
-              </div>
+        {/* submit your idea - positioned in right bottom corner */}
+        <div 
+          className="absolute bottom-8 right-8 z-50 rounded-md bg-blue-800 shadow-lg transition-all duration-300 ease-in-out transform hover:bg-blue-700 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 translate-y-0 opacity-100 relative overflow-hidden cursor-pointer" 
+          style={{
+            borderRadius: '40px 120px 80px 180px',  
+            right: '0',
+            position: 'absolute',
+            bottom: '0'
+          }}
+          onClick={() => window.open('https://forms.gle/mZ9KCYB2ePsa699M8', '_blank')}
+        >
+          {/* Animated border */}
+          <div className="absolute inset-0 rounded-md animate-border-glow" 
+               style={{
+                 borderRadius: '40px 120px 80px 180px',
+                 background: 'linear-gradient(45deg, #ffeb3b, #ff9800, #ff5722, #e91e63, #9c27b0, #673ab7, #3f51b5, #2196f3, #00bcd4, #009688, #4caf50, #8bc34a, #cddc39, #ffeb3b)',
+                 backgroundSize: '400% 400%',
+                 animation: 'gradientShift 3s ease infinite, borderPulse 2s ease-in-out infinite alternate'
+               }}>
+          </div>
+          
+          <div className="flex items-start relative z-10">
+            <div className="font-medium text-2xl text-center text-white mt-6 ml-12 px-3 py-1 rounded-md backdrop-blur-sm whitespace-nowrap" 
+                 style={{
+                   color: '#fff',
+                   textAlign: 'center'
+                 }}>
+              SUBMIT <br></br><b style={{color: '#ffeb3b'}}>YOUR IDEA</b>
             </div>
+            <img src="/assets/idea.gif" alt="Submit Your Idea" className="w-32 h-32" />
           </div>
         </div>
       </div>

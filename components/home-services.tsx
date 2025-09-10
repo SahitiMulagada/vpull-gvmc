@@ -157,18 +157,35 @@ export default function HomeServices() {
                         ? CustomRupee 
                         : item.icon ? Icons[item.icon as keyof typeof Icons] as React.ComponentType<any> || null : null
                       return (
-                        <Link
-                          key={itemIndex}
-                          href={item.href}
-                          className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
-                        >
-                          {ItemIcon && (
-                            <ItemIcon className="w-6 h-6 text-gray-500 group-hover:text-blue-500" />
-                          )}
-                          <span className="text-sm text-gray-700 group-hover:text-blue-700">
-                            {item.label}
-                          </span>
-                        </Link>
+                        {item.href.startsWith('http') ? (
+                          <a
+                            key={itemIndex}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
+                          >
+                            {ItemIcon && (
+                              <ItemIcon className="w-6 h-6 text-gray-500 group-hover:text-blue-500" />
+                            )}
+                            <span className="text-sm text-gray-700 group-hover:text-blue-700">
+                              {item.label}
+                            </span>
+                          </a>
+                        ) : (
+                          <Link
+                            key={itemIndex}
+                            href={item.href}
+                            className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
+                          >
+                            {ItemIcon && (
+                              <ItemIcon className="w-6 h-6 text-gray-500 group-hover:text-blue-500" />
+                            )}
+                            <span className="text-sm text-gray-700 group-hover:text-blue-700">
+                              {item.label}
+                            </span>
+                          </Link>
+                        )}
                       )
                     })}
                   </div>

@@ -275,7 +275,7 @@ export function Header({
 
         )}
       >
-        <div className="container mx-auto px-4">
+        <div className="container max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-2_5">
             <div className="flex items-center space-x-4 mblN">
               {/* <div style={{ width: '120px', height: '120px', backgroundColor: '#ffa10b', filter: 'blur(130px)', zIndex: 1 }}></div> */}
