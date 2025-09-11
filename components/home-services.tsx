@@ -21,9 +21,9 @@ const innovationFlow = [
     borderColor: 'border-indigo-200',
     iconBg: 'bg-indigo-100',
     items: [
-      { label: 'Submit Ideas', icon: 'PenTool', href: 'https://forms.gle/mZ9KCYB2ePsa699M8' },
-      { label: 'Provide Feedback', icon: 'MessageSquare', href: '/ideas/feedback' },
-      { label: 'Join Discussion', icon: 'Users', href: '/ideas/discuss' }
+      { label: 'Submit Ideas', icon: 'PenTool', href: 'https://forms.gle/mZ9KCYB2ePsa699M8', target: '_blank' },
+      { label: 'Provide Feedback', icon: 'MessageSquare', href: 'https://forms.gle/mZ9KCYB2ePsa699M8', target: '_blank' },
+      { label: 'Join Discussion', icon: 'Users', href: '/media/communication-engagement/event-list', target: '' }
     ]
   },
   {
@@ -35,9 +35,12 @@ const innovationFlow = [
     borderColor: 'border-cyan-200',
     iconBg: 'bg-cyan-100',
     items: [
-      { label: 'Evaluation Criteria', icon: 'CheckSquare', href: '/screening/criteria' },
-      { label: 'Matrix Assessment', icon: 'Table', href: '/screening/assessment' },
-      { label: 'Scope Alignment', icon: 'Target', href: '/screening/alignment' }
+        // { label: 'Evaluation Criteria', icon: 'CheckSquare', href: '/screening/criteria' },
+        // { label: 'Matrix Assessment', icon: 'Table', href: '/screening/assessment' },
+        // { label: 'Scope Alignment', icon: 'Target', href: '/screening/alignment' }
+        { label: 'Evaluation Criteria', icon: 'CheckSquare', href: '#' },
+        { label: 'Matrix Assessment', icon: 'Table', href: '#' },
+        { label: 'Scope Alignment', icon: 'Target', href: '#' }
     ]
   },
   {
@@ -49,9 +52,12 @@ const innovationFlow = [
     borderColor: 'border-green-200',
     iconBg: 'bg-green-100',
     items: [
-      { label: 'Co-creation Workshop', icon: 'Users', href: '/codesign/workshop' },
-      { label: 'Pilot Testing', icon: 'PlayCircle', href: '/codesign/pilot' },
-      { label: 'Feedback Loop', icon: 'RefreshCw', href: '/codesign/feedback' }
+      // { label: 'Co-creation Workshop', icon: 'Users', href: '/codesign/workshop' },
+      // { label: 'Pilot Testing', icon: 'PlayCircle', href: '/codesign/pilot' },
+      // { label: 'Feedback Loop', icon: 'RefreshCw', href: '/codesign/feedback' }
+      { label: 'Co-creation Workshop', icon: 'Users', href: '#' },
+      { label: 'Pilot Testing', icon: 'PlayCircle', href: '#' },
+      { label: 'Feedback Loop', icon: 'RefreshCw', href: '#' }
     ]
   },
   {
@@ -63,9 +69,12 @@ const innovationFlow = [
     borderColor: 'border-rose-200',
     iconBg: 'bg-rose-100',
     items: [
-      { label: 'Implementation Plan', icon: 'FileText', href: '/scale/plan' },
-      { label: 'Resource Allocation', icon: 'CustomRupee', href: '/scale/resources' },
-      { label: 'City-wide Rollout', icon: 'Globe', href: '/scale/rollout' }
+      // { label: 'Implementation Plan', icon: 'FileText', href: '/scale/plan' },
+      // { label: 'Resource Allocation', icon: 'CustomRupee', href: '/scale/resources' },
+      // { label: 'City-wide Rollout', icon: 'Globe', href: '/scale/rollout' }
+      { label: 'Implementation Plan', icon: 'FileText', href: '#' },
+      { label: 'Resource Allocation', icon: 'CustomRupee', href: '#' },
+      { label: 'City-wide Rollout', icon: 'Globe', href: '#' }
     ]
   }
 ]
@@ -157,35 +166,19 @@ export default function HomeServices() {
                         ? CustomRupee 
                         : item.icon ? Icons[item.icon as keyof typeof Icons] as React.ComponentType<any> || null : null
                       return (
-                        {item.href.startsWith('http') ? (
-                          <a
-                            key={itemIndex}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
-                          >
-                            {ItemIcon && (
-                              <ItemIcon className="w-6 h-6 text-gray-500 group-hover:text-blue-500" />
-                            )}
-                            <span className="text-sm text-gray-700 group-hover:text-blue-700">
-                              {item.label}
-                            </span>
-                          </a>
-                        ) : (
-                          <Link
-                            key={itemIndex}
-                            href={item.href}
-                            className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
-                          >
-                            {ItemIcon && (
-                              <ItemIcon className="w-6 h-6 text-gray-500 group-hover:text-blue-500" />
-                            )}
-                            <span className="text-sm text-gray-700 group-hover:text-blue-700">
-                              {item.label}
-                            </span>
-                          </Link>
-                        )}
+                        <Link
+                          key={itemIndex}
+                          href={item.href}
+                          className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
+                          target={item.target}
+                        >
+                          {ItemIcon && (
+                            <ItemIcon className="w-6 h-6 text-gray-500 group-hover:text-blue-500" />
+                          )}
+                          <span className="text-sm text-gray-700 group-hover:text-blue-700">
+                            {item.label}
+                          </span>
+                        </Link>
                       )
                     })}
                   </div>

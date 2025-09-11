@@ -32,8 +32,22 @@ const nextConfig = {
         ...config.resolve.fallback,
         fs: false,
         path: require.resolve('path-browserify'),
+        canvas: false,
       };
     }
+    
+    // Handle PDF files
+    config.module.rules.push({
+      test: /\.pdf$/,
+      use: {
+        loader: 'file-loader',
+        options: {
+          publicPath: '/_next/static/files/',
+          outputPath: 'static/files/',
+        },
+      },
+    });
+    
     return config;
   },
 }
