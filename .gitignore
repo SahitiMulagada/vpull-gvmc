@@ -7,6 +7,19 @@
 node_modules/
 dist/
 
+# Secrets & credentials
+config/aws-s3.config.json
+config/google.config.js
+config/hdfc.razorpay.config.json
+config/vcmeeting.config.json
+config/db.config.js
+config/app.config.json
+private_key.pem
+public_key.pem
+*.pem
+.env
+.env.*
+
 # Compiled Java class files
 *.class
 
